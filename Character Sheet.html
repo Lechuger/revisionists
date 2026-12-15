@@ -141,6 +141,7 @@ textarea.in.grow{min-height:38px;resize:none;overflow:hidden;line-height:1.45}
 #ed{border:1px solid var(--line);border-radius:14px;padding:0;width:min(720px,94vw);background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgb(0 0 0/.3)}
 #ed::backdrop{background:rgb(0 0 0/.45)}
 #ed[open]{animation:rise .2s cubic-bezier(.2,.7,.2,1)}
+#edX{display:none}#ed.kb #edX{display:inline-flex;animation:rise .15s ease}
 #ed .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:600}
 #ed textarea{display:block;width:100%;min-height:min(55vh,420px);border:0;padding:16px;background:var(--panel);font-size:17px;line-height:1.55;resize:vertical;outline:none}
 #ed .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
@@ -558,10 +559,14 @@ function addExpanders(root){root.querySelectorAll('.f').forEach(f=>{if(f.querySe
 addExpanders(document);
 document.addEventListener('click',e=>{const b=e.target.closest('.xp');if(!b)return;const c=$(b.dataset.for);if(!c)return;edTarget=c;
   $('edT').textContent=(b.closest('.f').querySelector('.lb')||{}).textContent||'Edit';$('edA').value=c.value;edCount();
-  try{ed.showModal()}catch(er){ed.setAttribute('open','')}setTimeout(()=>{$('edA').focus();const n=$('edA').value.length;$('edA').setSelectionRange(n,n)},30)});
+  kbBase=window.visualViewport?visualViewport.height:innerHeight;try{ed.showModal()}catch(er){ed.setAttribute('open','')}setTimeout(()=>{$('edA').focus();const n=$('edA').value.length;$('edA').setSelectionRange(n,n)},30)});
 function edCount(){const v=$('edA').value;$('edC').textContent=v.length?v.trim().split(/\s+/).length+' words':'Start typing'}
 $('edA').addEventListener('input',edCount);
-function edClose(){if(edTarget){edTarget.value=$('edA').value;edTarget.dispatchEvent(new Event('input',{bubbles:true}));grow(edTarget)}edTarget=null;try{ed.close()}catch(er){ed.removeAttribute('open')}}
+// show the top Done only while a phone's on-screen keyboard is up
+let kbBase=0;function kbCheck(){const vv=window.visualViewport;const h=vv?vv.height:innerHeight;if(!ed.open){kbBase=0;return}if(!kbBase||h>kbBase)kbBase=Math.max(h,kbBase);const up=matchMedia('(pointer: coarse)').matches&&document.activeElement===$('edA')&&h<kbBase*0.8;ed.classList.toggle('kb',up)}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbCheck);visualViewport.addEventListener('scroll',kbCheck)}addEventListener('resize',kbCheck);
+$('edA').addEventListener('focus',()=>setTimeout(kbCheck,300));$('edA').addEventListener('blur',()=>setTimeout(kbCheck,100));
+function edClose(){if(edTarget){edTarget.value=$('edA').value;edTarget.dispatchEvent(new Event('input',{bubbles:true}));grow(edTarget)}edTarget=null;ed.classList.remove('kb');kbBase=0;try{ed.close()}catch(er){ed.removeAttribute('open')}}
 $('edOk').onclick=edClose;$('edX').onclick=edClose;ed.addEventListener('cancel',e=>{e.preventDefault();edClose()});
 ed.addEventListener('click',e=>{if(e.target===ed)edClose()});
 
