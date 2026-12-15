@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisionists">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Revisionists: Time travel and Paradox</title>
+<meta name="claude:search" content="Time travel and Paradox: a page of The Revisionists, a time-travel tabletop RPG campaign. Paradox, anomalies, the Orb, the Inkwell and changing history. Searchable reference with a contents sidebar and a dice roller.">
+<style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--markcur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.icon{width:36px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.muted{color:var(--muted)}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}
+th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:500}
+/* dice roller */
+#dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
+#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#dicePanel .row .btn{flex:1 0 54px}
+#dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#dicePanel input[type=number]{width:60px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+#dRes{font:700 40px/1.1 var(--mono);text-align:center;margin:6px 0 2px}
+#dDet{font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+#dHist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-height:120px;overflow:auto}
+#dHist li{display:flex;justify-content:space-between;gap:8px}
+#dHist b{color:var(--text);font-family:var(--mono)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nat20{color:#2f9e44}.nat1{color:var(--warn)}
+@media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
+.sbox{position:relative}
+.sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
+.sbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox svg{position:absolute;left:11px;top:12px;opacity:.5}
+.sbox kbd{position:absolute;right:10px;top:10px;font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.snav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.snav span{flex:1}
+.snav .btn{min-height:28px;height:28px;font-size:13px;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:1px;margin:0 -6px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a .n{font:12px var(--mono);color:var(--muted)}
+nav a.on .n{color:var(--accent)}
+nav .subs{display:none;flex-direction:column;margin:2px 0 6px 14px;border-left:1px solid var(--line)}
+nav .subs a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:0 7px 7px 0}
+nav .subs a.on{background:none;color:var(--accent);font-weight:500}
+nav .grp.open .subs{display:flex}
+nav .grp.none{display:none}
+.tools{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+main{padding:40px 48px 120px;max-width:860px;width:100%}
+.intro{margin:0 0 36px}
+.intro h2{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.keys{font-size:13px;color:var(--muted);margin-top:10px}
+.keys kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel)}
+section{padding-top:8px;margin-bottom:44px}
+section>h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:10px;scroll-margin-top:16px}
+section>h2 .num{font:13px var(--mono);color:var(--muted);font-weight:500}
+section>h2 .lk{opacity:0;font-size:15px;text-decoration:none;color:var(--muted)}
+section>h2:hover .lk{opacity:1}
+.body h3{font-size:16px;margin:26px 0 8px;scroll-margin-top:16px}
+.body p{margin:0 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin:3px 0}
+.body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.body blockquote p:last-child{margin:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+#top{position:fixed;left:calc(280px + 16px);bottom:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+.mbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgb(0 0 0/.25)}
+  body.drawer aside{transform:none}
+  body.drawer::after{content:"";position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:45}
+  .keys{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:30;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .mbar .t{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding:24px 18px 120px}
+  #top{left:16px}
+  html{scroll-padding-top:70px}
+  section>h2,.body h3{scroll-margin-top:70px}
+}
+@media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">Time travel and Paradox</span><button class="btn" id="msearch">Search</button></div>
+<div class="app">
+<aside>
+  <div class="brand"><h1>Time travel and Paradox</h1><span class="badge">Players</span></div>
+  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html" selected>Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
+  <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
+  <nav id="nav"><div class="grp"><a href="#paradox"><span>Paradox</span><span class="n"></span></a><div class="subs"><a href="#paradox-what-changes-paradox">What changes Paradox</a><a href="#paradox-what-paradox-does">What Paradox does</a><a href="#paradox-the-ripple-ledger">The Ripple Ledger</a></div></div><div class="grp"><a href="#anomalies-and-sealing-them"><span>Anomalies and sealing them</span><span class="n"></span></a><div class="subs"><a href="#anomalies-and-sealing-them-types">Types</a><a href="#anomalies-and-sealing-them-sealing-an-anomaly">Sealing an anomaly</a></div></div><div class="grp"><a href="#the-orb-and-the-inkwell"><span>The Orb and the Inkwell</span><span class="n"></span></a><div class="subs"><a href="#the-orb-and-the-inkwell-the-temporal-transit-orb">The Temporal Transit Orb</a><a href="#the-orb-and-the-inkwell-the-inkwell">The Inkwell</a><a href="#the-orb-and-the-inkwell-jumping">Jumping</a><a href="#the-orb-and-the-inkwell-fitting-out-the-inkwell-vehicle">Fitting out the Inkwell vehicle</a></div></div><div class="grp"><a href="#rules-for-changing-history"><span>Rules for changing history</span><span class="n"></span></a><div class="subs"><a href="#rules-for-changing-history-how-big-is-the-change">How big is the change?</a><a href="#rules-for-changing-history-momentum">Momentum</a><a href="#rules-for-changing-history-meeting-yourself-and-your-ancestors">Meeting yourself and your ancestors</a><a href="#rules-for-changing-history-paradox-proof-rules">Paradox-proof rules</a></div></div></nav>
+  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button></div>
+</aside>
+<main>
+  <div class="intro"><h2>The Revisionists: Time travel and Paradox</h2><p>Paradox, anomalies, the Orb, the Inkwell and changing history.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="paradox"><h2><span class="num">01</span>Paradox<a class="lk noprint" href="#paradox" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when they bend history and falls when they mend it: too low and they aren't changing anything, too high and reality starts eating them.</p>
+<h3 id="paradox-what-changes-paradox">What changes Paradox</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Paradox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 2003 civilian sees 20XX tech in use</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Profit from future knowledge (a bet, a stock, an invention)</td>
+<td>+1 per big win</td>
+</tr>
+<tr>
+<td>Use a Tier 3 power, or a power combo</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Get photographed, filmed or written about</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Kill or save someone history recorded differently</td>
+<td>+2 to +3</td>
+</tr>
+<tr>
+<td>Change the mind of someone who will matter</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Seal an anomaly</td>
+<td>−2</td>
+</tr>
+<tr>
+<td>Restore an event to its recorded outcome</td>
+<td>−1 to −3</td>
+</tr>
+<tr>
+<td>Lie low for a month of game time</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paradox-what-paradox-does">What Paradox does</h3>
+<ol>
+<li><strong>0 to 2, Stable.</strong> Nothing strange.</li>
+<li><strong>3 to 4, Glitches.</strong> Roll once on the d20 anomaly table at the start of each session.</li>
+<li><strong>5 to 6, Anomaly.</strong> One full anomaly encounter per session. Stitchers know the party exists.</li>
+<li><strong>7 to 8, Ripple.</strong> The DM changes one fact in a PC's past; the player makes a Wis save DC 15 to remember the old version.</li>
+<li><strong>9, Fracture warning.</strong> The sky flickers; every PC has disadvantage on death saves.</li>
+<li><strong>10, Fracture.</strong> A district slips into another era for one session. After it's resolved, Paradox resets to 5.</li>
+</ol>
+<h3 id="paradox-the-ripple-ledger">The Ripple Ledger</h3>
+<p>Write each major change on an index card. At the end of each act, roll a d6 per card; on a 6 it echoes forward, and the party sees the result as a future echo (a vision when they touch the Orb, a changed headline, a new logo, a person who now does or doesn't exist).</p></div></section><section id="anomalies-and-sealing-them"><h2><span class="num">02</span>Anomalies and sealing them<a class="lk noprint" href="#anomalies-and-sealing-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are wounds in time torn by the Orb's crash and by the Stitchers' meddling. They are the campaign's monsters, puzzles and weather all at once.</p>
+<h3 id="anomalies-and-sealing-them-types">Types</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anomaly</th>
+<th>What it looks like</th>
+<th>How it plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Déjà vu loop</td>
+<td>A scene repeats</td>
+<td>Each PC makes a Wis save DC 13 at the loop's start; success means they remember the last loop and gain advantage on one roll. It breaks when someone does something truly unexpected</td>
+</tr>
+<tr>
+<td>Chronal chimera</td>
+<td>A creature stitched from several eras</td>
+<td>A monster fight; see the bestiary</td>
+</tr>
+<tr>
+<td>Out-of-place person</td>
+<td>Someone from another year, lost</td>
+<td>Social scene; some are harmless, some are Stitchers</td>
+</tr>
+<tr>
+<td>Bleed zone</td>
+<td>A room where two years overlap</td>
+<td>Difficult terrain; 1-in-6 chance each shot arrives a round late; powers fail on a 1 on a d6</td>
+</tr>
+<tr>
+<td>Echo</td>
+<td>A déjà vu ghost replaying a death</td>
+<td>Hurt only by radiant damage, powers or the Orb</td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>A whole district in several eras at once</td>
+<td>Act 3 boss-level event</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="anomalies-and-sealing-them-sealing-an-anomaly">Sealing an anomaly</h3>
+<p>Sealing is a skill challenge: three successes before three failures on Int (Chronics) checks, DC 15, using the Orb, a chrono-scanner or an anomaly detector. Other PCs can Help with Technology, Wisdom or Medicine checks that fit what they describe.</p>
+<ul>
+<li><strong>Success:</strong> −2 Paradox, and one vial of chronal residue (the Inkwell's ink needs three).</li>
+<li><strong>Failure:</strong> the anomaly spreads: it doubles in size and spawns a chimera or Echo.</li>
+</ul></div></section><section id="the-orb-and-the-inkwell"><h2><span class="num">03</span>The Orb and the Inkwell<a class="lk noprint" href="#the-orb-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The Orb is the party's one-shot miracle; the Inkwell is their way home. Act 1 finds the Inkwell, Act 2 rebuilds it, Act 3 uses it.</p>
+<h3 id="the-orb-and-the-inkwell-the-temporal-transit-orb">The Temporal Transit Orb</h3>
+<p>The Orb came through the jump cracked and dark. Whether it can still do anything is something the party will have to find out.</p>
+<h3 id="the-orb-and-the-inkwell-the-inkwell">The Inkwell</h3>
+<p>A refrigerator-sized device of brass, carbon and glass that writes a course through time. Installed in any enclosed vehicle, it turns that vehicle into a time machine. The party chooses the vehicle; it becomes their mobile base.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+<th>Check to install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nib</td>
+<td>Writes the course through time</td>
+<td>Int (Chronics) DC 13</td>
+</tr>
+<tr>
+<td>Ink reservoir</td>
+<td>Holds chronal residue; needs 3 vials from sealed anomalies</td>
+<td>Wis (Medicine or Survival) DC 15 to handle safely</td>
+</tr>
+<tr>
+<td>Power core</td>
+<td>Powers the jump; needs an enormous energy source</td>
+<td>Int (Technology) DC 18</td>
+</tr>
+<tr>
+<td>Navigation lattice</td>
+<td>Plots the route; needs serious computing power</td>
+<td>Int (Technology) DC 15, three successes</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td>Tells the Inkwell where "home" is</td>
+<td>No check; finding one is the challenge</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where each component is hidden is for the party to discover.</p>
+<h3 id="the-orb-and-the-inkwell-jumping">Jumping</h3>
+<ul>
+<li>Each jump costs $5,000 in fuel and parts and +1 Paradox.</li>
+<li>The navigator makes Int (Chronics) DC 15 at departure; on a fail, they land 1d10 years off target (roll even/odd for before or after).</li>
+<li>On a natural 1, they land in the right year but the wrong place, roll 1d100 miles.</li>
+<li>Everyone aboard makes a Con save DC 12 or arrives with 1 exhaustion.</li>
+</ul>
+<h3 id="the-orb-and-the-inkwell-fitting-out-the-inkwell-vehicle">Fitting out the Inkwell vehicle</h3>
+<p>Once the Inkwell is installed, the party can add custom rooms to the vehicle. Each needs space (a van holds one room, a bus or boat holds three), parts and a workshop.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Room</th>
+<th>What it does</th>
+<th>Parts</th>
+<th>Time</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regeneration bay</td>
+<td>A sealed, shielded chamber. A regeneration inside it is controlled: the release harms no one and causes no exhaustion (see <em>Superpowers</em>, Healing factor)</td>
+<td>$8,000</td>
+<td>40 hours</td>
+<td>Int (Chronics) DC 15</td>
+</tr>
+<tr>
+<td>Workshop</td>
+<td>Advantage on checks to build gadgets and recharge energy cells</td>
+<td>$3,000</td>
+<td>20 hours</td>
+<td>Int (Technology) DC 13</td>
+</tr>
+<tr>
+<td>Med bay</td>
+<td>A long rest here also removes one extra level of exhaustion</td>
+<td>$5,000</td>
+<td>30 hours</td>
+<td>Wis (Medicine) DC 13</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>ARCHIVE runs here; advantage on History checks about any era you've visited</td>
+<td>$2,000</td>
+<td>10 hours</td>
+<td>Int (Technology) DC 13</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="rules-for-changing-history"><h2><span class="num">04</span>Rules for changing history<a class="lk noprint" href="#rules-for-changing-history" aria-label="Link to this section">#</a></h2><div class="body"><p>History bends, but it pushes back. These rules keep changes meaningful without letting one lucky choice end the campaign.</p>
+<h3 id="rules-for-changing-history-how-big-is-the-change">How big is the change?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Example</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td>Win a bet, save a stranger</td>
+<td>Note it in the Ripple Ledger. No immediate effect</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Turn a company founder against their partner; steal a product's source code</td>
+<td>+2 Paradox. History tries to reroute: a new obstacle appears next session</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>Save someone history says should vanish; stop a product launch</td>
+<td>+3 Paradox and a future echo right away. The Continuity Office escalates</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rules-for-changing-history-momentum">Momentum</h3>
+<p>History resists. A changed event tries to happen again in another form: if the party saves someone history says should vanish, someone else close to them falls into the same danger within a month. Fixed points need three separate interventions to truly change.</p>
+<h3 id="rules-for-changing-history-meeting-yourself-and-your-ancestors">Meeting yourself and your ancestors</h3>
+<ul>
+<li>A PC who meets their own younger self (only possible after time jumps) takes 1d6 psychic damage per round of contact. Both remember it afterward.</li>
+<li>Harming an ancestor causes a Ripple instantly: the PC makes a Con save DC 15 or becomes Desynced until the change is undone.</li>
+</ul>
+<h3 id="rules-for-changing-history-paradox-proof-rules">Paradox-proof rules</h3>
+<ul>
+<li>No one can travel to a time they already occupy within 24 hours.</li>
+<li>The Orb and the Inkwell can't reach 20XX later than the raid night: the Continuity Office locked everything after it.</li>
+<li>If the party ever prevents their own trip back, they don't vanish: they become <strong>unanchored</strong>, living in a timeline that never made them. Use it as a haunting tone in the Rewrite ending.</li>
+</ul></div></section></div>
+  <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
+</main>
+</div>
+<button class="btn noprint" id="top" aria-label="Back to top">↑ Top</button>
+<script>// shared: theme, text size, dice roller. Exposes window.R.roll(label, mod)
+(function(){
+const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
+window.RS=st;
+const root=document.documentElement;
+const th=st.get('theme');if(th)root.dataset.theme=th;
+const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
+window.toggleTheme=function(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';st.set('theme',root.dataset.theme)};
+window.textSize=function(d){let v=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||16;v=Math.min(21,Math.max(13,v+d));root.style.setProperty('--fs',v+'px');st.set('fs',v)};
+
+const wrap=document.createElement('div');wrap.id='dice';wrap.className='noprint';
+wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller">
+<div class="row">${[4,6,8,10,12,20,100].map(n=>`<button class="btn" data-die="${n}">d${n}</button>`).join('')}</div>
+<div class="row" style="align-items:center;justify-content:space-between">
+<label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
+<label>Bonus <input type="number" id="dM" value="0"></label></div>
+<div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
+<div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+let mode='norm';
+const $=id=>wrap.querySelector('#'+id);
+const d=n=>1+Math.floor(Math.random()*n);
+function show(label,total,detail,cls){const r=$('dRes');r.textContent=total;r.className=cls||'';$('dDet').textContent=detail;
+  const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}
+function rollDie(n){const cnt=Math.max(1,Math.min(20,+$('dN').value||1)),mod=+$('dM').value||0;
+  if(n===20&&cnt===1&&mode!=='norm'){const a=d(20),b=d(20),k=mode==='adv'?Math.max(a,b):Math.min(a,b);show('d20 '+(mode==='adv'?'adv':'dis')+(mod?(mod>0?' +':' ')+mod:''),k+mod,`rolled ${a} and ${b}, kept ${k}`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),k===20?'nat20':k===1?'nat1':'');return}
+  const rs=Array.from({length:cnt},()=>d(n)),s=rs.reduce((x,y)=>x+y,0);
+  show(`${cnt}d${n}`+(mod?(mod>0?' +':' ')+mod:''),s+mod,`[${rs.join(', ')}]`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),n===20&&cnt===1?(rs[0]===20?'nat20':rs[0]===1?'nat1':''):'')}
+window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '+a;
+  if(mode!=='norm'){k=mode==='adv'?Math.max(a,b):Math.min(a,b);det=`rolled ${a} and ${b}, kept ${k}`}
+  show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
+function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='diceBtn')return open();
+  if(b.dataset.die)return rollDie(+b.dataset.die);
+  if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dicePanel').hidden&&!e.target.closest('input,textarea,select'))open(false)});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('#content section')];
+const bodies=secs.map(s=>s.querySelector('.body'));
+const orig=bodies.map(b=>b.innerHTML);
+const grps=[...document.querySelectorAll('nav .grp')];
+let marks=[],cur=-1,t=0,secN=0;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(el,re){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(!re.test(n.nodeValue)){re.lastIndex=0;return}re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const k=document.createElement('mark');k.textContent=m;f.append(k);last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)})}
+function search(){
+  const q=$('q').value.trim();const words=q.split(/\s+/).filter(w=>w.length>0);
+  secs.forEach((s,i)=>{bodies[i].innerHTML=orig[i];s.hidden=false});
+  grps.forEach(g=>{g.classList.remove('none');g.querySelector('.n').textContent=''});
+  $('none').hidden=true;marks=[];cur=-1;
+  if(!q){$('snav').hidden=true;spy();return}
+  const has=txt=>{txt=txt.toLowerCase();return words.every(w=>txt.includes(w.toLowerCase()))};
+  const re=new RegExp(words.map(esc).sort((a,b)=>b.length-a.length).join('|'),'gi');
+  let secCount=0;
+  secs.forEach((s,i)=>{const b=bodies[i];const title=s.querySelector('h2').textContent;
+    if(!has(title)){
+      // filter blocks inside, grouped by h3
+      let groupH=null,groupHit=false,groupEls=[];const kids=[...b.children];
+      const flushG=()=>{if(groupH){const hm=has(groupH.textContent);if(hm){groupEls.forEach(e=>{e.hidden=false;e.querySelectorAll('[hidden]').forEach(x=>x.hidden=false)})}groupH.hidden=!(hm||groupHit)}};
+      kids.forEach(el=>{
+        if(el.tagName==='H3'){flushG();groupH=el;groupHit=false;groupEls=[];return}
+        groupEls.push(el);let hit=false;
+        const tbl=el.matches('.tw')?el.querySelector('table'):null;
+        if(tbl){tbl.querySelectorAll('tbody tr').forEach(tr=>{const m=has(tr.textContent);tr.hidden=!m;hit=hit||m})}
+        else if(el.matches('ul,ol')){el.querySelectorAll(':scope>li').forEach(li=>{const m=has(li.textContent);li.hidden=!m;hit=hit||m})}
+        else hit=has(el.textContent);
+        el.hidden=!hit;if(hit)groupHit=true});
+      flushG();
+      if(!b.querySelector(':scope>:not([hidden])')){s.hidden=true;grps[i].classList.add('none');return}
+    }
+    hl(s,re);const n=s.querySelectorAll('mark').length;secCount++;
+    grps[i].querySelector('.n').textContent=n||'';
+  });
+  marks=[...document.querySelectorAll('#content mark')].filter(m=>!m.closest('[hidden]'));
+  $('snav').hidden=false;
+  $('qc').textContent=marks.length?`${marks.length} match${marks.length>1?'es':''} in ${secCount} section${secCount>1?'s':''}`:'No matches';
+  $('none').hidden=secCount>0;secN=secCount;
+  if(marks.length)go(0,false);spy();
+}
+function go(i,scroll=true){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
+  $('qc').textContent=`${cur+1} of ${marks.length} · ${secN} section${secN>1?'s':''}`;if(scroll)marks[cur].scrollIntoView({block:'center',behavior:'smooth'})}
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,140)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(marks.length)go(cur+(e.shiftKey?-1:1));closeDrawer()}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
+$('q').addEventListener('focus',()=>$('kh').hidden=true);$('q').addEventListener('blur',()=>$('kh').hidden=!!$('q').value);
+$('qn').onclick=()=>go(cur+1);$('qp').onclick=()=>go(cur-1);$('qx').onclick=()=>{$('q').value='';search();$('kh').hidden=false};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();openDrawer();$('q').focus()}});
+// drawer (mobile)
+const openDrawer=()=>{if(innerWidth<=900)document.body.classList.add('drawer')};
+const closeDrawer=()=>document.body.classList.remove('drawer');
+$('menu').onclick=openDrawer;$('msearch').onclick=()=>{openDrawer();setTimeout(()=>$('q').focus(),50)};
+document.addEventListener('click',e=>{if(document.body.classList.contains('drawer')&&!e.target.closest('aside,#menu,#msearch'))closeDrawer()});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer()});
+// scrollspy
+const navA=grps.map(g=>g.querySelector(':scope>a'));
+function spy(){let idx=0;const y=Math.min(140,innerHeight*.25);secs.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<=y)idx=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4){for(let i=secs.length-1;i>=0;i--)if(!secs[i].hidden){idx=i;break}}
+  grps.forEach((g,i)=>{g.classList.toggle('open',i===idx);navA[i].classList.toggle('on',i===idx)});
+  const subs=[...grps[idx].querySelectorAll('.subs a')];let si=-1;subs.forEach((a,j)=>{const h=document.getElementById(a.hash.slice(1));if(h&&!h.hidden&&h.getBoundingClientRect().top<=y)si=j});
+  subs.forEach((a,j)=>a.classList.toggle('on',j===si));
+  $('top').classList.toggle('show',scrollY>600)}
+let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+spy();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

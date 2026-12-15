@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisionists">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Revisionists: Player guide</title>
+<meta name="claude:search" content="The Revisionists: Player guide: a page of The Revisionists, a time-travel tabletop RPG campaign. Everything you need at the table: what to roll, guns, gear, powers, classes, Paradox and money. Searchable reference with a contents sidebar and a dice roller.">
+<style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--markcur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.icon{width:36px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.muted{color:var(--muted)}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}
+th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:500}
+/* dice roller */
+#dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
+#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#dicePanel .row .btn{flex:1 0 54px}
+#dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#dicePanel input[type=number]{width:60px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+#dRes{font:700 40px/1.1 var(--mono);text-align:center;margin:6px 0 2px}
+#dDet{font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+#dHist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-height:120px;overflow:auto}
+#dHist li{display:flex;justify-content:space-between;gap:8px}
+#dHist b{color:var(--text);font-family:var(--mono)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nat20{color:#2f9e44}.nat1{color:var(--warn)}
+@media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
+.sbox{position:relative}
+.sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
+.sbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox svg{position:absolute;left:11px;top:12px;opacity:.5}
+.sbox kbd{position:absolute;right:10px;top:10px;font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.snav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.snav span{flex:1}
+.snav .btn{min-height:28px;height:28px;font-size:13px;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:1px;margin:0 -6px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a .n{font:12px var(--mono);color:var(--muted)}
+nav a.on .n{color:var(--accent)}
+nav .subs{display:none;flex-direction:column;margin:2px 0 6px 14px;border-left:1px solid var(--line)}
+nav .subs a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:0 7px 7px 0}
+nav .subs a.on{background:none;color:var(--accent);font-weight:500}
+nav .grp.open .subs{display:flex}
+nav .grp.none{display:none}
+.tools{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+main{padding:40px 48px 120px;max-width:860px;width:100%}
+.intro{margin:0 0 36px}
+.intro h2{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.keys{font-size:13px;color:var(--muted);margin-top:10px}
+.keys kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel)}
+section{padding-top:8px;margin-bottom:44px}
+section>h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:10px;scroll-margin-top:16px}
+section>h2 .num{font:13px var(--mono);color:var(--muted);font-weight:500}
+section>h2 .lk{opacity:0;font-size:15px;text-decoration:none;color:var(--muted)}
+section>h2:hover .lk{opacity:1}
+.body h3{font-size:16px;margin:26px 0 8px;scroll-margin-top:16px}
+.body p{margin:0 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin:3px 0}
+.body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.body blockquote p:last-child{margin:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+#top{position:fixed;left:calc(280px + 16px);bottom:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+.mbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgb(0 0 0/.25)}
+  body.drawer aside{transform:none}
+  body.drawer::after{content:"";position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:45}
+  .keys{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:30;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .mbar .t{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding:24px 18px 120px}
+  #top{left:16px}
+  html{scroll-padding-top:70px}
+  section>h2,.body h3{scroll-margin-top:70px}
+}
+@media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">Player guide</span><button class="btn" id="msearch">Search</button></div>
+<div class="app">
+<aside>
+  <div class="brand"><h1>Player guide</h1><span class="badge">Players</span></div>
+  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="index.html" selected>Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
+  <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
+  <nav id="nav"><div class="grp"><a href="#contents"><span>Contents</span><span class="n"></span></a></div><div class="grp"><a href="#what-do-i-roll"><span>What do I roll?</span><span class="n"></span></a></div><div class="grp"><a href="#skills-tools-and-conditions"><span>Skills, tools and conditions</span><span class="n"></span></a><div class="subs"><a href="#skills-tools-and-conditions-hacking-in-three-stages">Hacking in three stages</a></div></div><div class="grp"><a href="#guns-and-combat"><span>Guns and combat</span><span class="n"></span></a><div class="subs"><a href="#guns-and-combat-gun-rules">Gun rules</a><a href="#guns-and-combat-called-shots">Called shots</a><a href="#guns-and-combat-cover">Cover</a><a href="#guns-and-combat-armor">Armor</a><a href="#guns-and-combat-explosives">Explosives</a></div></div><div class="grp"><a href="#gear-and-prices"><span>Gear and prices</span><span class="n"></span></a><div class="subs"><a href="#gear-and-prices-2003-weapons">2003 weapons</a><a href="#gear-and-prices-your-issued-20xx-item-pick-one-or-roll-d12">Your issued 20XX item (pick one, or roll d12)</a><a href="#gear-and-prices-everyday-2003-prices">Everyday 2003 prices</a></div></div><div class="grp"><a href="#superpowers"><span>Superpowers</span><span class="n"></span></a><div class="subs"><a href="#superpowers-power-list">Power list</a></div></div><div class="grp"><a href="#classes-and-backgrounds"><span>Classes and backgrounds</span><span class="n"></span></a><div class="subs"><a href="#classes-and-backgrounds-spells-as-tech">Spells as tech</a><a href="#classes-and-backgrounds-backgrounds-from-20xx">Backgrounds from 20XX</a></div></div><div class="grp"><a href="#paradox-and-the-inkwell"><span>Paradox and the Inkwell</span><span class="n"></span></a><div class="subs"><a href="#paradox-and-the-inkwell-the-inkwell">The Inkwell</a></div></div><div class="grp"><a href="#money-and-downtime"><span>Money and downtime</span><span class="n"></span></a><div class="subs"><a href="#money-and-downtime-downtime-jobs-one-per-week-each">Downtime jobs (one per week each)</a><a href="#money-and-downtime-heat">Heat</a></div></div></nav>
+  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button></div>
+</aside>
+<main>
+  <div class="intro"><h2>The Revisionists: Player guide</h2><p>Everything you need at the table: what to roll, guns, gear, powers, classes, Paradox and money.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="contents"><h2><span class="num">01</span>Contents<a class="lk noprint" href="#contents" aria-label="Link to this section">#</a></h2><div class="body"><p>This handbook covers the rules you'll use most at the table. Each topic has a full doc of its own.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Doc</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Character%20Sheet.html">Character sheet</a></td>
+<td>Your character sheet</td>
+</tr>
+<tr>
+<td><a href="01%20The%20world%20of%2020XX.html">The world of 20XX</a></td>
+<td>Where you come from: E-Corp, the tiers, subscriptions, Goons, slang</td>
+</tr>
+<tr>
+<td><a href="02%20Halden%20Bay%202003.html">Halden Bay, 2003</a></td>
+<td>The city you're stranded in, and how 2003 works</td>
+</tr>
+<tr>
+<td><a href="04%20Core%20rules%20and%20rolls.html">Core rules and what to roll</a></td>
+<td>Rolls, skills, conditions, hacking, infiltration, chases</td>
+</tr>
+<tr>
+<td><a href="05%20Combat%20and%20firearms.html">Combat and firearms</a></td>
+<td>Guns, cover, armor, explosives, vehicles</td>
+</tr>
+<tr>
+<td><a href="06%20Gear%20and%20tech.html">Gear and tech</a></td>
+<td>Weapons, 20XX tech, prices, the black market, building gadgets</td>
+</tr>
+<tr>
+<td><a href="07%20Superpowers.html">Superpowers</a></td>
+<td>Full rules for every power</td>
+</tr>
+<tr>
+<td><a href="08%20Making%20a%20character.html">Making a character</a></td>
+<td>Making a character, classes, spells as tech, backgrounds</td>
+</tr>
+<tr>
+<td><a href="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</a></td>
+<td>Paradox, anomalies, the Inkwell</td>
+</tr>
+<tr>
+<td><a href="10%20Money%20heists%20and%20downtime.html">Money, heists and downtime</a></td>
+<td>The Mission Fund, downtime jobs, Heat, heists</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="what-do-i-roll"><h2><span class="num">02</span>What do I roll?<a class="lk noprint" href="#what-do-i-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>Tell the DM what your character is trying to do; the DM decides if a roll is needed. These are the usual rolls.</p>
+<p>Difficulty: 10 easy, 13 moderate, 15 hard, 18 very hard, 20+ nearly impossible.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Roll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hack a 2003 computer or network</td>
+<td>Int (Technology); 20XX natives have advantage on 2003 systems</td>
+</tr>
+<tr>
+<td>Use a 2003 device for the first time (flip phone, fax, dial-up)</td>
+<td>Int (Technology) DC 10</td>
+</tr>
+<tr>
+<td>Recall a real 2003 fact</td>
+<td>Int (History) DC 15; on a fail, what you remember may not be right</td>
+</tr>
+<tr>
+<td>Know 2003 brands, slang, manners</td>
+<td>Int (Culture)</td>
+</tr>
+<tr>
+<td>Blend in, act normal for 2003</td>
+<td>Cha (Deception) vs Wis (Insight); a bad roll means a future slang slip</td>
+</tr>
+<tr>
+<td>Fake ID, forged paperwork</td>
+<td>Dex + forgery kit DC 13 (DC 18 for passports or bank papers)</td>
+</tr>
+<tr>
+<td>Pick a lock</td>
+<td>Dex + thieves' tools DC 12 to 18</td>
+</tr>
+<tr>
+<td>Bypass an alarm, keypad or camera</td>
+<td>Int + electronics tools (or thieves' tools) DC 15</td>
+</tr>
+<tr>
+<td>Con someone</td>
+<td>Cha (Deception) vs Insight; Persuasion if you're telling the truth</td>
+</tr>
+<tr>
+<td>Intimidate someone</td>
+<td>Cha (Intimidation)</td>
+</tr>
+<tr>
+<td>Spot someone tailing you</td>
+<td>Wis (Perception) vs their Dex (Stealth)</td>
+</tr>
+<tr>
+<td>Research a person (library, early Google, microfiche)</td>
+<td>Int (Investigation), one clue per hour</td>
+</tr>
+<tr>
+<td>Street rumors</td>
+<td>Cha (Investigation) in the right neighborhood; paying $20 to $200 gives advantage</td>
+</tr>
+<tr>
+<td>Drive in a chase</td>
+<td>Dex + vehicles (land)</td>
+</tr>
+<tr>
+<td>Repair or jury-rig tech</td>
+<td>Int + tinker's or electronics tools; future tech with 2003 parts is DC 18</td>
+</tr>
+<tr>
+<td>First aid on a gunshot</td>
+<td>Wis (Medicine) DC 12 stabilizes; DC 15 stops Bleeding</td>
+</tr>
+<tr>
+<td>Card counting or gambling</td>
+<td>Int + gaming set vs DC 15</td>
+</tr>
+<tr>
+<td>Climb, jump, shove, break a door</td>
+<td>Str (Athletics); wooden door DC 12, steel DC 18</td>
+</tr>
+<tr>
+<td>Notice something strange in time</td>
+<td>Wis (Perception) DC 13</td>
+</tr>
+<tr>
+<td>Understand a time anomaly</td>
+<td>Int (Chronics) DC 15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Group checks:</strong> when everyone sneaks, climbs or blends in, everyone rolls; if at least half succeed, the group succeeds. <strong>Help:</strong> one character can help another for advantage, if they could plausibly help.</p></div></section><section id="skills-tools-and-conditions"><h2><span class="num">03</span>Skills, tools and conditions<a class="lk noprint" href="#skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills are different in this campaign; everything else is standard 5e.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Ability</th>
+<th>Replaces</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology</td>
+<td>Int</td>
+<td>New</td>
+<td>Computers, hacking, electronics, 20XX gadgets, energy cells</td>
+</tr>
+<tr>
+<td>Chronics</td>
+<td>Int</td>
+<td>Arcana</td>
+<td>Time physics, anomalies, time-travel tech</td>
+</tr>
+<tr>
+<td>Culture</td>
+<td>Int</td>
+<td>Religion</td>
+<td>2003 brands, slang, manners, pop culture; 20XX natives have disadvantage for their first 4 weeks in 2003</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Ability</th>
+<th>Use</th>
+<th>2003 price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hacking kit</td>
+<td>Int</td>
+<td>Laptop, cables, cracking software</td>
+<td>$1,500</td>
+</tr>
+<tr>
+<td>Electronics tools</td>
+<td>Int</td>
+<td>Alarms, keypads, bugs, radios</td>
+<td>$200</td>
+</tr>
+<tr>
+<td>Demolitions kit</td>
+<td>Int</td>
+<td>Setting and disarming charges</td>
+<td>Black market</td>
+</tr>
+<tr>
+<td>Forgery kit</td>
+<td>Dex</td>
+<td>IDs, documents, signatures</td>
+<td>$400</td>
+</tr>
+<tr>
+<td>Vehicles (land)</td>
+<td>Dex</td>
+<td>Cars, bikes, vans under pressure</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Thieves' tools</td>
+<td>Dex</td>
+<td>Lockpicks, shims, bump keys</td>
+<td>$100</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Effect</th>
+<th>Ends when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bleeding</td>
+<td>Lose 1d4 HP at the start of each turn</td>
+<td>Wis (Medicine) DC 15, or any healing</td>
+</tr>
+<tr>
+<td>Suppressed</td>
+<td>Can't move closer to the shooter; disadvantage on attacks</td>
+<td>Start of your next turn</td>
+</tr>
+<tr>
+<td>Desynced</td>
+<td>Disadvantage on initiative and Dex saves; no reactions</td>
+<td>A short rest, or the anomaly is sealed</td>
+</tr>
+<tr>
+<td>Exposed</td>
+<td>Caught with no cover in a firefight: attackers get +2</td>
+<td>You reach cover</td>
+</tr>
+<tr>
+<td>Concussed</td>
+<td>Disadvantage on Int and Wis checks</td>
+<td>A long rest</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="skills-tools-and-conditions-hacking-in-three-stages">Hacking in three stages</h3>
+<p>Each stage is one Int (Technology) check against the system's DC: <strong>Access</strong> (get in), <strong>Navigate</strong> (find what you want), <strong>Extract or control</strong> (copy the data, open the door, kill the cameras). Each failure adds 1 Trace; at 3 Trace you're locked out and an alarm goes off. Sitting at the machine lowers the DC by 2.</p></div></section><section id="guns-and-combat"><h2><span class="num">04</span>Guns and combat<a class="lk noprint" href="#guns-and-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>A gun is a ranged weapon: roll d20 + Dex modifier + proficiency bonus against the target's AC, and on a hit roll the gun's damage + Dex modifier. A natural 20 doubles the dice.</p>
+<h3 id="guns-and-combat-gun-rules">Gun rules</h3>
+<ul>
+<li><strong>Proficiency.</strong> Pistols and revolvers are simple weapons; rifles, shotguns, SMGs and sniper rifles are martial.</li>
+<li><strong>Range.</strong> Beyond normal range, disadvantage; beyond long range, no shot.</li>
+<li><strong>Point blank.</strong> A rifle or shotgun fired with an enemy within 5 ft has disadvantage. Pistols don't.</li>
+<li><strong>Reload.</strong> Swapping a magazine is a bonus action; loading loose shells or a revolver is an action.</li>
+<li><strong>Ammo die.</strong> Each spare magazine is an ammo die (d8 pistol, d6 rifle). After a fight, roll it; on a 1 or 2 it shrinks d8 → d6 → d4 → empty.</li>
+<li><strong>Jams.</strong> Cheap or improvised guns jam on a natural 1; clearing it takes an action.</li>
+<li><strong>Sneak Attack</strong> works with any gun.</li>
+<li><strong>Burst fire.</strong> Spend 10 rounds to spray a 10-ft cube within normal range; everyone in it makes a DC 15 Dex save or takes the weapon's damage dice.</li>
+<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to cover a 15-ft cone or a doorway until your next turn. Enemies there make a Wis save (DC 8 + prof + Dex) or are Suppressed.</li>
+<li><strong>Double tap.</strong> With a semi-automatic pistol, take −2 on both attacks to fire twice with one Attack action, once per turn.</li>
+<li><strong>Gunfire is loud.</strong> In the city, police arrive in a few rounds, and witnesses remember.</li>
+</ul>
+<h3 id="guns-and-combat-called-shots">Called shots</h3>
+<p>Take −5 to hit. On a hit, deal normal damage plus:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legs</td>
+<td>Speed halved until the end of the scene</td>
+</tr>
+<tr>
+<td>Weapon hand</td>
+<td>Con save (DC 8 + prof + Dex) or drop what it holds</td>
+</tr>
+<tr>
+<td>Object (light, glass, tire)</td>
+<td>Destroyed</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>Only on a surprised or unaware target: the hit is a critical</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guns-and-combat-cover">Cover</h3>
+<p>Half cover is +2 AC, three-quarters +5, full blocks the shot. Bullets go through a lot of modern walls.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Against pistols</th>
+<th>Against rifles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drywall, cubicle</td>
+<td>Half</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Car door</td>
+<td>Three-quarters</td>
+<td>Half</td>
+</tr>
+<tr>
+<td>Engine block, concrete pillar</td>
+<td>Full</td>
+<td>Full</td>
+</tr>
+<tr>
+<td>Brick wall</td>
+<td>Full</td>
+<td>Three-quarters after 3 hits</td>
+</tr>
+<tr>
+<td>Overturned table</td>
+<td>Half</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guns-and-combat-armor">Armor</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Armor</th>
+<th>Type</th>
+<th>AC</th>
+<th>Notes</th>
+<th>2003 price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leather jacket</td>
+<td>Light</td>
+<td>11 + Dex</td>
+<td>Looks normal</td>
+<td>$150</td>
+</tr>
+<tr>
+<td>Concealable vest</td>
+<td>Light</td>
+<td>13 + Dex</td>
+<td>Invisible under a shirt</td>
+<td>$500</td>
+</tr>
+<tr>
+<td>Tactical vest with plates</td>
+<td>Medium</td>
+<td>15 + Dex (max 2)</td>
+<td>Disadvantage on Stealth; obvious</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td>Riot or SWAT armor</td>
+<td>Heavy</td>
+<td>17</td>
+<td>Str 13; impossible to blend in</td>
+<td>Police issue</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guns-and-combat-explosives">Explosives</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Explosive</th>
+<th>Area</th>
+<th>Save</th>
+<th>Damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fragmentation grenade</td>
+<td>20-ft radius</td>
+<td>DC 15 Dex, half on success</td>
+<td>5d6 piercing</td>
+</tr>
+<tr>
+<td>Pipe bomb or dynamite stick</td>
+<td>5-ft radius</td>
+<td>DC 12 Dex, half on success</td>
+<td>3d6 bludgeoning (+1d6 per extra stick)</td>
+</tr>
+<tr>
+<td>Flashbang</td>
+<td>20-ft radius</td>
+<td>DC 13 Con</td>
+<td>Blinded and deafened until end of next turn</td>
+</tr>
+<tr>
+<td>Smoke grenade</td>
+<td>20-ft radius</td>
+<td>None</td>
+<td>Heavily obscured for 1 minute</td>
+</tr>
+<tr>
+<td>Molotov</td>
+<td>5-ft radius</td>
+<td>DC 12 Dex</td>
+<td>2d6 fire; area burns 1 minute</td>
+</tr>
+</tbody>
+</table></div>
+<p>A grenade can be thrown 60 ft as an action.</p></div></section><section id="gear-and-prices"><h2><span class="num">05</span>Gear and prices<a class="lk noprint" href="#gear-and-prices" aria-label="Link to this section">#</a></h2><div class="body"><p>2003 weapons are cheap and loud; 20XX tech is powerful but its energy cells can't be bought in 2003. Recharging a cell takes 8 hours, a car battery or wall socket, and Int (Technology) DC 15; fail by 5 or more and the cell is ruined.</p>
+<h3 id="gear-and-prices-2003-weapons">2003 weapons</h3>
+<p>Legal purchase needs ID and a background check; black-market prices are about double.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Weapon</th>
+<th>Type</th>
+<th>Damage</th>
+<th>Range (ft)</th>
+<th>Mag</th>
+<th>Properties</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holdout pistol (.380)</td>
+<td>Simple</td>
+<td>2d4 piercing</td>
+<td>30/90</td>
+<td>6</td>
+<td>Light, concealable</td>
+<td>$250</td>
+</tr>
+<tr>
+<td>9mm pistol</td>
+<td>Simple</td>
+<td>2d6 piercing</td>
+<td>50/150</td>
+<td>15</td>
+<td>Light</td>
+<td>$500</td>
+</tr>
+<tr>
+<td>.357 revolver</td>
+<td>Simple</td>
+<td>2d8 piercing</td>
+<td>40/120</td>
+<td>6</td>
+<td>Never jams</td>
+<td>$450</td>
+</tr>
+<tr>
+<td>.50 hand cannon</td>
+<td>Martial</td>
+<td>2d10 piercing</td>
+<td>40/120</td>
+<td>7</td>
+<td>Str 13 or disadvantage</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td>Submachine gun</td>
+<td>Martial</td>
+<td>2d6 piercing</td>
+<td>50/150</td>
+<td>30</td>
+<td>Burst fire</td>
+<td>$1,000 (illegal)</td>
+</tr>
+<tr>
+<td>Pump shotgun</td>
+<td>Martial</td>
+<td>2d8 piercing</td>
+<td>30/90</td>
+<td>5</td>
+<td>Two-handed; +1d8 within 15 ft</td>
+<td>$350</td>
+</tr>
+<tr>
+<td>Sawed-off shotgun</td>
+<td>Martial</td>
+<td>2d8 piercing</td>
+<td>15/45</td>
+<td>2</td>
+<td>Concealable; burst fire as a 15-ft cone</td>
+<td>$200 (illegal)</td>
+</tr>
+<tr>
+<td>Hunting rifle</td>
+<td>Martial</td>
+<td>2d10 piercing</td>
+<td>80/240</td>
+<td>5</td>
+<td>Two-handed, scope</td>
+<td>$700</td>
+</tr>
+<tr>
+<td>Assault rifle</td>
+<td>Martial</td>
+<td>2d8 piercing</td>
+<td>80/240</td>
+<td>30</td>
+<td>Two-handed, burst fire</td>
+<td>$1,500 (illegal)</td>
+</tr>
+<tr>
+<td>Sniper rifle</td>
+<td>Martial</td>
+<td>2d12 piercing</td>
+<td>150/600</td>
+<td>5</td>
+<td>Heavy, two-handed; must brace</td>
+<td>$3,000</td>
+</tr>
+<tr>
+<td>Taser</td>
+<td>Simple</td>
+<td>1d4 lightning</td>
+<td>15</td>
+<td>1</td>
+<td>Con DC 13 or incapacitated until end of its next turn</td>
+<td>$300</td>
+</tr>
+<tr>
+<td>Pepper spray</td>
+<td>Simple</td>
+<td>none</td>
+<td>10</td>
+<td>5</td>
+<td>Con DC 12 or blinded 1 round</td>
+<td>$15</td>
+</tr>
+<tr>
+<td>Stun baton</td>
+<td>Simple</td>
+<td>1d6 lightning</td>
+<td>Melee</td>
+<td>n/a</td>
+<td>Crit: stunned 1 round</td>
+<td>$80</td>
+</tr>
+<tr>
+<td>Bat or crowbar</td>
+<td>Simple</td>
+<td>1d6 bludgeoning</td>
+<td>Melee</td>
+<td>n/a</td>
+<td>Nobody questions a crowbar</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>Combat knife</td>
+<td>Simple</td>
+<td>1d4 slashing</td>
+<td>Melee, thrown 20/60</td>
+<td>n/a</td>
+<td>Finesse, light</td>
+<td>$60</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gear-and-prices-your-issued-20xx-item-pick-one-or-roll-d12">Your issued 20XX item (pick one, or roll d12)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>d12</th>
+<th>Item</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Laser pistol</td>
+<td>3d6 radiant, 40/120, 50 shots per cell. Silent; leaves cauterized wounds</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Laser rifle</td>
+<td>3d8 radiant, 100/300, 30 shots per cell, two-handed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Smart pistol</td>
+<td>2d6 piercing, 60/180, 20 shots. Rounds curve: ignores half and three-quarters cover</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Arc knuckles</td>
+<td>1d6 bludgeoning + 1d6 lightning. 2003 electronics touched by them fry</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Holo-mask</td>
+<td>Disguise Self 3 times per day; flickers if wet or hit by EMP</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Optical camo cloak</td>
+<td>Invisibility for 1 minute, once per long rest</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nanite injector</td>
+<td>3 doses. Action: heal 2d8 + 2, or end one poison or disease</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Wrist deck</td>
+<td>+2 on Technology checks; cracks a basic 2003 password in 1 minute</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pocket drone</td>
+<td>Fly 40 ft, 1 HP; sees and hears for you up to 1 mile; 2 hours per charge</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Kinetic barrier bracer</td>
+<td>Reaction: +5 AC against one attack, 3 times per cell</td>
+</tr>
+<tr>
+<td>11</td>
+<td>EMP grenade</td>
+<td>30-ft radius: electronics off 1 minute; robots and cyborgs take 4d6 lightning</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Translator lozenge</td>
+<td>Speak and understand any human language; decodes 2003 slang</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gear-and-prices-everyday-2003-prices">Everyday 2003 prices</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motel room</td>
+<td>$45 per night</td>
+</tr>
+<tr>
+<td>One-bedroom apartment</td>
+<td>$900 per month, plus deposits and a credit check</td>
+</tr>
+<tr>
+<td>Used car that runs</td>
+<td>$2,500</td>
+</tr>
+<tr>
+<td>Prepaid flip phone</td>
+<td>$80 plus $25 of minutes</td>
+</tr>
+<tr>
+<td>Pager</td>
+<td>$40</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td>Police scanner</td>
+<td>$150</td>
+</tr>
+<tr>
+<td>Internet café</td>
+<td>$5 per hour</td>
+</tr>
+<tr>
+<td>Diner meal</td>
+<td>$7</td>
+</tr>
+<tr>
+<td>Fake driver's license</td>
+<td>$300 to $500; a bad one gives disadvantage when checked</td>
+</tr>
+<tr>
+<td>Fake SSN and birth certificate</td>
+<td>$2,000</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="superpowers"><h2><span class="num">06</span>Superpowers<a class="lk noprint" href="#superpowers" aria-label="Link to this section">#</a></h2><div class="body"><p>Some operatives came out of the jump Chrono-touched. Your DM decides whether your character has a power; full rules are in <em>Revisionists 07</em>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Unlocks</th>
+<th>How often</th>
+<th>Feels like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: Dormant</td>
+<td>When the power is gained</td>
+<td>Never on purpose; only when its trigger happens</td>
+<td>An instinct you can't control</td>
+</tr>
+<tr>
+<td>1: Awakened</td>
+<td>After three surges, or a story moment</td>
+<td>At will</td>
+<td>A cantrip or passive feature</td>
+</tr>
+<tr>
+<td>2: Major</td>
+<td>Level 5, once awakened</td>
+<td>Proficiency bonus times per long rest</td>
+<td>A 2nd- to 3rd-level spell</td>
+</tr>
+<tr>
+<td>3: Overdrive</td>
+<td>Level 11</td>
+<td>Once per long rest; +1 Paradox and +1 exhaustion</td>
+<td>A 5th-level spell</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Surge (Tier 0):</strong> when your trigger happens, make a Con save, DC 13. On a success you get one Tier 1 effect for up to 1 minute, then take 1 exhaustion.</li>
+<li><strong>Power ability:</strong> pick Con, Int, Wis or Cha when you gain the power.</li>
+<li><strong>Power save DC</strong> = 8 + proficiency bonus + power ability modifier. <strong>Power attack</strong> = d20 + proficiency bonus + power ability modifier.</li>
+<li><strong>Pushing it:</strong> out of Tier 2 uses, you can use one anyway: take 1 exhaustion and roll a d20; on 1 to 5, an anomaly erupts nearby.</li>
+<li><strong>In public:</strong> using a power where people can see takes a Cha (Deception) check to play it off; fail and someone films it.</li>
+</ul>
+<h3 id="superpowers-power-list">Power list</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Tier 0 trigger</th>
+<th>Tier 1 (at will)</th>
+<th>Tier 2 (major)</th>
+<th>Tier 3 (overdrive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super strength</td>
+<td>Someone you care about is pinned, crushed or trapped</td>
+<td>Advantage on Str checks; carry ×4; unarmed 1d8</td>
+<td>Throw a car: 30-ft line, Dex save, 4d10</td>
+<td>Shockwave: 30-ft radius, Str save, prone + 6d10 thunder</td>
+</tr>
+<tr>
+<td>Flight</td>
+<td>You fall 20 ft or more</td>
+<td>Fly 20 ft, end turn on the ground</td>
+<td>Fly 60 ft for 10 min, carry one person</td>
+<td>Supersonic dive: 300-ft line, 8d6 at the end</td>
+</tr>
+<tr>
+<td>Telekinesis</td>
+<td>Something is about to hit you or an ally</td>
+<td>Mage Hand at 60 ft, 30 lb</td>
+<td>Shove or lift a creature 15 ft, or disarm at range</td>
+<td>Telekinesis spell</td>
+</tr>
+<tr>
+<td>Teleportation</td>
+<td>Trapped with no way out, in mortal danger</td>
+<td>Bonus action: 10 ft to a spot you see</td>
+<td>Misty Step 60 ft with one ally</td>
+<td>Dimension Door 500 ft with 3 allies</td>
+</tr>
+<tr>
+<td>Invisibility</td>
+<td>Hiding from someone who means to kill you</td>
+<td>Advantage on Stealth in shadow</td>
+<td>Invisibility 1 minute</td>
+<td>Greater Invisibility 1 minute, you or an ally</td>
+</tr>
+<tr>
+<td>Energy blast</td>
+<td>You take damage while below half HP</td>
+<td>1d10 bolt at 120 ft</td>
+<td>Scorching Ray or Lightning Bolt</td>
+<td>Fireball or Cone of Cold at 5th level</td>
+</tr>
+<tr>
+<td>Telepathy</td>
+<td>Someone within 30 ft is terrified, or lying about life and death</td>
+<td>Read surface thoughts by touch</td>
+<td>Detect Thoughts or Suggestion</td>
+<td>Dominate Person 1 minute</td>
+</tr>
+<tr>
+<td>Technopathy</td>
+<td>A machine is about to kill you or an ally</td>
+<td>Control any 2003 device you touch</td>
+<td>Control all devices within 60 ft for 1 minute</td>
+<td>Take over a building or city grid for 10 minutes</td>
+</tr>
+<tr>
+<td>Shapeshifting</td>
+<td>An enemy recognizes you and you're cornered</td>
+<td>Disguise Self, physical</td>
+<td>Alter Self, or Polymorph into an animal</td>
+<td>Become anyone you've touched for 1 hour</td>
+</tr>
+<tr>
+<td>Healing factor</td>
+<td>You drop to 0 HP</td>
+<td>Regain 1 HP each turn while above 0</td>
+<td>Bonus action: spend Hit Dice instantly</td>
+<td>Regeneration (5 per lifetime)</td>
+</tr>
+<tr>
+<td>Phasing</td>
+<td>About to be crushed, shot point blank or restrained</td>
+<td>Walk through a curtain or thin door</td>
+<td>Through walls for 1 minute</td>
+<td>Fully intangible 1 minute</td>
+</tr>
+<tr>
+<td>Duplication</td>
+<td>Alone and outnumbered 3 to 1</td>
+<td>One copy that can Help</td>
+<td>Two copies for 1 minute</td>
+<td>Five copies; enemies can't tell which is real</td>
+</tr>
+<tr>
+<td>Precognition</td>
+<td>An ally is about to be hit by a surprise attack</td>
+<td>Can't be surprised</td>
+<td>Portent: two d20s at dawn</td>
+<td>Foresight on you or an ally, 1 minute</td>
+</tr>
+<tr>
+<td>Force fields</td>
+<td>An explosion or burst fire hits you and your allies</td>
+<td>Reaction: +2 AC to someone within 30 ft</td>
+<td>Shield, or a 10-ft wall for 1 minute</td>
+<td>Wall of Force</td>
+</tr>
+<tr>
+<td>Gravity</td>
+<td>You fall, or a structure collapses around you</td>
+<td>Fall without damage; walk slowly up walls</td>
+<td>Difficult terrain, or pin a creature</td>
+<td>Reverse Gravity, 50-ft cylinder</td>
+</tr>
+<tr>
+<td>Luck manipulation</td>
+<td>A natural 1 on a death save</td>
+<td>Once per scene, reroll a natural 1</td>
+<td>Bless or Bane</td>
+<td>One roll this scene is an automatic 20 (or 1)</td>
+</tr>
+<tr>
+<td>Fusion</td>
+<td>You and an ally within 5 ft both drop below half HP</td>
+<td>Mind-link with an ally within 1 mile</td>
+<td>Fuse with an adjacent ally for 1 minute</td>
+<td>Perfect fusion: fly 60 ft, extra action</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="classes-and-backgrounds"><h2><span class="num">07</span>Classes and backgrounds<a class="lk noprint" href="#classes-and-backgrounds" aria-label="Link to this section">#</a></h2><div class="body"><p>Every class keeps its normal 5e rules; only the story changes. Magic doesn't exist openly, so spells become tech, training, drugs or Chrono-touched powers. Full details are in <em>Revisionists 08</em>.</p>
+<ul>
+<li><strong>Spell slots are charges.</strong> They refill on a long rest only if you can plug your rig in.</li>
+<li><strong>Your focus is your rig:</strong> a laptop, a wrist deck, a med-kit. Lose it and you lose your focus.</li>
+<li><strong>Tech ability</strong> comes from your class, as in normal 5e: Int for Artificer, Wizard, Eldritch Knight and Arcane Trickster; Wis for Cleric, Druid and Ranger; Cha for Bard, Paladin, Sorcerer and Warlock.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>In this setting</th>
+<th>Guns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artificer</td>
+<td>Gunsmith, inventor, gadgeteer</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Barbarian</td>
+<td>Stim-fueled brawler; Rage is an adrenal implant</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Bard</td>
+<td>Grifter, influencer, pirate-radio DJ</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Cleric</td>
+<td>Field medic, nanite doctor</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Druid</td>
+<td>Biohacker</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Fighter</td>
+<td>Ex-soldier, Goon washout, bodyguard</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Monk</td>
+<td>Parkour runner, street fighter</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Paladin</td>
+<td>Sworn Revisionist, defector cop</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Ranger</td>
+<td>Bounty hunter, tracker, sniper</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Rogue</td>
+<td>Hacker, burglar, con artist</td>
+<td>Pistols + 1 martial</td>
+</tr>
+<tr>
+<td>Sorcerer</td>
+<td>Chrono-touched (two powers)</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Warlock</td>
+<td>Bound to a patron: an AI, a future self, or something stranger</td>
+<td>Pistols</td>
+</tr>
+<tr>
+<td>Wizard</td>
+<td>Technomancer; your spellbook is a laptop of firmware</td>
+<td>Pistols</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="classes-and-backgrounds-spells-as-tech">Spells as tech</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Spell</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cure Wounds, Healing Word</td>
+<td>Nanite shot, med-drone burst</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>Hard-light barrier from a bracer</td>
+</tr>
+<tr>
+<td>Misty Step</td>
+<td>Short-range blink belt</td>
+</tr>
+<tr>
+<td>Invisibility</td>
+<td>Optical camo</td>
+</tr>
+<tr>
+<td>Fireball, Burning Hands</td>
+<td>Incendiary grenade, flamethrower glove</td>
+</tr>
+<tr>
+<td>Magic Missile</td>
+<td>Smart-guided micro-missiles</td>
+</tr>
+<tr>
+<td>Eldritch Blast</td>
+<td>Pulse beam from a gauntlet</td>
+</tr>
+<tr>
+<td>Detect Magic</td>
+<td>Chrono-scanner</td>
+</tr>
+<tr>
+<td>Comprehend Languages</td>
+<td>Translator lozenge</td>
+</tr>
+<tr>
+<td>Message, Sending</td>
+<td>Encrypted earpiece, burner text</td>
+</tr>
+<tr>
+<td>Counterspell</td>
+<td>Jammer</td>
+</tr>
+<tr>
+<td>Haste</td>
+<td>Combat stim</td>
+</tr>
+<tr>
+<td>Hold Person</td>
+<td>Neural disruptor</td>
+</tr>
+<tr>
+<td>Find Familiar</td>
+<td>Pocket drone or trained animal</td>
+</tr>
+<tr>
+<td>Disguise Self</td>
+<td>Holo-mask</td>
+</tr>
+<tr>
+<td>Knock</td>
+<td>Electronic lock spike</td>
+</tr>
+<tr>
+<td>Fly</td>
+<td>Jetpack (loud: no stealth)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="classes-and-backgrounds-backgrounds-from-20xx">Backgrounds from 20XX</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Background</th>
+<th>Skills</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subscription Debtor</td>
+<td>Deception, Survival</td>
+<td>Find free shelter in any city within a day</td>
+</tr>
+<tr>
+<td>Tier-9 Laborer</td>
+<td>Athletics, Technology</td>
+<td>DC 13 or lower repairs need no tools</td>
+</tr>
+<tr>
+<td>Goon Washout</td>
+<td>Intimidation, Perception</td>
+<td>Once per fight, advantage on one save or attack against Goons</td>
+</tr>
+<tr>
+<td>Data Scavenger</td>
+<td>Investigation, Technology</td>
+<td>Find buried or deleted information in half the time</td>
+</tr>
+<tr>
+<td>Underground Medic</td>
+<td>Medicine, Insight</td>
+<td>You stabilize the dying automatically</td>
+</tr>
+<tr>
+<td>Corporate Defector</td>
+<td>Persuasion, Culture</td>
+<td>Advantage on Insight against executives and officials</td>
+</tr>
+<tr>
+<td>History Smuggler</td>
+<td>History, Sleight of Hand</td>
+<td>Once per session, reroll a failed History check</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A good crew covers:</strong> a face (Bard, Mastermind Rogue), a hacker (Rogue, Wizard, Artificer), a shooter (Fighter, Ranger), and a medic (Cleric, Underground Medic).</p></div></section><section id="paradox-and-the-inkwell"><h2><span class="num">08</span>Paradox and the Inkwell<a class="lk noprint" href="#paradox-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when you bend history and falls when you mend it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Paradox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 2003 civilian sees 20XX tech in use</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Profit from future knowledge (a bet, a stock, an invention)</td>
+<td>+1 per big win</td>
+</tr>
+<tr>
+<td>Use a Tier 3 power</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Get photographed, filmed or written about</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Kill or save someone history recorded differently</td>
+<td>+2 to +3</td>
+</tr>
+<tr>
+<td>Seal an anomaly</td>
+<td>−2</td>
+</tr>
+<tr>
+<td>Lie low for a month of game time</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Paradox</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 2</td>
+<td>Stable</td>
+</tr>
+<tr>
+<td>3 to 4</td>
+<td>Glitches: small strange things</td>
+</tr>
+<tr>
+<td>5 to 6</td>
+<td>Anomalies: something from the wrong time shows up</td>
+</tr>
+<tr>
+<td>7 to 8</td>
+<td>Ripples: your own past can change</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fracture warning: disadvantage on death saves</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Fracture: part of the city slips into another era</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sealing an anomaly:</strong> three successes before three failures on Int (Chronics) checks, DC 15. Allies can Help with Technology, Wisdom or Medicine checks.</p>
+<h3 id="paradox-and-the-inkwell-the-inkwell">The Inkwell</h3>
+<p>The Inkwell is a refrigerator-sized device that writes a course through time. Install it in any enclosed vehicle, and that vehicle becomes your time machine and mobile base. It needs five components, and finding them is up to you.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nib</td>
+<td>Writes the course through time</td>
+</tr>
+<tr>
+<td>Ink reservoir</td>
+<td>Holds chronal residue from 3 sealed anomalies</td>
+</tr>
+<tr>
+<td>Power core</td>
+<td>Powers the jump; needs an enormous energy source</td>
+</tr>
+<tr>
+<td>Navigation lattice</td>
+<td>Plots the route; needs serious computing power</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td>Tells the Inkwell where "home" is</td>
+</tr>
+</tbody>
+</table></div>
+<p>Once built, each jump costs $5,000 and +1 Paradox.</p></div></section><section id="money-and-downtime"><h2><span class="num">09</span>Money and downtime<a class="lk noprint" href="#money-and-downtime" aria-label="Link to this section">#</a></h2><div class="body"><p>You arrive with $0 in 2003 money; your 20XX credits are plastic. Your first objective is $150,000 in the Mission Fund by October 1, 2003.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Cost</th>
+<th>What it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fake IDs</td>
+<td>$2,000 per person</td>
+<td>Rent, jobs, bank accounts, surviving a traffic stop</td>
+</tr>
+<tr>
+<td>Safehouse</td>
+<td>$3,000 setup + $1,200 per month</td>
+<td>Safe long rests; a workshop</td>
+</tr>
+<tr>
+<td>A car</td>
+<td>$2,500+</td>
+<td>Fast travel; a possible Inkwell vehicle</td>
+</tr>
+<tr>
+<td>Bribes and informants</td>
+<td>Varies</td>
+<td>Advantage on investigation where you've paid</td>
+</tr>
+<tr>
+<td>A legal front business</td>
+<td>$20,000</td>
+<td>Launders your income</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="money-and-downtime-downtime-jobs-one-per-week-each">Downtime jobs (one per week each)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Roll</th>
+<th>Earnings per week</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Honest job</td>
+<td>Relevant check DC 10</td>
+<td>$300 (needs an ID)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Freelance IT</td>
+<td>Int (Technology) DC 13</td>
+<td>$800; $1,500 on 20+</td>
+<td>People notice how good you are</td>
+</tr>
+<tr>
+<td>Street gambling, pool hustling</td>
+<td>Cha or Dex vs DC 15</td>
+<td>Win 1d6 × $200; lose $500</td>
+<td>A sore loser with friends</td>
+</tr>
+<tr>
+<td>Card counting</td>
+<td>Int + gaming set DC 15, three times</td>
+<td>$1,000 per success</td>
+<td>Three wins in a row: banned and photographed</td>
+</tr>
+<tr>
+<td>Sports betting on "future knowledge"</td>
+<td>Int (History) DC 15 first</td>
+<td>3:1 to 20:1 odds</td>
+<td>On a failed History check the memory is wrong: the bet loses</td>
+</tr>
+<tr>
+<td>Cons and grifts</td>
+<td>Cha (Deception) vs mark's Insight</td>
+<td>$1,000 to $10,000</td>
+<td>Revenge, police</td>
+</tr>
+<tr>
+<td>Bounty hunting</td>
+<td>Wis (Survival) or Int (Investigation) DC 15</td>
+<td>$2,000 per skip</td>
+<td>A fight</td>
+</tr>
+<tr>
+<td>Sell a 20XX invention idea</td>
+<td>Int (Technology) DC 18</td>
+<td>$25,000, once</td>
+<td>+2 Paradox</td>
+</tr>
+<tr>
+<td>Sell real 20XX tech</td>
+<td>No roll</td>
+<td>$50,000+</td>
+<td>+3 Paradox; someone will come looking</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>Int (Investigation)</td>
+<td>One clue</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Lie low</td>
+<td>No roll</td>
+<td>$0</td>
+<td>−1 Heat</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="money-and-downtime-heat">Heat</h3>
+<p>Heat (0 to 10) is how much attention the party draws in 2003. Public gunfire, visible powers, reported crimes, big black-market buys and newspaper mentions raise it. High Heat brings police files, federal agents, warrants and raids. Lie low, change identities or plant a false trail to bring it down.</p></div></section></div>
+  <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
+</main>
+</div>
+<button class="btn noprint" id="top" aria-label="Back to top">↑ Top</button>
+<script>// shared: theme, text size, dice roller. Exposes window.R.roll(label, mod)
+(function(){
+const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
+window.RS=st;
+const root=document.documentElement;
+const th=st.get('theme');if(th)root.dataset.theme=th;
+const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
+window.toggleTheme=function(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';st.set('theme',root.dataset.theme)};
+window.textSize=function(d){let v=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||16;v=Math.min(21,Math.max(13,v+d));root.style.setProperty('--fs',v+'px');st.set('fs',v)};
+
+const wrap=document.createElement('div');wrap.id='dice';wrap.className='noprint';
+wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller">
+<div class="row">${[4,6,8,10,12,20,100].map(n=>`<button class="btn" data-die="${n}">d${n}</button>`).join('')}</div>
+<div class="row" style="align-items:center;justify-content:space-between">
+<label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
+<label>Bonus <input type="number" id="dM" value="0"></label></div>
+<div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
+<div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+let mode='norm';
+const $=id=>wrap.querySelector('#'+id);
+const d=n=>1+Math.floor(Math.random()*n);
+function show(label,total,detail,cls){const r=$('dRes');r.textContent=total;r.className=cls||'';$('dDet').textContent=detail;
+  const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}
+function rollDie(n){const cnt=Math.max(1,Math.min(20,+$('dN').value||1)),mod=+$('dM').value||0;
+  if(n===20&&cnt===1&&mode!=='norm'){const a=d(20),b=d(20),k=mode==='adv'?Math.max(a,b):Math.min(a,b);show('d20 '+(mode==='adv'?'adv':'dis')+(mod?(mod>0?' +':' ')+mod:''),k+mod,`rolled ${a} and ${b}, kept ${k}`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),k===20?'nat20':k===1?'nat1':'');return}
+  const rs=Array.from({length:cnt},()=>d(n)),s=rs.reduce((x,y)=>x+y,0);
+  show(`${cnt}d${n}`+(mod?(mod>0?' +':' ')+mod:''),s+mod,`[${rs.join(', ')}]`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),n===20&&cnt===1?(rs[0]===20?'nat20':rs[0]===1?'nat1':''):'')}
+window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '+a;
+  if(mode!=='norm'){k=mode==='adv'?Math.max(a,b):Math.min(a,b);det=`rolled ${a} and ${b}, kept ${k}`}
+  show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
+function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='diceBtn')return open();
+  if(b.dataset.die)return rollDie(+b.dataset.die);
+  if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dicePanel').hidden&&!e.target.closest('input,textarea,select'))open(false)});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('#content section')];
+const bodies=secs.map(s=>s.querySelector('.body'));
+const orig=bodies.map(b=>b.innerHTML);
+const grps=[...document.querySelectorAll('nav .grp')];
+let marks=[],cur=-1,t=0,secN=0;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(el,re){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(!re.test(n.nodeValue)){re.lastIndex=0;return}re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const k=document.createElement('mark');k.textContent=m;f.append(k);last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)})}
+function search(){
+  const q=$('q').value.trim();const words=q.split(/\s+/).filter(w=>w.length>0);
+  secs.forEach((s,i)=>{bodies[i].innerHTML=orig[i];s.hidden=false});
+  grps.forEach(g=>{g.classList.remove('none');g.querySelector('.n').textContent=''});
+  $('none').hidden=true;marks=[];cur=-1;
+  if(!q){$('snav').hidden=true;spy();return}
+  const has=txt=>{txt=txt.toLowerCase();return words.every(w=>txt.includes(w.toLowerCase()))};
+  const re=new RegExp(words.map(esc).sort((a,b)=>b.length-a.length).join('|'),'gi');
+  let secCount=0;
+  secs.forEach((s,i)=>{const b=bodies[i];const title=s.querySelector('h2').textContent;
+    if(!has(title)){
+      // filter blocks inside, grouped by h3
+      let groupH=null,groupHit=false,groupEls=[];const kids=[...b.children];
+      const flushG=()=>{if(groupH){const hm=has(groupH.textContent);if(hm){groupEls.forEach(e=>{e.hidden=false;e.querySelectorAll('[hidden]').forEach(x=>x.hidden=false)})}groupH.hidden=!(hm||groupHit)}};
+      kids.forEach(el=>{
+        if(el.tagName==='H3'){flushG();groupH=el;groupHit=false;groupEls=[];return}
+        groupEls.push(el);let hit=false;
+        const tbl=el.matches('.tw')?el.querySelector('table'):null;
+        if(tbl){tbl.querySelectorAll('tbody tr').forEach(tr=>{const m=has(tr.textContent);tr.hidden=!m;hit=hit||m})}
+        else if(el.matches('ul,ol')){el.querySelectorAll(':scope>li').forEach(li=>{const m=has(li.textContent);li.hidden=!m;hit=hit||m})}
+        else hit=has(el.textContent);
+        el.hidden=!hit;if(hit)groupHit=true});
+      flushG();
+      if(!b.querySelector(':scope>:not([hidden])')){s.hidden=true;grps[i].classList.add('none');return}
+    }
+    hl(s,re);const n=s.querySelectorAll('mark').length;secCount++;
+    grps[i].querySelector('.n').textContent=n||'';
+  });
+  marks=[...document.querySelectorAll('#content mark')].filter(m=>!m.closest('[hidden]'));
+  $('snav').hidden=false;
+  $('qc').textContent=marks.length?`${marks.length} match${marks.length>1?'es':''} in ${secCount} section${secCount>1?'s':''}`:'No matches';
+  $('none').hidden=secCount>0;secN=secCount;
+  if(marks.length)go(0,false);spy();
+}
+function go(i,scroll=true){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
+  $('qc').textContent=`${cur+1} of ${marks.length} · ${secN} section${secN>1?'s':''}`;if(scroll)marks[cur].scrollIntoView({block:'center',behavior:'smooth'})}
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,140)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(marks.length)go(cur+(e.shiftKey?-1:1));closeDrawer()}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
+$('q').addEventListener('focus',()=>$('kh').hidden=true);$('q').addEventListener('blur',()=>$('kh').hidden=!!$('q').value);
+$('qn').onclick=()=>go(cur+1);$('qp').onclick=()=>go(cur-1);$('qx').onclick=()=>{$('q').value='';search();$('kh').hidden=false};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();openDrawer();$('q').focus()}});
+// drawer (mobile)
+const openDrawer=()=>{if(innerWidth<=900)document.body.classList.add('drawer')};
+const closeDrawer=()=>document.body.classList.remove('drawer');
+$('menu').onclick=openDrawer;$('msearch').onclick=()=>{openDrawer();setTimeout(()=>$('q').focus(),50)};
+document.addEventListener('click',e=>{if(document.body.classList.contains('drawer')&&!e.target.closest('aside,#menu,#msearch'))closeDrawer()});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer()});
+// scrollspy
+const navA=grps.map(g=>g.querySelector(':scope>a'));
+function spy(){let idx=0;const y=Math.min(140,innerHeight*.25);secs.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<=y)idx=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4){for(let i=secs.length-1;i>=0;i--)if(!secs[i].hidden){idx=i;break}}
+  grps.forEach((g,i)=>{g.classList.toggle('open',i===idx);navA[i].classList.toggle('on',i===idx)});
+  const subs=[...grps[idx].querySelectorAll('.subs a')];let si=-1;subs.forEach((a,j)=>{const h=document.getElementById(a.hash.slice(1));if(h&&!h.hidden&&h.getBoundingClientRect().top<=y)si=j});
+  subs.forEach((a,j)=>a.classList.toggle('on',j===si));
+  $('top').classList.toggle('show',scrollY>600)}
+let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+spy();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

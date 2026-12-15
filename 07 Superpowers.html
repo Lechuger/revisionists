@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisionists">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Revisionists: Superpowers</title>
+<meta name="claude:search" content="Superpowers: a page of The Revisionists, a time-travel tabletop RPG campaign. Tiers, triggers and the full rules for every player power. Searchable reference with a contents sidebar and a dice roller.">
+<style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--markcur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.icon{width:36px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.muted{color:var(--muted)}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}
+th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:500}
+/* dice roller */
+#dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
+#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#dicePanel .row .btn{flex:1 0 54px}
+#dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#dicePanel input[type=number]{width:60px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+#dRes{font:700 40px/1.1 var(--mono);text-align:center;margin:6px 0 2px}
+#dDet{font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+#dHist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-height:120px;overflow:auto}
+#dHist li{display:flex;justify-content:space-between;gap:8px}
+#dHist b{color:var(--text);font-family:var(--mono)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nat20{color:#2f9e44}.nat1{color:var(--warn)}
+@media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
+.sbox{position:relative}
+.sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
+.sbox input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox svg{position:absolute;left:11px;top:12px;opacity:.5}
+.sbox kbd{position:absolute;right:10px;top:10px;font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.snav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.snav span{flex:1}
+.snav .btn{min-height:28px;height:28px;font-size:13px;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:1px;margin:0 -6px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.35}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a .n{font:12px var(--mono);color:var(--muted)}
+nav a.on .n{color:var(--accent)}
+nav .subs{display:none;flex-direction:column;margin:2px 0 6px 14px;border-left:1px solid var(--line)}
+nav .subs a{font-size:13px;color:var(--muted);padding:4px 10px;border-radius:0 7px 7px 0}
+nav .subs a.on{background:none;color:var(--accent);font-weight:500}
+nav .grp.open .subs{display:flex}
+nav .grp.none{display:none}
+.tools{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+main{padding:40px 48px 120px;max-width:860px;width:100%}
+.intro{margin:0 0 36px}
+.intro h2{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.keys{font-size:13px;color:var(--muted);margin-top:10px}
+.keys kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel)}
+section{padding-top:8px;margin-bottom:44px}
+section>h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;gap:10px;scroll-margin-top:16px}
+section>h2 .num{font:13px var(--mono);color:var(--muted);font-weight:500}
+section>h2 .lk{opacity:0;font-size:15px;text-decoration:none;color:var(--muted)}
+section>h2:hover .lk{opacity:1}
+.body h3{font-size:16px;margin:26px 0 8px;scroll-margin-top:16px}
+.body p{margin:0 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin:3px 0}
+.body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.body blockquote p:last-child{margin:0}
+.body hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+#top{position:fixed;left:calc(280px + 16px);bottom:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+.mbar{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgb(0 0 0/.25)}
+  body.drawer aside{transform:none}
+  body.drawer::after{content:"";position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:45}
+  .keys{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:30;gap:8px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .mbar .t{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding:24px 18px 120px}
+  #top{left:16px}
+  html{scroll-padding-top:70px}
+  section>h2,.body h3{scroll-margin-top:70px}
+}
+@media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="mbar noprint"><button class="btn icon" id="menu" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><span class="t">Superpowers</span><button class="btn" id="msearch">Search</button></div>
+<div class="app">
+<aside>
+  <div class="brand"><h1>Superpowers</h1><span class="badge">Players</span></div>
+  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html" selected>Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
+  <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
+  <nav id="nav"><div class="grp"><a href="#how-powers-work"><span>How powers work</span><span class="n"></span></a><div class="subs"><a href="#how-powers-work-tiers">Tiers</a><a href="#how-powers-work-tier-0-dormant">Tier 0: Dormant</a><a href="#how-powers-work-numbers">Numbers</a><a href="#how-powers-work-who-gets-powers">Who gets powers</a></div></div><div class="grp"><a href="#power-registry"><span>Power registry</span><span class="n"></span></a></div><div class="grp"><a href="#super-strength"><span>Super strength</span><span class="n"></span></a><div class="subs"><a href="#super-strength-tiers-in-detail">Tiers in detail</a><a href="#super-strength-common-uses">Common uses</a><a href="#super-strength-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#flight"><span>Flight</span><span class="n"></span></a><div class="subs"><a href="#flight-tiers-in-detail">Tiers in detail</a><a href="#flight-common-uses">Common uses</a><a href="#flight-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#telekinesis"><span>Telekinesis</span><span class="n"></span></a><div class="subs"><a href="#telekinesis-tiers-in-detail">Tiers in detail</a><a href="#telekinesis-common-uses">Common uses</a><a href="#telekinesis-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#teleportation"><span>Teleportation</span><span class="n"></span></a><div class="subs"><a href="#teleportation-tiers-in-detail">Tiers in detail</a><a href="#teleportation-common-uses">Common uses</a><a href="#teleportation-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#invisibility"><span>Invisibility</span><span class="n"></span></a><div class="subs"><a href="#invisibility-tiers-in-detail">Tiers in detail</a><a href="#invisibility-common-uses">Common uses</a><a href="#invisibility-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#energy-blast"><span>Energy blast</span><span class="n"></span></a><div class="subs"><a href="#energy-blast-tiers-in-detail">Tiers in detail</a><a href="#energy-blast-common-uses">Common uses</a><a href="#energy-blast-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#telepathy"><span>Telepathy</span><span class="n"></span></a><div class="subs"><a href="#telepathy-tiers-in-detail">Tiers in detail</a><a href="#telepathy-common-uses">Common uses</a><a href="#telepathy-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#technopathy"><span>Technopathy</span><span class="n"></span></a><div class="subs"><a href="#technopathy-tiers-in-detail">Tiers in detail</a><a href="#technopathy-common-uses">Common uses</a><a href="#technopathy-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#shapeshifting"><span>Shapeshifting</span><span class="n"></span></a><div class="subs"><a href="#shapeshifting-tiers-in-detail">Tiers in detail</a><a href="#shapeshifting-common-uses">Common uses</a><a href="#shapeshifting-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#healing-factor"><span>Healing factor</span><span class="n"></span></a><div class="subs"><a href="#healing-factor-tiers-in-detail">Tiers in detail</a><a href="#healing-factor-regeneration-tier-3">Regeneration (Tier 3)</a><a href="#healing-factor-three-kinds-of-regeneration">Three kinds of regeneration</a><a href="#healing-factor-new-body-d6">New body (d6)</a><a href="#healing-factor-new-personality-d6">New personality (d6)</a><a href="#healing-factor-common-uses">Common uses</a><a href="#healing-factor-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#phasing"><span>Phasing</span><span class="n"></span></a><div class="subs"><a href="#phasing-tiers-in-detail">Tiers in detail</a><a href="#phasing-common-uses">Common uses</a><a href="#phasing-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#duplication"><span>Duplication</span><span class="n"></span></a><div class="subs"><a href="#duplication-tiers-in-detail">Tiers in detail</a><a href="#duplication-common-uses">Common uses</a><a href="#duplication-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#precognition"><span>Precognition</span><span class="n"></span></a><div class="subs"><a href="#precognition-tiers-in-detail">Tiers in detail</a><a href="#precognition-common-uses">Common uses</a><a href="#precognition-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#force-fields"><span>Force fields</span><span class="n"></span></a><div class="subs"><a href="#force-fields-tiers-in-detail">Tiers in detail</a><a href="#force-fields-common-uses">Common uses</a><a href="#force-fields-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#gravity"><span>Gravity</span><span class="n"></span></a><div class="subs"><a href="#gravity-tiers-in-detail">Tiers in detail</a><a href="#gravity-common-uses">Common uses</a><a href="#gravity-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#luck-manipulation"><span>Luck manipulation</span><span class="n"></span></a><div class="subs"><a href="#luck-manipulation-tiers-in-detail">Tiers in detail</a><a href="#luck-manipulation-common-uses">Common uses</a><a href="#luck-manipulation-drawback-and-look">Drawback and look</a></div></div><div class="grp"><a href="#fusion"><span>Fusion</span><span class="n"></span></a><div class="subs"><a href="#fusion-two-ways-to-fuse">Two ways to fuse</a><a href="#fusion-the-fused-being-tier-2">The fused being (Tier 2)</a><a href="#fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</a><a href="#fusion-looks-and-roleplay">Looks and roleplay</a></div></div><div class="grp"><a href="#running-powers-in-play"><span>Running powers in play</span><span class="n"></span></a><div class="subs"><a href="#running-powers-in-play-ruling-creative-uses">Ruling creative uses</a><a href="#running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</a><a href="#running-powers-in-play-growth">Growth</a><a href="#running-powers-in-play-power-combos">Power combos</a></div></div></nav>
+  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button></div>
+</aside>
+<main>
+  <div class="intro"><h2>The Revisionists: Superpowers</h2><p>Tiers, triggers and the full rules for every player power.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="how-powers-work"><h2><span class="num">01</span>How powers work<a class="lk noprint" href="#how-powers-work" aria-label="Link to this section">#</a></h2><div class="body"><p>Powers come from the jump: the cracked Orb dragged the party through raw time, and some came out Chrono-touched. Every power has four tiers. It starts dormant, surfacing only in emergencies, then grows into something the character controls, and its peak costs Paradox.</p>
+<h3 id="how-powers-work-tiers">Tiers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Unlocks</th>
+<th>How often</th>
+<th>Feels like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: Dormant</td>
+<td>When the power is gained</td>
+<td>Never at will; only when its trigger happens</td>
+<td>An instinct the character can't control</td>
+</tr>
+<tr>
+<td>1: Awakened</td>
+<td>After the power awakens (see below)</td>
+<td>At will</td>
+<td>A cantrip or passive feature</td>
+</tr>
+<tr>
+<td>2: Major</td>
+<td>Level 5, and at least one level after awakening</td>
+<td>Proficiency bonus times per long rest</td>
+<td>A 2nd- to 3rd-level spell</td>
+</tr>
+<tr>
+<td>3: Overdrive</td>
+<td>Level 11</td>
+<td>Once per long rest; +1 Paradox and +1 exhaustion</td>
+<td>A 5th-level spell</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-powers-work-tier-0-dormant">Tier 0: Dormant</h3>
+<p>A dormant power can't be used on purpose. The character may not even know they have it. It only surges when its <strong>trigger</strong> happens (each power's trigger is in the registry), or when the character drops to 0 HP.</p>
+<ul>
+<li><strong>Surge:</strong> when the trigger happens, the DM calls for a Con save, DC 13. On a success, the power surges: the character gets one Tier 1 effect right away, lasting up to 1 minute. On a fail, nothing happens, except a flicker someone nearby might notice.</li>
+<li><strong>Cost:</strong> after a surge, the character takes 1 level of exhaustion.</li>
+<li><strong>Control:</strong> the player describes the surge, but the DM decides what it hits. Roll a d6: 1 = it also tears open a small anomaly (+1 Paradox), 2 to 3 = it works but goes wrong (wrong target, too strong, very public), 4 to 6 = it works as intended.</li>
+<li><strong>Awakening:</strong> after three surges, or at a story moment the DM chooses, the power awakens to Tier 1 and is usable at will from then on.</li>
+</ul>
+<h3 id="how-powers-work-numbers">Numbers</h3>
+<ul>
+<li><strong>Power ability:</strong> Constitution, Intelligence, Wisdom or Charisma, picked when the power is gained.</li>
+<li><strong>Power save DC</strong> = 8 + proficiency bonus + power ability modifier.</li>
+<li><strong>Power attack</strong> = d20 + proficiency bonus + power ability modifier.</li>
+<li><strong>Pushing it:</strong> out of Tier 2 uses, a PC can use one anyway: take 1 level of exhaustion and roll a d20. On 1 to 5, an anomaly erupts nearby.</li>
+</ul>
+<h3 id="how-powers-work-who-gets-powers">Who gets powers</h3>
+<ul>
+<li>At creation, at most one player in three starts Chrono-touched (DM's call, or roll a d6 per PC at the end of session 1: 6 = powered).</li>
+<li>A Chrono-touched sorcerer gets two powers.</li>
+<li>Later, a PC can gain a power by surviving a Fracture event, or by spending a long rest inside a sealed anomaly (Con save DC 15; fail = 1 exhaustion and no power).</li>
+<li>Powers can be gained, but never removed: the Orb doesn't give refunds.</li>
+</ul>
+<p>The character sheet calculates DCs, attacks and unlocked tiers automatically.</p></div></section><section id="power-registry"><h2><span class="num">02</span>Power registry<a class="lk noprint" href="#power-registry" aria-label="Link to this section">#</a></h2><div class="body"><p>Seventeen powers are open to player characters; the DM may hold others in reserve. Each uses existing spells as its engine, and the player describes the look. The trigger wakes the dormant tier; the drawback is always on.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Power</th>
+<th>Tier 0 trigger (dormant)</th>
+<th>Tier 1 (at will)</th>
+<th>Tier 2 (major)</th>
+<th>Tier 3 (overdrive)</th>
+<th>Main check</th>
+<th>Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super strength</td>
+<td>Someone you care about is pinned, crushed or trapped</td>
+<td>Advantage on Str checks; carry ×4; unarmed 1d8</td>
+<td>Throw a car: 30-ft line, Dex save, 4d10</td>
+<td>Shockwave: 30-ft radius, Str save, prone + 6d10 thunder</td>
+<td>Str (Athletics)</td>
+<td>Breaks fragile things; Dex (Sleight of Hand) to be gentle</td>
+</tr>
+<tr>
+<td>Flight</td>
+<td>You fall 20 ft or more</td>
+<td>Fly 20 ft, end turn on the ground</td>
+<td>Fly 60 ft for 10 min, carry one person</td>
+<td>Supersonic dive: 300-ft line, 8d6 at the end</td>
+<td>Dex (Acrobatics)</td>
+<td>Disadvantage on saves vs being knocked prone on the ground</td>
+</tr>
+<tr>
+<td>Telekinesis</td>
+<td>Something is about to hit you or an ally</td>
+<td>Mage Hand at 60 ft, 30 lb</td>
+<td>Shove or lift a creature 15 ft (Str save), or disarm at range</td>
+<td>Telekinesis spell</td>
+<td>Power vs Str</td>
+<td>Nosebleeds; 1 HP each Tier 2 use</td>
+</tr>
+<tr>
+<td>Teleportation</td>
+<td>You're trapped with no way out, in mortal danger</td>
+<td>Bonus action: 10 ft to a spot you see</td>
+<td>Misty Step 60 ft with one ally</td>
+<td>Dimension Door 500 ft with 3 allies</td>
+<td>Int (Investigation) to land unseen</td>
+<td>First attack after a jump has disadvantage</td>
+</tr>
+<tr>
+<td>Invisibility</td>
+<td>You're hiding from someone who means to kill you</td>
+<td>Advantage on Stealth in shadow</td>
+<td>Invisibility 1 minute</td>
+<td>Greater Invisibility 1 minute, you or an ally</td>
+<td>Dex (Stealth)</td>
+<td>Cameras don't see you either; no ID photos</td>
+</tr>
+<tr>
+<td>Energy blast</td>
+<td>You take damage while already below half HP</td>
+<td>1d10 bolt at 120 ft, scales like a cantrip</td>
+<td>Scorching Ray or Lightning Bolt</td>
+<td>Fireball or Cone of Cold at 5th level</td>
+<td>Power attack or save</td>
+<td>Fries nearby electronics on a natural 1</td>
+</tr>
+<tr>
+<td>Telepathy</td>
+<td>Someone within 30 ft is terrified, or lying about life and death</td>
+<td>Read surface thoughts by touch</td>
+<td>Detect Thoughts or Suggestion</td>
+<td>Dominate Person 1 minute</td>
+<td>Power vs Wis</td>
+<td>Disadvantage on Perception in crowds of 20+</td>
+</tr>
+<tr>
+<td>Technopathy</td>
+<td>A machine is about to kill you or an ally (car, elevator, door)</td>
+<td>Talk to and control any 2003 device you touch</td>
+<td>Control all devices within 60 ft for 1 minute</td>
+<td>Take over a building or a city grid for 10 minutes</td>
+<td>Power replaces Int (Technology)</td>
+<td>Electronics glitch around you; calls drop</td>
+</tr>
+<tr>
+<td>Shapeshifting</td>
+<td>An enemy recognizes you and you're cornered</td>
+<td>Disguise Self, physical</td>
+<td>Alter Self, or Polymorph into an animal</td>
+<td>Become anyone you've touched for 1 hour, voice included</td>
+<td>Cha (Deception)</td>
+<td>Your face drifts while you sleep</td>
+</tr>
+<tr>
+<td>Healing factor</td>
+<td>You drop to 0 HP</td>
+<td>Regain 1 HP each turn while above 0</td>
+<td>Bonus action: spend Hit Dice instantly</td>
+<td>Regeneration: when you would die, return with full HP in a new body and a shifted personality (5 per lifetime; can be held off up to 12 hours, or denied (death))</td>
+<td>Con saves</td>
+<td>Painkillers and healing work at half strength</td>
+</tr>
+<tr>
+<td>Phasing</td>
+<td>You're about to be crushed, shot point blank or restrained</td>
+<td>Walk through a curtain or thin door</td>
+<td>Through walls for 1 minute; guns have disadvantage vs you</td>
+<td>Fully intangible 1 minute</td>
+<td>Con save to hold the phase</td>
+<td>Drop things when startled (Wis DC 10)</td>
+</tr>
+<tr>
+<td>Duplication</td>
+<td>You're alone and outnumbered 3 to 1</td>
+<td>One copy that can Help</td>
+<td>Two copies for 1 minute (1 HP each, your attack)</td>
+<td>Five copies; enemies can't tell which is real</td>
+<td>None</td>
+<td>Copies argue with you</td>
+</tr>
+<tr>
+<td>Precognition</td>
+<td>An ally is about to be hit by a surprise attack</td>
+<td>Can't be surprised</td>
+<td>Portent: two d20s at dawn to swap in</td>
+<td>Foresight on you or an ally, 1 minute</td>
+<td>Wis (Insight)</td>
+<td>Disadvantage on your first Wis save each day</td>
+</tr>
+<tr>
+<td>Force fields</td>
+<td>An explosion or burst fire hits you and your allies</td>
+<td>Reaction: +2 AC to someone within 30 ft</td>
+<td>Shield on you or an ally, or a 10-ft wall for 1 minute</td>
+<td>Wall of Force</td>
+<td>Con save under fire</td>
+<td>A faint hum: disadvantage on Stealth</td>
+</tr>
+<tr>
+<td>Gravity</td>
+<td>You fall, or a structure collapses around you</td>
+<td>Fall without damage; walk slowly up walls</td>
+<td>Difficult terrain area, or pin a creature (Str save, restrained)</td>
+<td>Reverse Gravity, 50-ft cylinder</td>
+<td>Power vs Str</td>
+<td>Small objects drift toward you</td>
+</tr>
+<tr>
+<td>Luck manipulation</td>
+<td>You roll a natural 1 on a death save</td>
+<td>Once per scene, reroll a natural 1</td>
+<td>Bless or Bane</td>
+<td>One roll this scene is an automatic 20 (or 1)</td>
+<td>None</td>
+<td>Bad luck lands on whoever stands next to you</td>
+</tr>
+<tr>
+<td>Fusion</td>
+<td>You and an ally within 5 ft both drop below half HP</td>
+<td>Mind-link with one willing ally within 1 mile; Help them as a bonus action from up to 30 ft</td>
+<td>Fuse with a willing adjacent ally for 1 minute: one being, fly 30 ft (see Fusion below)</td>
+<td>Perfect fusion for 1 minute: fly 60 ft, one extra action per turn, one free Tier 2 use of either partner's power</td>
+<td>Con save to hold the fusion</td>
+<td>Memory bleed: after each fusion, each partner learns one secret of the other</td>
+</tr>
+</tbody>
+</table></div></div></section><section id="super-strength"><h2><span class="num">03</span>Super strength<a class="lk noprint" href="#super-strength" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body can move what no human should: car doors, steel bars, people. Strength doesn't make them precise, so aiming, catching and being gentle still take rolls.</p>
+<h3 id="super-strength-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: someone the character cares about is pinned, crushed or trapped. On a surge, for 1 minute they gain the Tier 1 benefits and can lift or shove one object of up to 2,000 lb (a car, a fallen beam) with no roll.</li>
+<li><strong>Tier 1 (at will).</strong> Advantage on Strength checks. Carrying, pushing, dragging and lifting capacity ×4. Unarmed strikes deal 1d8 + Str bludgeoning. Wooden doors break automatically; steel doors are Str (Athletics) DC 15 instead of 18.</li>
+<li><strong>Tier 2 (major).</strong> Action: lift a Large object within 5 ft (car, dumpster, vending machine) and hurl it. Either a 30-ft line, 5 ft wide, where each creature makes a Dex save (4d10 bludgeoning, half on a success), or one creature within 60 ft with a power attack (4d10 on a hit).</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: stomp. Every creature within 30 ft makes a Str save: 6d10 thunder and prone on a fail, half and standing on a success. Objects and structures take double damage, and windows break within 100 ft.</li>
+</ul>
+<h3 id="super-strength-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifting the end of a car off someone</td>
+<td>Str (Athletics) DC 15, with advantage</td>
+</tr>
+<tr>
+<td>Tearing off a car door as a shield</td>
+<td>Action, Str DC 13; it gives half cover (+2 AC) and breaks after 20 damage</td>
+</tr>
+<tr>
+<td>Grappling</td>
+<td>Advantage, and you can grapple Large creatures</td>
+</tr>
+<tr>
+<td>Holding a closing elevator door or gate</td>
+<td>Str DC 15 each round</td>
+</tr>
+<tr>
+<td>Throwing a person</td>
+<td>Grappled creature, 20 ft, 2d6 bludgeoning to it and anything it hits</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="super-strength-drawback-and-look">Drawback and look</h3>
+<p>The character breaks fragile things by accident. Under stress, handling anything delicate (a phone, a handshake, a door handle) takes Dex (Sleight of Hand) DC 10 or it breaks. Players choose the look: veins that glow, skin that hardens like stone, or nothing visible at all.</p></div></section><section id="flight"><h2><span class="num">04</span>Flight<a class="lk noprint" href="#flight" aria-label="Link to this section">#</a></h2><div class="body"><p>The character can leave the ground. At first it's hops and glides; at full strength they break the sound barrier. Flying in 2003 means being seen, so it's best used at night, indoors or in an emergency.</p>
+<h3 id="flight-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: falling 20 ft or more. On a surge, the fall stops and the character drifts down safely, then can fly 30 ft for the next minute.</li>
+<li><strong>Tier 1 (at will).</strong> Fly speed 20 ft. The character must end each turn on the ground or a surface, or fall. They can't carry more than 50 lb while flying.</li>
+<li><strong>Tier 2 (major).</strong> Action: fly speed 60 ft for 10 minutes. They can hover and can carry one Medium creature.</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: supersonic dive. Fly up to 300 ft in a straight line. Where it ends, every creature within 10 ft makes a Dex save: 8d6 bludgeoning on a fail, half on a success. The character takes 2d6. The sonic boom is heard across the city (+1 Heat).</li>
+</ul>
+<h3 id="flight-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catching a falling ally</td>
+<td>Reaction, only while Tier 2 is active; Dex (Acrobatics) DC 13</td>
+</tr>
+<tr>
+<td>Flying in wind, rain or near power lines</td>
+<td>Dex (Acrobatics) DC 13 each minute; fail = drop 20 ft</td>
+</tr>
+<tr>
+<td>Escaping a rooftop</td>
+<td>Tier 2</td>
+</tr>
+<tr>
+<td>Being seen</td>
+<td>Anyone outside looks up on a d6 roll of 1 to 3 in daylight (+1 Heat)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flight-drawback-and-look">Drawback and look</h3>
+<p>The character's balance on the ground suffers: disadvantage on saves against being knocked prone while not flying. Looks: a heat shimmer under their feet, dust swirling, or no sign at all.</p></div></section><section id="telekinesis"><h2><span class="num">05</span>Telekinesis<a class="lk noprint" href="#telekinesis" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves things with their mind. Early on it's light objects at a distance; at full strength it lifts cars and holds people in the air.</p>
+<h3 id="telekinesis-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: something is about to hit the character or an ally (a bullet, a car, a falling beam). As a reaction on a surge, the attack automatically misses or the object stops and drops.</li>
+<li><strong>Tier 1 (at will).</strong> Action: an invisible force within 60 ft lifts or moves up to 30 lb, opens doors, presses buttons or pulls a pin. It can't attack or wield weapons.</li>
+<li><strong>Tier 2 (major).</strong> Action, a creature within 60 ft makes a Str save. On a fail, choose: push it 15 ft, lift it 15 ft (restrained in the air until the end of your next turn), or tear away its weapon (it lands 30 ft away). Or move an object of up to 500 lb 30 ft, or hurl an object at a creature (power attack, 3d8 bludgeoning).</li>
+<li><strong>Tier 3 (overdrive).</strong> The Telekinesis spell for up to 10 minutes: each action, move a creature (Str save) or an object of up to 1,000 lb up to 30 ft.</li>
+</ul>
+<h3 id="telekinesis-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Picking a lock from across the room</td>
+<td>Thieves' tools check with disadvantage</td>
+</tr>
+<tr>
+<td>Grabbing a gun off a table at 60 ft</td>
+<td>Tier 1, no roll if no one holds it</td>
+</tr>
+<tr>
+<td>Pulling a gun from someone's hand</td>
+<td>Tier 2</td>
+</tr>
+<tr>
+<td>Catching a bullet</td>
+<td>Only the Tier 0 surge</td>
+</tr>
+<tr>
+<td>Holding a door shut</td>
+<td>Tier 1 counts as a Str 14 creature pushing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="telekinesis-drawback-and-look">Drawback and look</h3>
+<p>Nosebleeds: each Tier 2 use costs 1 HP. Looks: a ripple in the air, a hum, objects outlined in faint light.</p></div></section><section id="teleportation"><h2><span class="num">06</span>Teleportation<a class="lk noprint" href="#teleportation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character steps through space: short blinks at first, then across buildings with allies in tow. It's the best escape power in the game, so it's limited by sight and by what the character knows.</p>
+<h3 id="teleportation-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: trapped with no way out, in mortal danger. On a surge, the character teleports up to 60 ft to a space they can see or remember.</li>
+<li><strong>Tier 1 (at will).</strong> Bonus action, once per turn: teleport 10 ft to an unoccupied space you can see, including through bars or glass. You can't bring anyone. It escapes grapples and handcuffs (the cuffs stay behind).</li>
+<li><strong>Tier 2 (major).</strong> Bonus action: teleport 60 ft to a space you can see, bringing one willing creature you're touching.</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: teleport up to 500 ft to a place you can see, describe or have visited, bringing up to 3 willing creatures you're touching. If the space is occupied, everyone takes 4d6 force and the jump fails.</li>
+</ul>
+<h3 id="teleportation-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing out of sight</td>
+<td>Int (Investigation) DC 13 to pick a spot no one is watching</td>
+</tr>
+<tr>
+<td>Into a locked room never seen</td>
+<td>Tier 3 only, with a description; DC 15 or arrive 1d10 × 10 ft off</td>
+</tr>
+<tr>
+<td>Behind an enemy to attack</td>
+<td>Tier 1, but the drawback gives that first attack disadvantage</td>
+</tr>
+<tr>
+<td>Carrying stolen goods</td>
+<td>Only what you can carry; nothing bolted down</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="teleportation-drawback-and-look">Drawback and look</h3>
+<p>The character arrives slightly out of sync: their first attack after any teleport has disadvantage. Looks: a pop of air, a smell of ozone, a few seconds of static in nearby radios.</p></div></section><section id="invisibility"><h2><span class="num">07</span>Invisibility<a class="lk noprint" href="#invisibility" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends light around themselves. It starts as a talent for vanishing into shadow and grows into full invisibility that holds even mid-fight.</p>
+<h3 id="invisibility-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: hiding from someone who means to kill the character. On a surge, they turn invisible for 1 minute or until they attack.</li>
+<li><strong>Tier 1 (at will).</strong> Advantage on Stealth checks in dim light or darkness. You can try to hide when only lightly obscured (a crowd, light fog, a dim hallway).</li>
+<li><strong>Tier 2 (major).</strong> Action: you turn invisible for 1 minute. It ends early if you attack or use a power on a creature.</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: you or one ally you touch turn invisible for 1 minute, and attacking doesn't end it.</li>
+</ul>
+<h3 id="invisibility-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clothes and gear</td>
+<td>What you wear and carry when it starts turns invisible too; things you pick up afterward don't</td>
+</tr>
+<tr>
+<td>Guard dogs</td>
+<td>Dogs smell you: they find you on a Wis (Perception) DC 13</td>
+</tr>
+<tr>
+<td>Rain, snow, flour, paint</td>
+<td>Outlines you; you lose the benefit until you're clean</td>
+</tr>
+<tr>
+<td>Footprints and doors</td>
+<td>Perception DC 13 to notice a door opening by itself</td>
+</tr>
+<tr>
+<td>Being grabbed</td>
+<td>Attackers have disadvantage, but grappling you still works once they find you</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="invisibility-drawback-and-look">Drawback and look</h3>
+<p>Cameras never record the character, even when they're visible. ID photos come out blank and security tapes show empty space, which can raise more questions than it answers. Look: a shimmer like heat haze for a moment as they fade.</p></div></section><section id="energy-blast"><h2><span class="num">08</span>Energy blast<a class="lk noprint" href="#energy-blast" aria-label="Link to this section">#</a></h2><div class="body"><p>The character throws raw energy. When the power is gained, the player picks its type: fire, cold, lightning or radiant. It's the simplest attack power and the loudest one.</p>
+<h3 id="energy-blast-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: the character takes damage while already below half HP. On a surge, energy bursts out of them: everyone within 10 ft, allies included, makes a Dex save or takes 2d6 of their energy type.</li>
+<li><strong>Tier 1 (at will).</strong> Action: power attack against a creature within 120 ft, 1d10 damage of your type. It rises to 2d10 at level 5, 3d10 at level 11 and 4d10 at level 17.</li>
+<li><strong>Tier 2 (major).</strong> Action, choose: three bolts (three power attacks at 120 ft, 2d6 each), or a 100-ft line, 5 ft wide, where each creature makes a Dex save (8d6, half on a success).</li>
+<li><strong>Tier 3 (overdrive).</strong> Action, choose: a 20-ft-radius blast up to 150 ft away (Dex save, 10d6, half on a success), or a 60-ft cone (Con save, 8d8, half on a success).</li>
+</ul>
+<h3 id="energy-blast-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burning or shocking through a lock</td>
+<td>Tier 1 at the lock: AC 15, 10 HP</td>
+</tr>
+<tr>
+<td>Lighting a dark room</td>
+<td>Tier 1 as a glow for 1 minute, no roll</td>
+</tr>
+<tr>
+<td>Fire in a building</td>
+<td>Fire blasts set flammable things alight; sprinklers go off on a d6 roll of 1 to 3</td>
+</tr>
+<tr>
+<td>Stun instead of kill</td>
+<td>Lightning only: drop a creature at 0 HP to unconscious instead of dying</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="energy-blast-drawback-and-look">Drawback and look</h3>
+<p>On a natural 1 with any energy blast, every electronic device within 10 ft fries, including the party's phones, and one energy cell within 10 ft loses half its charge. The look is the player's choice: flames along the arms, frost on the breath, crackling fingers.</p></div></section><section id="telepathy"><h2><span class="num">09</span>Telepathy<a class="lk noprint" href="#telepathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character hears minds. At first only by touch; later across a room; at full strength, they can take someone over for a minute. It's the best interrogation power, and the most invasive.</p>
+<h3 id="telepathy-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: someone within 30 ft is terrified, or lying about life and death. On a surge, the character hears that person's surface thoughts clearly for 1 minute: the fear, or the truth behind the lie.</li>
+<li><strong>Tier 1 (at will).</strong> Touch a creature to read its surface thoughts (about one sentence). An unwilling creature makes a Wis save; on a success it reads nothing and feels the intrusion. You can also send a one-way thought to a creature you can see within 30 ft.</li>
+<li><strong>Tier 2 (major).</strong> Choose: probe minds within 30 ft for 1 minute, reading surface thoughts and digging deeper with a Wis save; or plant a suggestion of up to 25 words (Wis save) that the target follows for up to 8 hours if it sounds reasonable.</li>
+<li><strong>Tier 3 (overdrive).</strong> Take control of one person within 60 ft for 1 minute (Wis save). They repeat the save each time they take damage.</li>
+</ul>
+<h3 id="telepathy-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spotting a lie</td>
+<td>Advantage on Insight against Deception while touching them</td>
+</tr>
+<tr>
+<td>Silent team talk</td>
+<td>Tier 1, one direction only; the listener can't answer by thought</td>
+</tr>
+<tr>
+<td>Reading a Stitcher</td>
+<td>They have advantage on the save while their tether works</td>
+</tr>
+<tr>
+<td>Finding a hidden person</td>
+<td>Tier 2 senses thinking minds within 30 ft, even through walls</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="telepathy-drawback-and-look">Drawback and look</h3>
+<p>Crowds are loud: disadvantage on Perception checks in groups of 20 or more. Using Tier 2 or 3 on a 2003 civilian leaves them with a headache and a memory of a voice that wasn't theirs. Look: the eyes unfocus or flicker.</p></div></section><section id="technopathy"><h2><span class="num">10</span>Technopathy<a class="lk noprint" href="#technopathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character speaks to machines and machines listen. 2003 electronics are simple enough to bend completely; 20XX tech not so much.</p>
+<h3 id="technopathy-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: a machine is about to kill the character or an ally (a car, an elevator, a door, an automated gun). On a surge, that machine obeys one command, such as stop, open, or turn off.</li>
+<li><strong>Tier 1 (at will).</strong> Touch a 2003 device to talk to it: unlock it, read its files, start it, stop it or crash it. Use the power ability instead of Int (Technology) for hacks on that device, with advantage.</li>
+<li><strong>Tier 2 (major).</strong> For 1 minute, control every device within 60 ft: cameras show what you want, phones go dead, car doors lock, lights flicker. Issuing new commands takes your action each turn.</li>
+<li><strong>Tier 3 (overdrive).</strong> For 10 minutes, control a whole building's systems or a city grid of several blocks: traffic lights, power, alarms, elevators.</li>
+</ul>
+<h3 id="technopathy-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hacking from a keyboard</td>
+<td>Advantage on each hacking stage; still 3 Trace to get caught</td>
+</tr>
+<tr>
+<td>An ATM</td>
+<td>Tier 1 can make one spit out cash; +1 Heat each time</td>
+</tr>
+<tr>
+<td>20XX tech (Goon gear, drones)</td>
+<td>Disadvantage; Tier 2 can lock a Goon's carapace (Con save or restrained 1 round)</td>
+</tr>
+<tr>
+<td>A car with no computer (older than about 1990)</td>
+<td>Nothing to talk to</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="technopathy-drawback-and-look">Drawback and look</h3>
+<p>Electronics glitch around the character: calls drop, TVs flicker, and they can't use a pay phone without static. Look: screens flash green or show their face for a frame.</p></div></section><section id="shapeshifting"><h2><span class="num">11</span>Shapeshifting<a class="lk noprint" href="#shapeshifting" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body is clay. It starts with small changes to the face and grows into becoming another person entirely, voice and fingerprints included. It's the ultimate con artist's power.</p>
+<h3 id="shapeshifting-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: an enemy recognizes the character and they're cornered. On a surge, their body morphs for 1 minute.</li>
+<li><strong>Tier 1 (at will).</strong> Action: change your face, hair, skin, eyes and build for up to 1 hour. It's physical, so touch doesn't give it away. Height can change by up to a foot. Clothes don't change.</li>
+<li><strong>Tier 2 (major).</strong> For 1 hour, choose: grow natural weapons (claws, 1d6 + Str slashing), adapt to water (breathe underwater, swim speed 30 ft), or become a beast with a CR no higher than half your level (you use the beast's stats and return to your own body and HP when it drops to 0).</li>
+<li><strong>Tier 3 (overdrive).</strong> Become a specific person you've touched in the last 24 hours for 1 hour: voice, fingerprints, retinas and all. You have advantage on Deception checks to pass as them.</li>
+</ul>
+<h3 id="shapeshifting-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passing as a generic person (a cop, a janitor)</td>
+<td>Tier 1 and a costume; Cha (Deception) vs Insight only if someone looks closely</td>
+</tr>
+<tr>
+<td>Passing as a specific person</td>
+<td>Tier 1 copies the face only; people who know them get Insight with advantage. Tier 3 fixes that</td>
+</tr>
+<tr>
+<td>Escaping cuffs</td>
+<td>Tier 1 can shrink the hands: Dex (Sleight of Hand) DC 13</td>
+</tr>
+<tr>
+<td>Fooling a Stitcher</td>
+<td>They notice on a Wis (Perception) DC 15; their tech sees through Tier 1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shapeshifting-drawback-and-look">Drawback and look</h3>
+<p>The character's face drifts while they sleep; they wake up looking slightly different and must concentrate to look like themselves (anyone who knows them gets Insight DC 10 to notice). Look: skin ripples like water while it changes.</p></div></section><section id="healing-factor"><h2><span class="num">12</span>Healing factor<a class="lk noprint" href="#healing-factor" aria-label="Link to this section">#</a></h2><div class="body"><p>The character doesn't stay down. Wounds close in seconds; at full strength they get up from injuries that should kill them. It's not flashy, but it keeps the party's tank alive.</p>
+<h3 id="healing-factor-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: dropping to 0 HP. On a surge, the character regains 1d10 + Con modifier HP and can stand up for free.</li>
+<li><strong>Tier 1 (at will).</strong> At the start of each of your turns, regain 1 HP if you have at least 1 HP. Bleeding ends on its own at the end of your turn. Lost fingers and limbs grow back over a month.</li>
+<li><strong>Tier 2 (major).</strong> Bonus action: spend any number of Hit Dice and heal that much immediately.</li>
+<li><strong>Tier 3 (overdrive).</strong> Regeneration. When you would die, your body burns itself new instead: full HP, a new face and a shifted personality. You have 5 regenerations in a lifetime. You can hold one off for up to 12 hours to reach somewhere safe, or deny it and die. Full rules below.</li>
+</ul>
+<h3 id="healing-factor-regeneration-tier-3">Regeneration (Tier 3)</h3>
+<p>Regeneration replaces the usual once-per-long-rest overdrive. It starts on its own when the character would die, as long as they have regenerations left, but the character chooses what happens next: let it happen, hold it off for up to 12 hours until they're somewhere safe, or deny it and die.</p>
+<ul>
+<li><strong>When it starts:</strong> the character fails their third death save, takes massive damage that would kill them outright, or is hit by an instant-death effect. Instead of dying, they drop to 1 HP and stay conscious, and the regeneration begins: their hands and face start to glow.</li>
+<li><strong>Letting it happen:</strong> at the start of their next turn (or right away, if they choose), they regenerate where they are. Which kind of regeneration it is depends on where they are (see the table below).</li>
+<li><strong>The release (1 round):</strong> energy pours out of them. What it looks like (light, fire, static, smoke, anything) is up to the player. They're incapacitated for that round but still conscious. Unless it's a controlled regeneration, every creature within 10 ft, allies included, makes a Dex save against the power save DC: 4d10 radiant on a fail, half on a success. Loose paper burns, and electronics within 10 ft short out.</li>
+<li><strong>Knocked out after, not before:</strong> when the release ends, the character has full HP. If the sickness has left them at 3 or more levels of exhaustion, they then fall unconscious for 1 minute, or until a creature uses its action to shake them awake.</li>
+<li><strong>Holding it off:</strong> the character can delay the regeneration to reach somewhere safe. While holding it, they stay at 1 HP and can't regain HP, they have disadvantage on attacks and ability checks, and the glow gives them disadvantage on Stealth (+1 Heat if a civilian sees it). At the end of each hour (or the start of each of their turns in combat) they make a Con save, DC 10, +2 for every earlier success. On a fail, or if they take any damage, it happens at once, wherever they are. They can hold it for at most 12 hours.</li>
+<li><strong>Denying it:</strong> as an action, the character can choose to refuse the regeneration and die. They make a Con save, DC 15. On a success, the energy burns out inside them and they die; the death is final. On a fail, the body won't let go: they regenerate immediately, wherever they are, as an in-combat or calm regeneration.</li>
+<li><strong>Doing nothing:</strong> a character at peace with dying can also simply not fight it: if they let a held regeneration run out its 12 hours while unconscious or asleep, it happens anyway. Denying it is the only way to choose death.</li>
+<li><strong>A new body:</strong> full HP, every condition removed, lost limbs restored. Face, build, voice and apparent age all change, and height can shift by up to a foot. Fingerprints change too, so fake IDs, cover identities and old photos no longer match. Roll on the new-body table below to see what changes most; the player then describes the details.</li>
+<li><strong>A new personality:</strong> memories, class, level, skills and proficiencies stay the same. Replace one personality trait, ideal, bond or flaw (roll on the table below, or choose). The player may also swap any two ability scores to fit the new body.</li>
+<li><strong>Aftershocks:</strong> during the sickness, the DM can once have the character act on an odd impulse. If they would die again within 24 hours of regenerating, the next regeneration only starts on a d6 roll of 4 to 6.</li>
+<li><strong>The cost:</strong> +1 Paradox each time. A witnessed regeneration is +2 Heat for the party, but the character's own face is now unknown to everyone who was hunting it.</li>
+<li><strong>The limit:</strong> 5 regenerations in a lifetime. Track them with the regeneration boxes on the character sheet. After the fifth, death is final.</li>
+<li><strong>Sharing the energy:</strong> within 10 minutes of regenerating, the character can touch a dying or badly hurt creature to restore all of its HP. This spends one extra regeneration from the 5.</li>
+</ul>
+<h3 id="healing-factor-three-kinds-of-regeneration">Three kinds of regeneration</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Where it happens</th>
+<th>The release</th>
+<th>Regeneration sickness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controlled</td>
+<td>Inside the regeneration bay of the party's Inkwell vehicle (see <em>Time travel and Paradox</em>)</td>
+<td>Contained by the bay: no damage to anyone</td>
+<td>0 exhaustion; disadvantage on Int and Wis checks for 1 hour</td>
+</tr>
+<tr>
+<td>Calm</td>
+<td>Out of combat, with no enemy in sight</td>
+<td>4d10 radiant to everyone within 10 ft (Dex save, half)</td>
+<td>1 level of exhaustion; disadvantage on Int and Wis checks for 24 hours</td>
+</tr>
+<tr>
+<td>In combat</td>
+<td>During a fight or under threat</td>
+<td>4d10 radiant to everyone within 10 ft (Dex save, half)</td>
+<td>3 levels of exhaustion (so they fall unconscious afterward); disadvantage on Int and Wis checks for 24 hours</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="healing-factor-new-body-d6">New body (d6)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>d6</th>
+<th>What changes most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Apparent age: 1d20 years older or younger (roll even/odd)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Height and build</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hair, eyes and skin</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Voice and accent</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A new habit or tic (humming, a catchphrase, a food craving)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Everything: roll twice more and combine both</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="healing-factor-new-personality-d6">New personality (d6)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>d6</th>
+<th>The new self is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bolder and more reckless</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kinder and softer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Colder and more distant</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Funnier and more theatrical</td>
+</tr>
+<tr>
+<td>5</td>
+<td>More anxious and careful</td>
+</tr>
+<tr>
+<td>6</td>
+<td>More ruthless</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="healing-factor-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poison and disease</td>
+<td>Advantage on Con saves against them</td>
+</tr>
+<tr>
+<td>Hospital visits</td>
+<td>Doctors notice wounds healing too fast (+1 Heat if they see an X-ray)</td>
+</tr>
+<tr>
+<td>Being the decoy</td>
+<td>The best reason to stand in the open and draw fire</td>
+</tr>
+<tr>
+<td>Dying anyway</td>
+<td>Tier 1 doesn't work at 0 HP. Before Tier 3, massive damage still kills; after it, death triggers a regeneration while any are left</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="healing-factor-drawback-and-look">Drawback and look</h3>
+<p>Painkillers, nanite injectors and healing from other characters work at half strength on this body. Look: wounds steam and close, bullets push themselves out.</p></div></section><section id="phasing"><h2><span class="num">13</span>Phasing<a class="lk noprint" href="#phasing" aria-label="Link to this section">#</a></h2><div class="body"><p>The character slips partly out of the physical world. Thin things first, then whole walls; at full strength they're a ghost that nothing from 2003 can touch.</p>
+<h3 id="phasing-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: about to be crushed, shot point blank or restrained. As a reaction on a surge, that attack or effect passes through the character, and they stay intangible until the end of their next turn.</li>
+<li><strong>Tier 1 (at will).</strong> Move through thin barriers up to 2 inches thick (curtains, thin doors, drywall) as part of your movement; each one costs 10 ft of movement.</li>
+<li><strong>Tier 2 (major).</strong> For 1 minute, move through walls, floors and objects as difficult terrain. Ranged attacks against you have disadvantage. If you end your turn inside an object, you're shunted to the nearest open space and take 1d10 force per 5 ft moved.</li>
+<li><strong>Tier 3 (overdrive).</strong> For 1 minute, become fully intangible: immune to damage from 2003 weapons, able to pass through anything, but unable to touch, carry or attack anything.</li>
+</ul>
+<h3 id="phasing-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taking damage while phased (Tier 2)</td>
+<td>Con save, DC 10 or half the damage, or the phase ends</td>
+</tr>
+<tr>
+<td>Carrying things through a wall</td>
+<td>Only what you wear and hold, up to 20 lb</td>
+</tr>
+<tr>
+<td>Phasing an ally</td>
+<td>Not possible; only yourself</td>
+</tr>
+<tr>
+<td>Vaults, safes, server rooms</td>
+<td>Tier 2 gets you in; you still need to open the safe from the inside</td>
+</tr>
+<tr>
+<td>20XX energy weapons</td>
+<td>They still hit you at Tier 3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="phasing-drawback-and-look">Drawback and look</h3>
+<p>The character drops things when startled (Wis save DC 10), because their hands go partly intangible. Look: they turn translucent and blurred at the edges.</p></div></section><section id="duplication"><h2><span class="num">14</span>Duplication<a class="lk noprint" href="#duplication" aria-label="Link to this section">#</a></h2><div class="body"><p>The character splits into copies of themselves. One copy at first, five at full strength. The copies are fragile but real enough to fight.</p>
+<h3 id="duplication-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: alone and outnumbered 3 to 1. On a surge, two copies appear for 1 minute; they can only take the Help or Dodge action.</li>
+<li><strong>Tier 1 (at will).</strong> Action: one copy appears within 5 ft for 1 minute or until it takes damage. It has 1 HP and your AC. It can take the Help action or distract (you get advantage on Stealth or Sleight of Hand while it does).</li>
+<li><strong>Tier 2 (major).</strong> Two copies for 1 minute. Each has 1 HP and acts on your turn, making one attack with a copy of your weapon at your bonus.</li>
+<li><strong>Tier 3 (overdrive).</strong> Five copies for 1 minute. Whenever a creature attacks you, roll a d6; on 1 to 5 it hits a copy instead.</li>
+</ul>
+<h3 id="duplication-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copied gear</td>
+<td>Copies carry copies of your gear, which vanish if taken more than 30 ft from a copy</td>
+</tr>
+<tr>
+<td>Being in two places at once</td>
+<td>A copy can stand somewhere for 1 minute; it can't go further than 120 ft from you</td>
+</tr>
+<tr>
+<td>Alibis</td>
+<td>Not long enough to work: copies last a minute</td>
+</tr>
+<tr>
+<td>Copies' senses</td>
+<td>You don't see what they see unless they come back and merge (action)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="duplication-drawback-and-look">Drawback and look</h3>
+<p>The copies argue with the character. Once per scene, the DM can have a copy do something the character didn't intend. Look: the copies are perfect, except each wears a slightly different expression.</p></div></section><section id="precognition"><h2><span class="num">15</span>Precognition<a class="lk noprint" href="#precognition" aria-label="Link to this section">#</a></h2><div class="body"><p>The character sees seconds, then minutes, ahead. They are never caught off guard, and at full strength they move through a fight as if they've already seen it.</p>
+<h3 id="precognition-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: an ally is about to be hit by a surprise attack. On a surge, the character shouts a warning in time: the ally isn't surprised and the attack has disadvantage.</li>
+<li><strong>Tier 1 (at will).</strong> You can't be surprised, and you add your power ability modifier to initiative.</li>
+<li><strong>Tier 2 (major).</strong> After each long rest, roll two d20s and write them down. Each Tier 2 use lets you replace any roll you can see (yours, an ally's or an enemy's) with one of those numbers, before the result is known. Unused numbers are lost at the next long rest.</li>
+<li><strong>Tier 3 (overdrive).</strong> For 1 minute, you or an ally you touch has advantage on all attacks, checks and saves, and attacks against them have disadvantage.</li>
+</ul>
+<h3 id="precognition-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guessing what an NPC will do next</td>
+<td>Wis (Insight) DC 15: the DM tells you their next action</td>
+</tr>
+<tr>
+<td>Gambling</td>
+<td>A Tier 2 number can win one bet; big wins are +1 Heat</td>
+</tr>
+<tr>
+<td>Stock tips and lottery numbers</td>
+<td>No: the power sees minutes, not months</td>
+</tr>
+<tr>
+<td>Ambush ahead</td>
+<td>On a long trip, the DM may give one vision of danger per day</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="precognition-drawback-and-look">Drawback and look</h3>
+<p>The character gets flashes of tomorrow when they wake: disadvantage on their first Wis save each day. Look: their eyes track things before they happen; they sometimes answer questions before they're asked.</p></div></section><section id="force-fields"><h2><span class="num">16</span>Force fields<a class="lk noprint" href="#force-fields" aria-label="Link to this section">#</a></h2><div class="body"><p>The character projects hard barriers of energy. It starts as a quick block for an ally and grows into walls no 2003 weapon can break. It's the purest defensive power.</p>
+<h3 id="force-fields-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: an explosion or burst fire hits the character and their allies. On a surge, a dome forms: the character and every ally within 10 ft take no damage from that effect.</li>
+<li><strong>Tier 1 (at will).</strong> Reaction: give a creature you can see within 30 ft +2 AC against one attack.</li>
+<li><strong>Tier 2 (major).</strong> Choose: as a reaction, you or an ally within 30 ft gets +5 AC until the start of your next turn (including against the triggering attack); or, as an action, raise a transparent wall 10 ft long and 10 ft high within 60 ft for 1 minute (AC 15, 30 HP).</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: an unbreakable wall or dome (the Wall of Force spell) for up to 10 minutes. Nothing physical passes through.</li>
+</ul>
+<h3 id="force-fields-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holding a wall under fire</td>
+<td>When you take damage while a wall is up, Con save (DC 10 or half the damage) or the wall drops</td>
+</tr>
+<tr>
+<td>Blocking a door</td>
+<td>Tier 2 wall seals it for 1 minute</td>
+</tr>
+<tr>
+<td>Trapping an enemy</td>
+<td>A Tier 3 dome can hold one inside; Tier 2 walls can't enclose anyone</td>
+</tr>
+<tr>
+<td>Catching a falling person</td>
+<td>Tier 2 wall as a platform, no roll</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="force-fields-drawback-and-look">Drawback and look</h3>
+<p>The character gives off a faint hum: disadvantage on Stealth checks. Look: hexagon patterns, glassy light, or a heat shimmer that the player chooses.</p></div></section><section id="gravity"><h2><span class="num">17</span>Gravity<a class="lk noprint" href="#gravity" aria-label="Link to this section">#</a></h2><div class="body"><p>The character changes how heavy things are. They start by never falling and walking up walls; at full strength they can flip gravity in a whole area and send a squad into the sky.</p>
+<h3 id="gravity-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: the character falls, or a structure collapses around them. On a surge, gravity within 10 ft drops to almost nothing for 1 minute: people float down gently and debris hangs in the air.</li>
+<li><strong>Tier 1 (at will).</strong> You never take falling damage. You can walk up walls at half speed (but not across ceilings).</li>
+<li><strong>Tier 2 (major).</strong> Action, choose: make a 20-ft-radius area within 60 ft heavy for 1 minute (difficult terrain; creatures that start a turn there make a Str save or fall prone); or pin one creature within 60 ft (Str save or restrained, repeating the save at the end of each of its turns, up to 1 minute).</li>
+<li><strong>Tier 3 (overdrive).</strong> Action: reverse gravity in a cylinder 50 ft wide and 100 ft high for 1 minute. Everything not anchored falls upward (Dex save to grab something).</li>
+</ul>
+<h3 id="gravity-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumping</td>
+<td>Triple your jump distance by lightening yourself, no roll</td>
+</tr>
+<tr>
+<td>Slowing a falling ally</td>
+<td>Reaction while Tier 1 is active, within 30 ft: they take half damage</td>
+</tr>
+<tr>
+<td>Pinning a car</td>
+<td>Tier 2 pin works on vehicles: they can't move for the duration</td>
+</tr>
+<tr>
+<td>Bullets</td>
+<td>Tier 2 heavy zone gives ranged attacks through it disadvantage</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gravity-drawback-and-look">Drawback and look</h3>
+<p>Small objects drift toward the character: coins, paper, crumbs. Disadvantage on Sleight of Hand checks to hide small items. Look: the air around them warps like a lens.</p></div></section><section id="luck-manipulation"><h2><span class="num">18</span>Luck manipulation<a class="lk noprint" href="#luck-manipulation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends chance. Dice simply land their way more often. It's subtle, hard to prove and very useful, which makes it the con artist's favorite power after shapeshifting.</p>
+<h3 id="luck-manipulation-tiers-in-detail">Tiers in detail</h3>
+<ul>
+<li><strong>Tier 0 (dormant) surge.</strong> Trigger: rolling a natural 1 on a death save. On a surge, it counts as a natural 20: the character regains 1 HP.</li>
+<li><strong>Tier 1 (at will).</strong> Once per scene, when you roll a natural 1 on an attack, check or save, reroll it and use the new roll.</li>
+<li><strong>Tier 2 (major).</strong> For 1 minute, choose: up to three allies add 1d4 to attacks and saves, or up to three enemies within 30 ft subtract 1d4 from theirs (Cha save to resist).</li>
+<li><strong>Tier 3 (overdrive).</strong> Before any one roll this scene by a creature within 60 ft, declare it: that roll is an automatic 20 or an automatic 1.</li>
+</ul>
+<h3 id="luck-manipulation-common-uses">Common uses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casinos and card games</td>
+<td>Tier 1 and 2 work on gambling checks; it's not future knowledge, so no Paradox, but three big wins is +1 Heat</td>
+</tr>
+<tr>
+<td>Making a machine fail</td>
+<td>Tier 3 on an object's "roll": a gun jams, a car stalls, an alarm fails</td>
+</tr>
+<tr>
+<td>Lottery tickets</td>
+<td>Too many dice: the power doesn't reach that far</td>
+</tr>
+<tr>
+<td>Proving it</td>
+<td>Nobody can; that's the point</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="luck-manipulation-drawback-and-look">Drawback and look</h3>
+<p>Bad luck has to go somewhere. Once per session, the DM can make a creature standing next to the character reroll a successful roll; it might be an enemy, or a friend. Look: nothing at all, except that small things keep going right around them.</p></div></section><section id="fusion"><h2><span class="num">19</span>Fusion<a class="lk noprint" href="#fusion" aria-label="Link to this section">#</a></h2><div class="body"><p>Two player characters merge into one being for a short time. They can do it through the Fusion power, or through a piece of tech, the Fusion Harness. The fused being is strong, but the party gives up a whole character's turn to make it, and that is what keeps it balanced.</p>
+<h3 id="fusion-two-ways-to-fuse">Two ways to fuse</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Who can use it</th>
+<th>Reaches</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fusion power</strong></td>
+<td>A PC with the power, plus any willing ally</td>
+<td>Tiers 0 to 3, like any power</td>
+<td>Tier 2 uses; Tier 3 costs +1 Paradox and +1 exhaustion for both partners</td>
+</tr>
+<tr>
+<td><strong>Fusion Harness</strong> (tech)</td>
+<td>Any two PCs wearing the paired wristbands</td>
+<td>The Tier 2 fusion only, once per long rest</td>
+<td>1 energy cell per fusion, plus a sync check</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The Fusion Harness</strong> is a pair of linked brass-and-carbon wristbands from 20XX. Where the party finds one is up to the DM. A new pair can be built by copying a working pair or its plans (Int + electronics tools DC 18, 60 hours, $2,000 in parts). To fuse, both wearers take an action and the pair makes one Int (Chronics) check, DC 13. On a fail, each takes 1d10 psychic damage and nothing happens.</p>
+<h3 id="fusion-the-fused-being-tier-2">The fused being (Tier 2)</h3>
+<ul>
+<li><strong>Starting:</strong> both partners use their action while adjacent. Both must be conscious and willing; a fusion never works on someone unwilling. They become one Medium creature in either partner's space.</li>
+<li><strong>Turn:</strong> the fused being acts once per round on the higher initiative of the two: one action, one bonus action, one reaction. The partners decide together what it does; if they disagree, alternate who decides each round.</li>
+<li><strong>Hit points:</strong> the two partners' current HP added together.</li>
+<li><strong>AC:</strong> the higher of the two, +1.</li>
+<li><strong>Ability scores:</strong> each player picks three abilities. Use their character's score for those three and the partner's for the other three.</li>
+<li><strong>Proficiency:</strong> the higher bonus. Skill and save proficiencies from both.</li>
+<li><strong>What it can use:</strong> either partner's weapons, class features and spells, and the Tier 1 effect of each partner's power (Tier 2 uses still come from their owner's pool).</li>
+<li><strong>Flight:</strong> fly speed 30 ft (it can hover).</li>
+<li><strong>Two minds:</strong> advantage on saves against being charmed or frightened.</li>
+<li><strong>Holding it:</strong> when the fused being takes damage, it makes a Con save (DC 10 or half the damage, whichever is higher). On a fail, the fusion ends.</li>
+<li><strong>Ending:</strong> after 1 minute, at 0 HP, on a failed Con save, or when either partner chooses. They split into adjacent spaces, and the HP left is divided evenly (round down). If the fused being hit 0 HP, both partners are at 0 HP and making death saves.</li>
+</ul>
+<h3 id="fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</h3>
+<p>Works like the Tier 2 fusion, plus: fly speed 60 ft, one extra action each turn (Attack, Dash, Dodge or Use Object only), and one free Tier 2 use of either partner's power during the fusion. After it ends, both partners gain 1 exhaustion and the party gains +1 Paradox.</p>
+<h3 id="fusion-looks-and-roleplay">Looks and roleplay</h3>
+<p>The fused being looks like both partners, blended: one face that shifts between them, two voices speaking at once, mixed clothes and gear. It needs a name, and the players should choose it together. Fusing in public is an obvious power use (+1 Heat).</p></div></section><section id="running-powers-in-play"><h2><span class="num">20</span>Running powers in play<a class="lk noprint" href="#running-powers-in-play" aria-label="Link to this section">#</a></h2><div class="body"><p>When a player uses a power in a way no table covers, rule it by size: match the effect to a spell of the same tier, use the power save DC, and keep going.</p>
+<h3 id="running-powers-in-play-ruling-creative-uses">Ruling creative uses</h3>
+<ol>
+<li><strong>Is it within the tier?</strong> A Tier 1 trick should be about cantrip-sized; Tier 2 about a 2nd- to 3rd-level spell.</li>
+<li><strong>Is it a check or a save?</strong> If it affects a creature, the creature saves against the power DC. If it affects the world, the player rolls a check with the power ability.</li>
+<li><strong>What does failure cost?</strong> A drawback kicks in, an anomaly flickers, or the effect goes slightly wrong.</li>
+</ol>
+<h3 id="running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</h3>
+<ul>
+<li>Using a power in public needs a Cha (Deception) check to play it off; on a fail, someone films it on a camcorder (+1 Heat).</li>
+<li>Three public incidents bring Agent Prentiss and Federal Task Force 9 into the story.</li>
+<li>Stitchers have advantage on saves against powers while their chrono-tether is intact.</li>
+<li>Powers stop working inside an active bleed zone on a d6 roll of 1.</li>
+</ul>
+<h3 id="running-powers-in-play-growth">Growth</h3>
+<p>At level 8, each powered PC picks a <strong>signature trick</strong>: one specific use of their power that no longer costs a Tier 2 use (for example, a teleporter's "blink behind and strike" or a telepath's "read the room"). At level 14, they can pick a second power or a second signature trick.</p>
+<h3 id="running-powers-in-play-power-combos">Power combos</h3>
+<p>When two powered PCs combine powers on the same turn (both spend their actions), the effect is one tier stronger than either alone. A super-strong PC plus a telekinetic can launch a car; a teleporter plus a force-field user can drop a wall around an enemy squad. Each combo costs +1 Paradox.</p></div></section></div>
+  <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
+</main>
+</div>
+<button class="btn noprint" id="top" aria-label="Back to top">↑ Top</button>
+<script>// shared: theme, text size, dice roller. Exposes window.R.roll(label, mod)
+(function(){
+const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
+window.RS=st;
+const root=document.documentElement;
+const th=st.get('theme');if(th)root.dataset.theme=th;
+const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
+window.toggleTheme=function(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';st.set('theme',root.dataset.theme)};
+window.textSize=function(d){let v=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||16;v=Math.min(21,Math.max(13,v+d));root.style.setProperty('--fs',v+'px');st.set('fs',v)};
+
+const wrap=document.createElement('div');wrap.id='dice';wrap.className='noprint';
+wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller">
+<div class="row">${[4,6,8,10,12,20,100].map(n=>`<button class="btn" data-die="${n}">d${n}</button>`).join('')}</div>
+<div class="row" style="align-items:center;justify-content:space-between">
+<label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
+<label>Bonus <input type="number" id="dM" value="0"></label></div>
+<div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
+<div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+let mode='norm';
+const $=id=>wrap.querySelector('#'+id);
+const d=n=>1+Math.floor(Math.random()*n);
+function show(label,total,detail,cls){const r=$('dRes');r.textContent=total;r.className=cls||'';$('dDet').textContent=detail;
+  const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}
+function rollDie(n){const cnt=Math.max(1,Math.min(20,+$('dN').value||1)),mod=+$('dM').value||0;
+  if(n===20&&cnt===1&&mode!=='norm'){const a=d(20),b=d(20),k=mode==='adv'?Math.max(a,b):Math.min(a,b);show('d20 '+(mode==='adv'?'adv':'dis')+(mod?(mod>0?' +':' ')+mod:''),k+mod,`rolled ${a} and ${b}, kept ${k}`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),k===20?'nat20':k===1?'nat1':'');return}
+  const rs=Array.from({length:cnt},()=>d(n)),s=rs.reduce((x,y)=>x+y,0);
+  show(`${cnt}d${n}`+(mod?(mod>0?' +':' ')+mod:''),s+mod,`[${rs.join(', ')}]`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),n===20&&cnt===1?(rs[0]===20?'nat20':rs[0]===1?'nat1':''):'')}
+window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '+a;
+  if(mode!=='norm'){k=mode==='adv'?Math.max(a,b):Math.min(a,b);det=`rolled ${a} and ${b}, kept ${k}`}
+  show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
+function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='diceBtn')return open();
+  if(b.dataset.die)return rollDie(+b.dataset.die);
+  if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dicePanel').hidden&&!e.target.closest('input,textarea,select'))open(false)});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('#content section')];
+const bodies=secs.map(s=>s.querySelector('.body'));
+const orig=bodies.map(b=>b.innerHTML);
+const grps=[...document.querySelectorAll('nav .grp')];
+let marks=[],cur=-1,t=0,secN=0;
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(el,re){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{if(!re.test(n.nodeValue)){re.lastIndex=0;return}re.lastIndex=0;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,i)=>{f.append(n.nodeValue.slice(last,i));const k=document.createElement('mark');k.textContent=m;f.append(k);last=i+m.length});f.append(n.nodeValue.slice(last));n.replaceWith(f)})}
+function search(){
+  const q=$('q').value.trim();const words=q.split(/\s+/).filter(w=>w.length>0);
+  secs.forEach((s,i)=>{bodies[i].innerHTML=orig[i];s.hidden=false});
+  grps.forEach(g=>{g.classList.remove('none');g.querySelector('.n').textContent=''});
+  $('none').hidden=true;marks=[];cur=-1;
+  if(!q){$('snav').hidden=true;spy();return}
+  const has=txt=>{txt=txt.toLowerCase();return words.every(w=>txt.includes(w.toLowerCase()))};
+  const re=new RegExp(words.map(esc).sort((a,b)=>b.length-a.length).join('|'),'gi');
+  let secCount=0;
+  secs.forEach((s,i)=>{const b=bodies[i];const title=s.querySelector('h2').textContent;
+    if(!has(title)){
+      // filter blocks inside, grouped by h3
+      let groupH=null,groupHit=false,groupEls=[];const kids=[...b.children];
+      const flushG=()=>{if(groupH){const hm=has(groupH.textContent);if(hm){groupEls.forEach(e=>{e.hidden=false;e.querySelectorAll('[hidden]').forEach(x=>x.hidden=false)})}groupH.hidden=!(hm||groupHit)}};
+      kids.forEach(el=>{
+        if(el.tagName==='H3'){flushG();groupH=el;groupHit=false;groupEls=[];return}
+        groupEls.push(el);let hit=false;
+        const tbl=el.matches('.tw')?el.querySelector('table'):null;
+        if(tbl){tbl.querySelectorAll('tbody tr').forEach(tr=>{const m=has(tr.textContent);tr.hidden=!m;hit=hit||m})}
+        else if(el.matches('ul,ol')){el.querySelectorAll(':scope>li').forEach(li=>{const m=has(li.textContent);li.hidden=!m;hit=hit||m})}
+        else hit=has(el.textContent);
+        el.hidden=!hit;if(hit)groupHit=true});
+      flushG();
+      if(!b.querySelector(':scope>:not([hidden])')){s.hidden=true;grps[i].classList.add('none');return}
+    }
+    hl(s,re);const n=s.querySelectorAll('mark').length;secCount++;
+    grps[i].querySelector('.n').textContent=n||'';
+  });
+  marks=[...document.querySelectorAll('#content mark')].filter(m=>!m.closest('[hidden]'));
+  $('snav').hidden=false;
+  $('qc').textContent=marks.length?`${marks.length} match${marks.length>1?'es':''} in ${secCount} section${secCount>1?'s':''}`:'No matches';
+  $('none').hidden=secCount>0;secN=secCount;
+  if(marks.length)go(0,false);spy();
+}
+function go(i,scroll=true){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
+  $('qc').textContent=`${cur+1} of ${marks.length} · ${secN} section${secN>1?'s':''}`;if(scroll)marks[cur].scrollIntoView({block:'center',behavior:'smooth'})}
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,140)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(marks.length)go(cur+(e.shiftKey?-1:1));closeDrawer()}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
+$('q').addEventListener('focus',()=>$('kh').hidden=true);$('q').addEventListener('blur',()=>$('kh').hidden=!!$('q').value);
+$('qn').onclick=()=>go(cur+1);$('qp').onclick=()=>go(cur-1);$('qx').onclick=()=>{$('q').value='';search();$('kh').hidden=false};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();openDrawer();$('q').focus()}});
+// drawer (mobile)
+const openDrawer=()=>{if(innerWidth<=900)document.body.classList.add('drawer')};
+const closeDrawer=()=>document.body.classList.remove('drawer');
+$('menu').onclick=openDrawer;$('msearch').onclick=()=>{openDrawer();setTimeout(()=>$('q').focus(),50)};
+document.addEventListener('click',e=>{if(document.body.classList.contains('drawer')&&!e.target.closest('aside,#menu,#msearch'))closeDrawer()});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer()});
+// scrollspy
+const navA=grps.map(g=>g.querySelector(':scope>a'));
+function spy(){let idx=0;const y=Math.min(140,innerHeight*.25);secs.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<=y)idx=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4){for(let i=secs.length-1;i>=0;i--)if(!secs[i].hidden){idx=i;break}}
+  grps.forEach((g,i)=>{g.classList.toggle('open',i===idx);navA[i].classList.toggle('on',i===idx)});
+  const subs=[...grps[idx].querySelectorAll('.subs a')];let si=-1;subs.forEach((a,j)=>{const h=document.getElementById(a.hash.slice(1));if(h&&!h.hidden&&h.getBoundingClientRect().top<=y)si=j});
+  subs.forEach((a,j)=>a.classList.toggle('on',j===si));
+  $('top').classList.toggle('show',scrollY>600)}
+let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+spy();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

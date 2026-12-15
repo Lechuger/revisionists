@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revisionists">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Revisionists: Character sheet</title>
+<style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--markcur)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.icon{width:36px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.muted{color:var(--muted)}
+/* tables */
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.45}
+th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td:first-child{font-weight:500}
+/* dice roller */
+#dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
+#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#dicePanel .row .btn{flex:1 0 54px}
+#dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+#dicePanel input[type=number]{width:60px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+#dRes{font:700 40px/1.1 var(--mono);text-align:center;margin:6px 0 2px}
+#dDet{font-size:13px;color:var(--muted);text-align:center;min-height:1.4em}
+#dHist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-height:120px;overflow:auto}
+#dHist li{display:flex;justify-content:space-between;gap:8px}
+#dHist b{color:var(--text);font-family:var(--mono)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nat20{color:#2f9e44}.nat1{color:var(--warn)}
+@media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar h1{font-size:16px;margin:0 8px 0 0;font-weight:700;letter-spacing:-.01em}
+.bar select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px;font-size:14px}
+#saved{font-size:13px;color:var(--muted);margin-right:auto}
+.tabs{max-width:1080px;margin:0 auto;padding:0 20px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;font-size:13px;padding:5px 10px;border-radius:20px;color:var(--muted);text-decoration:none}
+.tabs a:hover{background:var(--soft);color:var(--text)}
+.tabs a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 20px 120px}
+.drawer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.drawer h3{margin:0 0 6px;font-size:15px}
+.drawer textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font:13px var(--mono)}
+.drawer .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;scroll-margin-top:110px}
+.card>h2{font-size:17px;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.card>h2 small{font-size:13px;font-weight:400;color:var(--muted)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 14px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.f{display:flex;flex-direction:column;gap:4px}
+.lb{font-size:12.5px;color:var(--muted);font-weight:500}
+.in{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:38px;font-size:15px}
+.in:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.in{min-height:84px;resize:vertical;line-height:1.5}
+select.in{cursor:pointer}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}
+.num{font:700 22px/1.2 var(--mono)}
+.roll{cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px;transition:background .15s}
+.roll:hover{background:var(--accent-soft);color:var(--accent)}
+.f.photo{flex-direction:row;gap:12px;align-items:center}
+#ph{width:96px;height:120px;border:1px dashed var(--line);border-radius:10px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;flex:none}
+.photo .btns{display:flex;flex-direction:column;gap:6px}
+#photoin{position:absolute;width:1px;height:1px;opacity:0}
+/* abilities */
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ab{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg)}
+.ab label{font-size:12.5px;color:var(--muted);font-weight:500}
+.ab .mod{font:700 30px/1.1 var(--mono)}
+.ab .in{width:70px;text-align:center;padding:4px;min-height:32px}
+/* saves & skills */
+.ss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.ss h3{font-size:14px;margin:0 0 6px;color:var(--muted);font-weight:600}
+.rw{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:34px;border-bottom:1px solid var(--line);font-size:14.5px}
+.rw.sv{grid-template-columns:auto minmax(0,1fr) auto}
+.rw input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0;cursor:pointer}
+.rw i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:4px}
+.rw b{font:600 15px var(--mono);min-width:2.6em;text-align:right}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv b{font:600 18px var(--mono)}
+/* vitals */
+.dots{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.dots input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.dots label{display:inline-flex;align-items:center;gap:5px;min-height:28px}
+.hpbox{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hpbox .in{width:80px}
+.px{width:100%;accent-color:var(--warn)}
+#pxl{font-weight:600;font-size:14px}
+#pxl.hi{color:var(--warn)}
+/* weapons */
+.wtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.wtools select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px;font-size:14px}
+.wt td{padding:6px;border:0}.wt th{background:none;border:0;padding:4px 6px}
+.wt td .in{min-width:64px}
+.wt tbody tr:hover td{background:none}
+.wt .rb{width:34px;height:34px;padding:0}
+/* powers */
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pb{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs{display:flex;gap:22px;flex-wrap:wrap}
+.figs div{display:flex;flex-direction:column}
+.tiers{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.tiers li{border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.tiers li b{display:block;font-size:13px}
+.tiers li.lock{opacity:.45;border-left-color:var(--line)}
+.tiers li.chk{border-left-color:var(--muted)}
+.rules{margin-top:14px;font-size:14px;color:var(--muted);background:var(--soft);border-radius:10px;padding:12px 14px}
+details.ref{margin-top:12px}
+details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+/* sig */
+.sig{font:italic 24px/1.2 Georgia,serif!important}
+@media(max-width:820px){.c2,.c3{grid-column:span 4}.c4,.c5{grid-column:span 6}.c6,.c8{grid-column:span 12}.ss,.pw{grid-template-columns:minmax(0,1fr)}.abil{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.c2,.c3,.c4,.c5{grid-column:span 6}.f.photo{grid-column:span 12;grid-row:auto!important}.skills{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.wrap,.bar,.tabs{padding-left:14px;padding-right:14px}
+  .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;padding:3px 0}.stack td::before{content:attr(data-l);font-size:12.5px;color:var(--muted)}
+  .bar{gap:6px;padding-top:8px;padding-bottom:8px}.bar h1{display:none}.bar .pr{display:none}#saved{order:9;width:100%;margin:0}}
+@media print{.top,.drawer,.wtools,.photo .btns,.hpbox,.noprint{display:none!important}.card{break-inside:avoid;border-color:#ccc}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="top noprint">
+  <div class="bar">
+    <h1>Character sheet</h1>
+    <select id="slot" aria-label="Save slot"><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option><option value="4">Slot 4</option><option value="5">Slot 5</option><option value="6">Slot 6</option></select>
+    <span id="saved">Saved</span>
+    <button class="btn" id="rest" type="button" title="Refill HP, clear power uses, charges and death saves, remove 1 exhaustion">Long rest</button>
+    <button class="btn" id="xferBtn" type="button" aria-expanded="false">Save / load</button>
+    <button class="btn pr" type="button" onclick="print()">Print</button>
+    <button class="btn" type="button" onclick="toggleTheme()">Theme</button>
+  </div>
+  <nav class="tabs" id="tabs"><a href="#ident">Identity</a><a href="#cover">Cover</a><a href="#phys">Abilities</a><a href="#apt">Saves &amp; skills</a><a href="#vital">Health</a><a href="#arm">Weapons</a><a href="#anom">Powers</a><a href="#equip">Gear</a><a href="#tech">Tech</a><a href="#psych">Story</a></nav>
+</div>
+<div class="wrap">
+<div class="drawer noprint" id="xferBox" hidden>
+  <h3>Save and load</h3>
+  <p class="hint" style="margin:0 0 10px">Everything saves automatically in this browser, in 6 slots. Slot 1 starts with a sample character, Rook. To move a character to another device, download it as a file or copy it as text.</p>
+  <div class="row2"><button class="btn" id="dl" type="button">Download file</button><label class="btn" for="upl">Open file</label><input type="file" id="upl" accept=".json,application/json" hidden><button class="btn" id="copy" type="button">Copy as text</button><button class="btn danger" id="reset" type="button">Clear this slot</button></div>
+  <textarea id="xfer" aria-label="Character text" placeholder="Or paste copied text here and press Load text" style="margin-top:10px"></textarea>
+  <div class="row2"><button class="btn" id="imp" type="button">Load text into this slot</button><span id="xmsg" class="hint"></span></div>
+</div>
+<p class="hint noprint" style="margin:0 0 14px">Tip: click any bonus (abilities, saves, skills, initiative, attacks) to roll it.</p>
+
+<section class="card" id="ident"><h2>Identity</h2>
+<div class="g">
+<div class="f c4 photo" style="grid-row:span 2"><div id="ph"><span id="phx">No photo</span></div><div class="btns"><label class="btn" for="photoin">Add photo</label><input id="photoin" type="file" accept="image/*"><button class="btn" id="phclr" type="button">Remove</button></div></div>
+<div class="f c4"><label class="lb" for="name">Name or alias</label><input class="in" id="name" data-s></div>
+<div class="f c4"><label class="lb" for="player">Player</label><input class="in" id="player" data-s></div>
+<div class="f c5"><label class="lb" for="cls">Class</label><select class="in" id="cls" data-s></select></div>
+<div class="f c3"><label class="lb" for="lvl">Level</label><input class="in" id="lvl" data-s data-d="1" type="number" min="1" max="20" value="1"></div>
+<div class="f c4"><label class="lb" for="sub">Subclass</label><input class="in" id="sub" data-s></div>
+<div class="f c4"><label class="lb" for="bg">Background</label><select class="in" id="bg" data-s></select></div>
+<div class="f c4"><label class="lb" for="origin">Where you're from</label><select class="in" id="origin" data-s><option>Born 20XX</option><option>Native to 2003</option><option>Other era</option></select></div>
+<div class="f c4"><label class="lb" for="tier">Citizen tier</label><select class="in" id="tier" data-s></select></div>
+<div class="f c2"><label class="lb" for="age">Age</label><input class="in" id="age" data-s></div>
+<div class="f c2"><label class="lb" for="ht">Height</label><input class="in" id="ht" data-s></div>
+<div class="f c2"><label class="lb" for="eyes">Eyes</label><input class="in" id="eyes" data-s></div>
+<div class="f c2"><label class="lb" for="hair">Hair</label><input class="in" id="hair" data-s></div>
+<div class="f c4"><label class="lb" for="marks">Distinguishing marks</label><input class="in" id="marks" data-s></div>
+<div class="f c12"><label class="lb" for="talent">Talent (what the Curator picked you for)</label><input class="in" id="talent" data-s></div>
+</div></section>
+
+<section class="card" id="cover"><h2>2003 cover identity</h2>
+<div class="g">
+<div class="f c4"><label class="lb" for="cvname">Cover name</label><input class="in" id="cvname" data-s></div>
+<div class="f c4"><label class="lb" for="cvjob">Cover job</label><input class="in" id="cvjob" data-s></div>
+<div class="f c4"><label class="lb" for="cvid">Fake ID quality</label><select class="in" id="cvid" data-s><option>None</option><option>Bad (disadvantage when checked)</option><option>Good</option><option>Excellent (passes a background check)</option></select></div>
+<div class="f c6"><label class="lb" for="cvaddr">Address or safehouse</label><input class="in" id="cvaddr" data-s></div>
+<div class="f c6"><label class="lb" for="cvslip">Slang slips and close calls</label><input class="in" id="cvslip" data-s></div>
+</div></section>
+
+<section class="card" id="phys"><h2>Abilities <small>score below, bonus above</small></h2><div class="abil" id="abil"></div></section>
+
+<section class="card" id="apt"><h2>Saves &amp; skills</h2>
+<div class="ss">
+<div><h3>Saving throws</h3><div id="saves"></div>
+<div class="kv"><span>Proficiency bonus</span><b id="pb">+2</b></div>
+<div class="kv"><span>Passive Perception</span><b id="pp">10</b></div></div>
+<div><h3>Skills <span style="font-weight:400">· 1st box proficient, 2nd box expertise</span></h3><div class="skills" id="skills"></div>
+<p class="hint">New skills: Chronics (replaces Arcana), Culture (replaces Religion), Technology.</p></div>
+</div></section>
+
+<section class="card" id="vital"><h2>Health &amp; combat</h2>
+<div class="g">
+<div class="f c2"><label class="lb" for="ac">Armor class</label><input class="in" id="ac" data-s type="number"></div>
+<div class="f c2"><span class="lb">Initiative</span><span class="num roll" id="init" data-roll="Initiative">+0</span></div>
+<div class="f c2"><label class="lb" for="spd">Speed (ft)</label><input class="in" id="spd" data-s data-d="30" value="30"></div>
+<div class="f c2"><label class="lb" for="hpmax">Max HP</label><input class="in" id="hpmax" data-s type="number"></div>
+<div class="f c2"><label class="lb" for="hp">Current HP</label><input class="in" id="hp" data-s type="number"></div>
+<div class="f c2"><label class="lb" for="thp">Temp HP</label><input class="in" id="thp" data-s type="number"></div>
+<div class="f c6 noprint"><span class="lb">Take damage or heal</span><div class="hpbox"><input class="in" id="hpd" type="number" min="0" placeholder="Amount" aria-label="Amount"><button class="btn" id="dmg" type="button">Damage</button><button class="btn" id="heal" type="button">Heal</button><span class="hint" id="hpmsg"></span></div></div>
+<div class="f c3"><label class="lb" for="hd">Hit dice (total / left)</label><input class="in" id="hd" data-s></div>
+<div class="f c3"><label class="lb" for="exh">Exhaustion</label><select class="in" id="exh" data-s><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 (dead)</option></select></div>
+<div class="f c6"><span class="lb">Death saves</span><div class="dots"><span style="width:5.5em">Successes</span><input type="checkbox" id="ds0" data-s aria-label="Success 1"><input type="checkbox" id="ds1" data-s aria-label="Success 2"><input type="checkbox" id="ds2" data-s aria-label="Success 3"></div><div class="dots"><span style="width:5.5em">Failures</span><input type="checkbox" id="df0" data-s aria-label="Failure 1"><input type="checkbox" id="df1" data-s aria-label="Failure 2"><input type="checkbox" id="df2" data-s aria-label="Failure 3"></div></div>
+<div class="f c6"><label class="lb" for="cond">Conditions</label><input class="in" id="cond" data-s placeholder="Bleeding, Suppressed…"></div>
+<div class="f c12"><label class="lb" for="px">Party Paradox (shared by the whole group, 0 to 10)</label><input class="px" id="px" data-s data-d="0" type="range" min="0" max="10" value="0"><div id="pxl">0 · Stable</div></div>
+</div></section>
+
+<section class="card" id="arm"><h2>Weapons</h2>
+<div class="wtools noprint"><select id="wadd" aria-label="Add a weapon"></select><span class="hint">Adds to the next empty row with your attack bonus worked out.</span></div>
+<div class="tw" style="border:0;background:none;margin:0"><table class="stack wt"><thead><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Range (ft)</th><th>Mag</th><th>Ammo die</th><th class="noprint"></th></tr></thead><tbody id="wrows"></tbody></table></div>
+<p class="hint">Attack: d20 + Dex + proficiency vs AC. Burst fire: 10 rounds, 10-ft cube, DC 15 Dex save. Reload a magazine as a bonus action. After a fight, roll the ammo die; on 1–2 it shrinks d8 → d6 → d4 → empty.</p>
+</section>
+
+<section class="card" id="anom"><h2>Powers</h2>
+<div class="pw" id="pw"></div>
+<div class="rules"><b style="color:var(--text)">How tiers work.</b> Tier 0 (dormant): you can't use it on purpose. When its trigger happens, make a DC 13 Con save to surge: one Tier 1 effect for up to 1 minute, then 1 exhaustion; roll a d6 (1 anomaly, 2–3 goes wrong, 4–6 works). The power awakens after 3 surges or when the DM says. After that, Tier 1 is at will. Tier 2 unlocks at level 5 and can be used proficiency-bonus times per long rest. Tier 3 unlocks at level 11, once per long rest, and costs +1 Paradox and +1 exhaustion. Going past your Tier 2 uses: take 1 exhaustion and roll a d20; on 1–5 an anomaly erupts nearby.</div>
+<details class="ref"><summary>All 17 powers at a glance</summary>
+<div class="tw"><table class="stack"><thead><tr><th>Power</th><th>Tier 0 trigger</th><th>Tier 1 (at will)</th><th>Tier 2 (major)</th><th>Tier 3 (overdrive)</th><th>Main check</th></tr></thead><tbody id="preg"></tbody></table></div>
+</details>
+</section>
+
+<section class="card" id="equip"><h2>Gear &amp; money</h2>
+<div class="g">
+<div class="f c6"><label class="lb" for="item">20XX item from the Curator</label><select class="in" id="item" data-s></select><p class="hint" id="itemr"></p></div>
+<div class="f c2"><label class="lb" for="cells">Energy cells</label><input class="in" id="cells" data-s type="number" min="0"></div>
+<div class="f c2"><label class="lb" for="cash">Cash ($)</label><input class="in" id="cash" data-s></div>
+<div class="f c2"><label class="lb" for="fund">Paid to Mission Fund ($)</label><input class="in" id="fund" data-s></div>
+<div class="f c6"><label class="lb" for="armor">Armor</label><input class="in" id="armor" data-s></div>
+<div class="f c6"><label class="lb" for="vehicle">Vehicle</label><input class="in" id="vehicle" data-s></div>
+<div class="f c12"><label class="lb" for="gear">Gear and possessions</label><textarea class="in" id="gear" data-s></textarea></div>
+</div></section>
+
+<section class="card" id="tech"><h2>Tech &amp; features <small>spells work as gadgets in this setting</small></h2>
+<div class="g">
+<div class="f c4"><label class="lb" for="castab">Tech ability</label><select class="in" id="castab" data-s><option value="">None</option><option value="int">Intelligence</option><option value="wis">Wisdom</option><option value="cha">Charisma</option></select></div>
+<div class="f c4"><span class="lb">Tech save DC</span><span class="num" id="cdc">–</span></div>
+<div class="f c4"><span class="lb">Tech attack</span><span class="num roll" id="cat" data-roll="Tech attack">–</span></div>
+<div class="f c12"><span class="lb">Charges (spell slots): used / max</span><div class="g" id="slots"></div><p class="hint">Charges refill on a long rest only if the rig can be plugged in.</p></div>
+<div class="f c12"><label class="lb" for="spells">Gadgets and tech (your spells)</label><textarea class="in" id="spells" data-s></textarea></div>
+<div class="f c6"><label class="lb" for="feat">Class features and traits</label><textarea class="in" id="feat" data-s></textarea></div>
+<div class="f c6"><label class="lb" for="prof">Proficiencies, tools and languages</label><textarea class="in" id="prof" data-s></textarea></div>
+</div></section>
+
+<section class="card" id="psych"><h2>Story</h2>
+<div class="g">
+<div class="f c12"><label class="lb" for="took">What E-Corp took from you</label><textarea class="in" id="took" data-s style="min-height:64px"></textarea></div>
+<div class="f c4"><label class="lb" for="goal">Goal</label><textarea class="in" id="goal" data-s></textarea></div>
+<div class="f c4"><label class="lb" for="bond">Bonds</label><textarea class="in" id="bond" data-s></textarea></div>
+<div class="f c4"><label class="lb" for="flaw">Flaws</label><textarea class="in" id="flaw" data-s></textarea></div>
+<div class="f c12"><label class="lb" for="ripples">Changes you've made to history</label><textarea class="in" id="ripples" data-s></textarea></div>
+<div class="f c6"><label class="lb" for="sign">Signature</label><input class="in sig" id="sign" data-s></div>
+</div></section>
+</div>
+<script>// shared: theme, text size, dice roller. Exposes window.R.roll(label, mod)
+(function(){
+const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
+window.RS=st;
+const root=document.documentElement;
+const th=st.get('theme');if(th)root.dataset.theme=th;
+const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
+window.toggleTheme=function(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';st.set('theme',root.dataset.theme)};
+window.textSize=function(d){let v=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||16;v=Math.min(21,Math.max(13,v+d));root.style.setProperty('--fs',v+'px');st.set('fs',v)};
+
+const wrap=document.createElement('div');wrap.id='dice';wrap.className='noprint';
+wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller">
+<div class="row">${[4,6,8,10,12,20,100].map(n=>`<button class="btn" data-die="${n}">d${n}</button>`).join('')}</div>
+<div class="row" style="align-items:center;justify-content:space-between">
+<label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
+<label>Bonus <input type="number" id="dM" value="0"></label></div>
+<div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
+<div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+let mode='norm';
+const $=id=>wrap.querySelector('#'+id);
+const d=n=>1+Math.floor(Math.random()*n);
+function show(label,total,detail,cls){const r=$('dRes');r.textContent=total;r.className=cls||'';$('dDet').textContent=detail;
+  const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}
+function rollDie(n){const cnt=Math.max(1,Math.min(20,+$('dN').value||1)),mod=+$('dM').value||0;
+  if(n===20&&cnt===1&&mode!=='norm'){const a=d(20),b=d(20),k=mode==='adv'?Math.max(a,b):Math.min(a,b);show('d20 '+(mode==='adv'?'adv':'dis')+(mod?(mod>0?' +':' ')+mod:''),k+mod,`rolled ${a} and ${b}, kept ${k}`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),k===20?'nat20':k===1?'nat1':'');return}
+  const rs=Array.from({length:cnt},()=>d(n)),s=rs.reduce((x,y)=>x+y,0);
+  show(`${cnt}d${n}`+(mod?(mod>0?' +':' ')+mod:''),s+mod,`[${rs.join(', ')}]`+(mod?` ${mod>0?'+':'−'} ${Math.abs(mod)}`:''),n===20&&cnt===1?(rs[0]===20?'nat20':rs[0]===1?'nat1':''):'')}
+window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '+a;
+  if(mode!=='norm'){k=mode==='adv'?Math.max(a,b):Math.min(a,b);det=`rolled ${a} and ${b}, kept ${k}`}
+  show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
+function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='diceBtn')return open();
+  if(b.dataset.die)return rollDie(+b.dataset.die);
+  if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dicePanel').hidden&&!e.target.closest('input,textarea,select'))open(false)});
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='ecorp7734:';
+const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
+const SK=[['Acrobatics','dex'],['Animal Handling','wis'],['Athletics','str'],['Chronics','int'],['Culture','int'],['Deception','cha'],['History','int'],['Insight','wis'],['Intimidation','cha'],['Investigation','int'],['Medicine','wis'],['Nature','int'],['Perception','wis'],['Performance','cha'],['Persuasion','cha'],['Sleight of Hand','dex'],['Stealth','dex'],['Survival','wis'],['Technology','int']];
+const CLS=['Artificer: gunsmith, inventor','Barbarian: stim-fueled brawler','Bard: grifter, influencer','Cleric: field medic','Druid: biohacker','Fighter: ex-soldier, Goon washout','Monk: parkour runner','Paladin: sworn Revisionist','Ranger: bounty hunter, sniper','Rogue: hacker, infiltrator','Sorcerer: Chrono-touched','Warlock: bound to a patron','Wizard: technomancer'];
+const BG=['Subscription Debtor','Tier-9 Laborer','Goon Washout','Data Scavenger','Underground Medic','Corporate Defector','History Smuggler','Other'];
+const TIER=['Tier 1 · Executive','Tier 2 · Director','Tier 3 · Manager','Tier 4 · Specialist','Tier 5 · Contractor','Tier 6 · Service','Tier 7 · Laborer','Tier 8 · Debtor','Tier 9 · Indentured','Tier 10 · Unregistered'];
+const POW=[
+['Super strength','Str (Athletics)','Someone you care about is pinned, crushed or trapped.','Advantage on Strength checks. Carrying capacity ×4. Unarmed strikes deal 1d8.','Throw a car or dumpster: 30-ft line, Dex save, 4d10 bludgeoning.','Shockwave stomp: 30-ft radius, Str save or prone and 6d10 thunder.'],
+['Flight','Dex (Acrobatics)','You fall 20 ft or more.','Fly 20 ft; you must end your turn on the ground.','Fly 60 ft for 10 minutes, carrying one person.','Supersonic dive: fly 300 ft in a line; 8d6 to everything you hit at the end.'],
+['Telekinesis','Power vs Str','Something is about to hit you or an ally.','Mage Hand at 60 ft; lifts 30 lb.','Shove or lift a creature 15 ft (Str save), or disarm at range.','Telekinesis spell: lift a car or hold a group still.'],
+['Teleportation','Int (Investigation) to land unseen','You’re trapped with no way out, in mortal danger.','Bonus action: teleport 10 ft to a spot you can see.','Misty Step 60 ft, bringing one willing ally.','Dimension Door 500 ft with up to 3 allies.'],
+['Invisibility','Dex (Stealth)','You’re hiding from someone who means to kill you.','Advantage on Stealth checks in shadow.','Invisibility for 1 minute.','Greater Invisibility for 1 minute, on you or one ally.'],
+['Energy blast','Power attack or save','You take damage while already below half HP.','1d10 bolt at 120 ft; scales like a cantrip.','Scorching Ray or Lightning Bolt.','Fireball or Cone of Cold at 5th-level strength.'],
+['Telepathy','Power vs Wis save','Someone within 30 ft is terrified, or lying about life and death.','Read surface thoughts of someone you touch.','Detect Thoughts or Suggestion.','Dominate Person for 1 minute.'],
+['Technopathy','Power replaces Int (Technology)','A machine is about to kill you or an ally (car, elevator, door).','Talk to and control any 2003 device you touch: unlock, read files, crash it.','Control every device within 60 ft for 1 minute.','Take over a building’s systems or a city grid for 10 minutes.'],
+['Shapeshifting','Cha (Deception)','An enemy recognizes you and you’re cornered.','Disguise Self, but physical.','Alter Self, or Polymorph into an animal.','Become anyone you have touched for 1 hour, voice included.'],
+['Healing factor','Con saves','You drop to 0 HP.','Regain 1 HP at the start of each turn while above 0.','Bonus action: spend Hit Dice and heal instantly.','Regeneration: when you would die, drop to 1 HP and stay conscious as it begins. Let it happen, hold it off up to 12 hours (Con save DC 10 each hour, +2 per success; any damage sets it off) or deny it (action, Con DC 15: on a success you die for good; on a fail you regenerate on the spot). Kinds: controlled (Inkwell regeneration bay) 0 exhaustion, no blast; calm (out of combat) 1 exhaustion; in combat 3 exhaustion. Calm and combat releases deal 4d10 radiant within 10 ft (Dex save, half). At 3+ exhaustion you pass out afterward. New body (roll), one trait changes, +1 Paradox. 5 per lifetime.'],
+['Phasing','Con save to hold the phase','You’re about to be crushed, shot point blank or restrained.','Walk through a curtain or thin door.','Pass through walls for 1 minute; guns have disadvantage against you.','Fully intangible for 1 minute; you can’t affect the world either.'],
+['Duplication','None','You’re alone and outnumbered 3 to 1.','One copy that can take the Help action.','Two copies for 1 minute; each has 1 HP and your attack.','Five copies for 1 minute; enemies can’t tell which is real.'],
+['Precognition','Wis (Insight)','An ally is about to be hit by a surprise attack.','You can’t be surprised.','Portent: at dawn roll two d20s; swap one in for any roll you see.','Foresight on you or an ally for 1 minute.'],
+['Force fields','Con save under fire','An explosion or burst fire hits you and your allies.','Reaction: +2 AC to someone within 30 ft.','Shield on you or an ally, or a 10-ft wall for 1 minute.','Wall of Force.'],
+['Gravity','Power vs Str save','You fall, or a structure collapses around you.','Fall without damage; walk slowly up walls.','Make an area difficult terrain, or pin one creature (Str save or restrained).','Reverse Gravity in a 50-ft cylinder.'],
+['Luck manipulation','None','You roll a natural 1 on a death save.','Once per scene, reroll a natural 1.','Bless or Bane.','Make one roll this scene an automatic 20, or an automatic 1.'],
+['Fusion','Con save to hold the fusion','You and an ally within 5 ft both drop below half HP.','Mind-link with one willing ally within 1 mile; Help them as a bonus action from up to 30 ft.','Fuse with a willing adjacent ally for 1 minute: one being with both partners’ HP added together, AC = higher +1, fly 30 ft, one turn per round.','Perfect fusion for 1 minute: fly 60 ft, one extra action per turn (Attack, Dash, Dodge or Use Object), one free Tier 2 use of either partner’s power.']];
+const OLDPOW=['Speedster','Super strength','Flight','Telekinesis','Teleportation','Invisibility','Energy blast','Telepathy','Technopathy','Shapeshifting','Healing factor','Phasing','Duplication','Precognition','Rewind','Force fields','Gravity','Luck manipulation'];
+const PBN=Object.fromEntries(POW.map(x=>[x[0],x]));
+const WPN=[['Holdout pistol (.380)','2d4 piercing','30/90','6','d8'],['9mm pistol','2d6 piercing','50/150','15','d8'],['.357 revolver','2d8 piercing','40/120','6','d8'],['.50 hand cannon','2d10 piercing','40/120','7','d8'],['Submachine gun','2d6 piercing','50/150','30','d6'],['Pump shotgun','2d8 piercing','30/90','5','d6'],['Sawed-off shotgun','2d8 piercing','15/45','2','d6'],['Hunting rifle','2d10 piercing','80/240','5','d6'],['Assault rifle','2d8 piercing','80/240','30','d6'],['Sniper rifle','2d12 piercing','150/600','5','d6'],['Taser','1d4 lightning','15','1','d4'],['Laser pistol (20XX)','3d6 radiant','40/120','50','Cell'],['Laser rifle (20XX)','3d8 radiant','100/300','30','Cell'],['Smart pistol (20XX)','2d6 piercing','60/180','20','Cell'],['Combat knife','1d4 slashing','Melee, 20/60','—','—','fin'],['Stun baton','1d6 lightning','Melee','—','—','str'],['Bat or crowbar','1d6 bludgeoning','Melee','—','—','str'],['Arc knuckles (20XX)','1d6 bludg. + 1d6 lightning','Melee','—','Cell','str']];
+const ITEMS=[['Laser pistol','3d6 radiant, 40/120, 50 shots per cell. Silent; leaves cauterized wounds.'],['Laser rifle','3d8 radiant, 100/300, 30 shots per cell, two-handed.'],['Smart pistol','2d6 piercing, 60/180. Rounds curve: ignores half and three-quarters cover.'],['Arc knuckles','1d6 bludgeoning + 1d6 lightning. 2003 electronics touched by them fry.'],['Holo-mask','Disguise Self 3 times per day; flickers if hit by water or EMP.'],['Optical camo cloak','Invisibility for 1 minute, once per long rest.'],['Nanite injector','3 doses. Action: heal 2d8 + 2, or end one poison or disease.'],['Wrist deck','+2 on Technology checks; cracks a basic 2003 password in 1 minute.'],['Pocket drone','Fly 40 ft, 1 HP, sees and hears for you up to 1 mile; 2 hours per charge.'],['Kinetic barrier bracer','Reaction: +5 AC against one attack, 3 times per cell.'],['EMP grenade','30-ft radius: electronics off for 1 minute; robots and cyborgs take 4d6 lightning.'],['Translator lozenge','Speak and understand any human language; decodes 2003 slang.']];
+const PX=['Stable','Stable','Stable','Glitches','Glitches','Anomaly','Anomaly','Ripple','Ripple','Fracture warning','Fracture'];
+
+const fmt=n=>(n>=0?'+':'')+n;
+const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+$('cls').innerHTML=opt('','Choose')+CLS.map(c=>opt(c,c)).join('');
+$('bg').innerHTML=opt('','Choose')+BG.map(c=>opt(c,c)).join('');
+$('tier').innerHTML=opt('','Choose')+TIER.map(c=>opt(c,c)).join('');
+$('item').innerHTML=opt('','None')+ITEMS.map((c,i)=>opt(i,(i+1)+'. '+c[0])).join('');
+$('wadd').innerHTML=opt('','+ Add a weapon')+WPN.map((w,i)=>opt(i,w[0])).join('');
+$('abil').innerHTML=AB.map(([k,n])=>`<div class="ab"><label for="sc-${k}">${n}</label><div class="mod roll" id="m-${k}" data-roll="${n} check">+0</div><input class="in" id="sc-${k}" data-s data-d="10" type="number" min="1" max="30" value="10" aria-label="${n} score"></div>`).join('');
+$('saves').innerHTML=AB.map(([k,n])=>`<div class="rw sv"><input type="checkbox" id="svp-${k}" data-s aria-label="Proficient in ${n} saves"><label for="svp-${k}">${n}</label><b class="roll" id="svt-${k}" data-roll="${n} save">+0</b></div>`).join('');
+$('skills').innerHTML=SK.map(([n,a],i)=>`<div class="rw"><input type="checkbox" id="skp${i}" data-s title="Proficient" aria-label="Proficient in ${n}"><input type="checkbox" id="ske${i}" data-s title="Expertise" aria-label="Expertise in ${n}"><span>${n}<i>${a.toUpperCase()}</i></span><b class="roll" id="skt${i}" data-roll="${n}">+0</b></div>`).join('');
+$('wrows').innerHTML=[0,1,2,3,4].map(i=>`<tr><td data-l="Weapon"><input class="in" id="wn${i}" data-s aria-label="Weapon ${i+1}"></td><td data-l="Attack"><input class="in" id="wa${i}" data-s aria-label="Attack bonus"></td><td data-l="Damage"><input class="in" id="wd${i}" data-s aria-label="Damage"></td><td data-l="Range"><input class="in" id="wr${i}" data-s aria-label="Range"></td><td data-l="Mag"><input class="in" id="wm${i}" data-s aria-label="Magazine"></td><td data-l="Ammo die"><select class="in" id="wam${i}" data-s aria-label="Ammo die">${['','d8','d6','d4','Empty','Cell','—'].map(v=>opt(v,v||'–')).join('')}</select></td><td class="noprint" data-l=""><button class="btn rb" type="button" data-w="${i}" title="Roll attack" aria-label="Roll attack">d20</button></td></tr>`).join('');
+$('pw').innerHTML=[1,2].map(p=>`<div class="pb"><div class="two"><div class="f"><label class="lb" for="pw${p}">Power ${p}</label><select class="in" id="pw${p}" data-s>${opt('','None')+POW.map(x=>opt(x[0],x[0])).join('')+opt('__other','Other (granted by DM)')}</select></div><div class="f"><label class="lb" for="pa${p}">Power ability</label><select class="in" id="pa${p}" data-s data-d="con">${opt('con','Constitution')+opt('int','Intelligence')+opt('wis','Wisdom')+opt('cha','Charisma')}</select></div></div><div id="pox${p}" class="two"><div class="f"><label class="lb" for="pon${p}">Power name (from the DM)</label><input class="in" id="pon${p}" data-s></div><div class="f"><label class="lb" for="pot${p}">Its tiers and trigger</label><input class="in" id="pot${p}" data-s></div></div><div class="figs"><div><span class="lb">Save DC</span><span class="num" id="pdc${p}">–</span></div><div><span class="lb">Attack</span><span class="num roll" id="pat${p}" data-roll="Power ${p} attack">–</span></div><div><span class="lb">Tier unlocked</span><span class="num" id="ptr${p}">–</span></div></div><div class="dots"><label><input type="checkbox" id="paw${p}" data-s> Awakened</label><label for="psg${p}" style="margin-left:8px">Surges so far</label><select class="in" style="width:70px;min-height:32px;padding:4px 8px" id="psg${p}" data-s data-d="0">${[0,1,2,3].map(v=>opt(v,v)).join('')}</select></div><ul class="tiers" id="pt${p}"></ul><div id="puw${p}"><span class="lb">Tier 2 uses spent</span><div class="dots">${[0,1,2,3,4,5].map(u=>`<label><input type="checkbox" id="pu${p}_${u}" data-s aria-label="Use ${u+1}"></label>`).join('')}<label id="pol${p}"><input type="checkbox" id="po${p}" data-s> Overdrive used</label></div></div><div id="prg${p}"><span class="lb">Regenerations used (5 per lifetime; after the fifth, death is final)</span><div class="dots">${[0,1,2,3,4].map(u=>`<label><input type="checkbox" id="rg${p}_${u}" data-s aria-label="Regeneration ${u+1} used"> ${u+1}</label>`).join('')}</div></div><div class="f"><label class="lb" for="pn${p}">How it looks and feels</label><textarea class="in" id="pn${p}" data-s style="min-height:64px"></textarea></div></div>`).join('');
+$('preg').innerHTML=POW.map(x=>`<tr><td data-l="Power"><b>${x[0]}</b></td><td data-l="Tier 0">${x[2]}</td><td data-l="Tier 1">${x[3]}</td><td data-l="Tier 2">${x[4]}</td><td data-l="Tier 3">${x[5]}</td><td data-l="Check">${x[1]}</td></tr>`).join('');
+$('slots').innerHTML=[1,2,3,4,5].map(l=>`<div class="f c2" style="grid-column:span 2"><label class="lb" for="su${l}">Level ${l}</label><div style="display:flex;gap:6px;align-items:center"><input class="in" id="su${l}" data-s type="number" min="0" aria-label="Level ${l} used"><span class="muted">/</span><input class="in" id="sm${l}" data-s type="number" min="0" aria-label="Level ${l} max"></div></div>`).join('');
+
+const ctrls=()=>document.querySelectorAll('[data-s]');
+let photo='',slot=1,timer=0;
+const lvl=()=>Math.min(20,Math.max(1,parseInt($('lvl').value)||1));
+const pbOf=()=>Math.ceil(lvl()/4)+1;
+const M=()=>{const o={};AB.forEach(([k])=>{o[k]=Math.floor(((parseInt($('sc-'+k).value)||10)-10)/2)});return o};
+function calc(){
+  const pb=pbOf(),m=M(),L=lvl();
+  $('pb').textContent=fmt(pb);
+  AB.forEach(([k])=>{$('m-'+k).textContent=fmt(m[k]);$('svt-'+k).textContent=fmt(m[k]+($('svp-'+k).checked?pb:0))});
+  let perc=10;
+  SK.forEach(([n,a],i)=>{const t=m[a]+($('skp'+i).checked?pb:0)+($('ske'+i).checked?pb:0);$('skt'+i).textContent=fmt(t);if(n==='Perception')perc=10+t});
+  $('pp').textContent=perc;
+  [1,2].forEach(p=>{const v=$('pw'+p).value,box=$('pt'+p),aw=$('paw'+p).checked;
+    $('pox'+p).hidden=v!=='__other';
+    const t=v===''?0:!aw?0:L>=11?3:L>=5?2:1;
+    for(let u=0;u<6;u++)$('pu'+p+'_'+u).parentElement.hidden=t<2||u>=pb;
+    $('pol'+p).hidden=t<3;$('puw'+p).hidden=t<2;
+    $('prg'+p).hidden=v!=='Healing factor';
+    $('paw'+p).parentElement.parentElement.hidden=v==='';
+    if(v===''){box.innerHTML='<li class="lock"><b>No power</b>Pick one if this character came out of the jump with a power.</li>';['pdc','pat','ptr'].forEach(k=>$(k+p).textContent='–');return}
+    const am=m[$('pa'+p).value]||0;
+    $('pdc'+p).textContent=8+pb+am;$('pat'+p).textContent=fmt(pb+am);$('ptr'+p).textContent=t===0?'0 (dormant)':t;
+    if(v==='__other'){box.innerHTML='<li class="chk"><b>Power granted by the DM</b>Write its tiers in the box above; the DM has the full rules.</li>';return}
+    const P=PBN[v];if(!P){box.innerHTML='';return}
+    const tl=[`<li class="${t===0?'':'lock'}"><b>Tier 0, dormant${t===0?'':' (done)'}</b>Trigger: ${P[2]} Surges so far: ${$('psg'+p).value||0} of 3.</li>`];
+    [3,4,5].forEach((j,k)=>{const n=k+1,open=t>=n;tl.push(`<li class="${open?'':'lock'}"><b>Tier ${n}${open?'':n===1?', unlocks when the power awakens':', unlocks at level '+[0,1,5,11][n]+(aw?'':' once awakened')}</b>${P[j]}</li>`)});
+    box.innerHTML=tl.join('')+`<li class="chk"><b>Main check</b>${P[1]}</li>`});
+  $('init').textContent=fmt(m.dex);
+  const ca=$('castab').value;
+  $('cdc').textContent=ca?8+pb+m[ca]:'–';$('cat').textContent=ca?fmt(pb+m[ca]):'–';
+  const px=+$('px').value||0;$('pxl').textContent=px+' · '+PX[px];$('pxl').classList.toggle('hi',px>=5);
+  const it=$('item').value;$('itemr').textContent=it===''?'':ITEMS[+it][1]}
+function collect(){const o={};ctrls().forEach(el=>{o[el.id]=el.type==='checkbox'?el.checked:el.value});o.photo=photo;return o}
+function showPhoto(){$('ph').style.backgroundImage=photo?`url("${photo}")`:'none';$('phx').hidden=!!photo}
+function load(o){o=o&&typeof o==='object'?Object.assign({},o):{};
+  [1,2].forEach(p=>{const v=o['pw'+p];if(typeof v==='string'&&/^\d+$/.test(v)){const n=OLDPOW[+v]||'';if(n==='Speedster'||n==='Rewind'){o['pw'+p]='__other';if(!o['pon'+p])o['pon'+p]=n;o['paw'+p]=true}else{o['pw'+p]=n;if(o['paw'+p]===undefined)o['paw'+p]=true}}});
+  ctrls().forEach(el=>{const v=o[el.id];if(el.type==='checkbox')el.checked=!!v;else{el.value=v==null?(el.dataset.d||''):String(v);if(el.tagName==='SELECT'&&el.selectedIndex<0)el.selectedIndex=0}});
+  photo=typeof o.photo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(o.photo)?o.photo:'';
+  showPhoto();calc()}
+function read(s){try{return JSON.parse(localStorage.getItem(KEY+s)||'null')}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY+slot,JSON.stringify(collect()));localStorage.setItem(KEY+'slot',String(slot));$('saved').textContent='Saved · slot '+slot}catch(e){$('saved').textContent='Not saved (this browser blocks storage). Use Save / load.'}}
+function queue(){clearTimeout(timer);$('saved').textContent='Saving…';timer=setTimeout(save,300)}
+function slotNames(){[...$('slot').options].forEach(o=>{const d=read(o.value);const n=d&&d.name?d.name:(o.value==='1'&&!d?'Rook (sample)':'Empty');o.textContent='Slot '+o.value+': '+n})}
+const SAMPLE={name:'Rook',player:'',cls:CLS[9],lvl:'3',sub:'Arcane Trickster (gadgets)',bg:'Data Scavenger',origin:'Born 20XX',tier:TIER[8],age:'24',ht:"5'9\"",eyes:'Grey',hair:'Shaved, dyed blue',marks:'Barcode tattoo behind left ear (tier brand)',talent:'Unmatched intrusion specialist, top 0.1% of Tier 9',cvname:'Danny Marsh',cvjob:'Freelance IT repair',cvid:'Bad (disadvantage when checked)',cvaddr:'Room 14, Bayview Motor Lodge',cvslip:'Said "subbed" to a waitress',
+ 'sc-str':'10','sc-dex':'16','sc-con':'14','sc-int':'15','sc-wis':'12','sc-cha':'11','svp-dex':true,'svp-int':true,skp0:true,skp5:true,skp9:true,skp16:true,ske16:true,skp18:true,ske18:true,
+ ac:'14',spd:'30',hpmax:'21',hp:'17',hd:'3d8 / 3',exh:'0',px:'2',
+ wn0:'9mm pistol',wa0:'+5',wd0:'2d6 piercing +3',wr0:'50/150',wm0:'15',wam0:'d8',wn1:'Combat knife',wa1:'+5',wd1:'1d4 slashing +3',wr1:'Melee, 20/60',wm1:'—',wam1:'—',
+ pw1:'Technopathy',pa1:'int',paw1:false,psg1:'1',pn1:'Static crawls up her arms; screens flicker green when she touches them.',
+ item:'7',cells:'2',cash:'40',fund:'0',armor:'Leather jacket (AC 11 + Dex)',vehicle:'None yet',gear:'Thieves’ tools, hacking kit, prepaid flip phone, 20XX transit card (useless), duct tape',
+ castab:'int',su1:'1',sm1:'2',spells:'Mage Hand (remote manipulator drone), Minor Illusion (holo-projector), Disguise Self (holo-mask), Silent Image',feat:'Sneak Attack 2d6, Cunning Action, Expertise (Stealth, Technology), Thieves’ Cant (darknet shorthand)',prof:'Light armor, simple weapons, pistols, thieves’ tools, hacking kit. Languages: English, Corp-Standard',
+ took:'My sister’s medical subscription lapsed. They let her wait.',goal:'Find out who erased the 2003 archives.',bond:'Owes the Curator her life.',flaw:'Trusts machines more than people.',ripples:'Crashed the Halden State security server on landing night.',sign:'Rook'};
+
+$('photoin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=300;const x=c.getContext('2d');const s=Math.max(240/im.width,300/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(240-w)/2,(300-h)/2,w,h);photo=c.toDataURL('image/jpeg',.8);showPhoto();save()};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''});
+$('phclr').addEventListener('click',()=>{photo='';showPhoto();save()});
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-s]')){calc();queue()}});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-s]')){calc();queue();if(e.target.id==='name')setTimeout(slotNames,350)}});
+$('wadd').addEventListener('change',e=>{const w=WPN[+e.target.value];if(e.target.value===''||!w)return;let r=[0,1,2,3,4].find(i=>!$('wn'+i).value.trim());if(r===undefined)r=4;const m=M(),pb=pbOf();const a=w[5]==='fin'?Math.max(m.str,m.dex):w[5]==='str'?m.str:m.dex;
+  $('wn'+r).value=w[0];$('wa'+r).value=fmt(a+pb);$('wd'+r).value=w[1]+' '+fmt(a);$('wr'+r).value=w[2];$('wm'+r).value=w[3];$('wam'+r).value=w[4];e.target.value='';save()});
+// click to roll
+document.addEventListener('click',e=>{const r=e.target.closest('.roll');if(r){const v=parseInt(r.textContent);if(!isNaN(v))R.roll(r.dataset.roll||'Roll',v);return}
+  const w=e.target.closest('[data-w]');if(w){const i=w.dataset.w,v=parseInt($('wa'+i).value);R.roll(($('wn'+i).value||'Weapon')+' attack',isNaN(v)?0:v)}});
+// HP tools
+const num=id=>parseInt($(id).value)||0;
+$('dmg').onclick=()=>{let a=num('hpd');if(a<=0)return;const t=num('thp'),use=Math.min(t,a);a-=use;$('thp').value=t-use||'';$('hp').value=Math.max(0,num('hp')-a);$('hpmsg').textContent=`−${num('hpd')} HP`+(use?` (${use} from temp)`:'');$('hpd').value='';calc();save()};
+$('heal').onclick=()=>{const a=num('hpd');if(a<=0)return;const mx=num('hpmax')||Infinity;$('hp').value=Math.min(mx,num('hp')+a);$('hpmsg').textContent=`+${a} HP`;$('hpd').value='';calc();save()};
+$('hpd').addEventListener('keydown',e=>{if(e.key==='Enter')$(e.shiftKey?'heal':'dmg').click()});
+// long rest
+let rArm=0,rT=0;
+$('rest').onclick=()=>{const b=$('rest');if(!rArm){rArm=1;b.textContent='Click again to rest';clearTimeout(rT);rT=setTimeout(()=>{rArm=0;b.textContent='Long rest'},3000);return}
+  rArm=0;clearTimeout(rT);b.textContent='Long rest';
+  if($('hpmax').value)$('hp').value=$('hpmax').value;$('thp').value='';
+  ['ds0','ds1','ds2','df0','df1','df2'].forEach(i=>$(i).checked=false);
+  [1,2].forEach(p=>{for(let u=0;u<6;u++)$('pu'+p+'_'+u).checked=false;$('po'+p).checked=false});
+  [1,2,3,4,5].forEach(l=>$('su'+l).value='');
+  const ex=$('exh').selectedIndex;if(ex>0&&ex<6)$('exh').selectedIndex=ex-1;
+  calc();save();$('saved').textContent='Rested: HP full, uses and charges reset, −1 exhaustion'};
+// save / load panel
+$('xferBtn').onclick=()=>{const b=$('xferBox');b.hidden=!b.hidden;$('xferBtn').setAttribute('aria-expanded',String(!b.hidden))};
+$('slot').addEventListener('change',e=>{save();slot=+e.target.value||1;const o=read(slot);load(o||(slot===1?SAMPLE:{}));save();slotNames()});
+let armed=0,at=0;
+$('reset').addEventListener('click',()=>{const b=$('reset');if(!armed){armed=1;b.textContent='Click again to clear slot '+slot;clearTimeout(at);at=setTimeout(()=>{armed=0;b.textContent='Clear this slot'},3000);return}armed=0;clearTimeout(at);b.textContent='Clear this slot';load({});save();slotNames()});
+$('copy').addEventListener('click',async()=>{const t=JSON.stringify(collect());try{await navigator.clipboard.writeText(t);$('xmsg').textContent='Copied. Paste it on the other device and press Load text.'}catch(e){$('xfer').value=t;$('xfer').select();$('xmsg').textContent='Copy was blocked; the text is selected in the box.'}});
+$('imp').addEventListener('click',()=>{try{const o=JSON.parse($('xfer').value);if(!o||typeof o!=='object')throw 0;load(o);save();slotNames();$('xmsg').textContent='Loaded into slot '+slot+'.'}catch(e){$('xmsg').textContent="That text isn't a character. Copy it again."}});
+let DLS=null;try{window.claude?.use?.('downloads')?.then(x=>{DLS=x}).catch(()=>{})}catch(e){}
+$('dl').onclick=async()=>{const d=collect(),n=(d.name||'character').replace(/[^\w\- ]+/g,'').trim()||'character';
+  if(window.claude?.use){if(!DLS){$('xmsg').textContent='Downloading is not available here; use Copy as text instead.';return}
+    try{await DLS.save({filename:n+'.json',data:JSON.stringify(d,null,1)});$('xmsg').textContent='Saved '+n+'.json'}catch(er){$('xmsg').textContent='Download cancelled. You can use Copy as text instead.'}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download=n+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('xmsg').textContent='Downloaded '+n+'.json'};
+$('upl').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=='object')throw 0;load(o);save();slotNames();$('xmsg').textContent='Opened '+f.name+' into slot '+slot+'.'}catch(er){$('xmsg').textContent="That file isn't a character."}});e.target.value=''};
+// tabs scrollspy
+const cards=[...document.querySelectorAll('.card')],tabs=[...document.querySelectorAll('#tabs a')];
+function spy(){let i=0;cards.forEach((c,j)=>{if(c.getBoundingClientRect().top<=130)i=j});if(innerHeight+scrollY>=document.body.scrollHeight-4)i=cards.length-1;tabs.forEach((t,j)=>{const on=j===i;if(on&&!t.classList.contains('on'))t.scrollIntoView({inline:'nearest',block:'nearest'});t.classList.toggle('on',on)})}
+let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});spy();
+
+const start=d=>{try{slot=+localStorage.getItem(KEY+'slot')||1}catch(e){slot=1}
+  $('slot').value=String(slot);
+  if(d&&d.name!==undefined){load(d);slotNames();return}
+  const o=read(slot);load(o||(slot===1?SAMPLE:{}));slotNames()};
+try{window.claude?.hot?.snapshot?.(()=>collect())}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
