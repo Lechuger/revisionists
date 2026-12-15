@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Making a character</title>
-<meta name="claude:search" content="Making a character: a page of The Revisionists, a time-travel tabletop RPG campaign. Building a character: steps, classes in this setting, spells as tech and backgrounds. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Making a character: a page of The Revisionists, a time-travel tabletop RPG campaign. How to build a character step by step, what each class looks like in this setting, how spells become tech, and the 20XX backgrounds. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,19 +188,19 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Making a character</h2><p>Building a character: steps, classes in this setting, spells as tech and backgrounds.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div class="intro"><h2>The Revisionists: Making a character</h2><p>How to build a character step by step, what each class looks like in this setting, how spells become tech, and the 20XX backgrounds.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
   <div id="content"><section id="making-a-character"><h2><span class="num">01</span>Making a character<a class="lk noprint" href="#making-a-character" aria-label="Link to this section">#</a></h2><div class="body"><p>Characters are built with normal 5e rules at level 3, then wrapped in this setting's story. Fill everything into the character sheet.</p>
 <ol>
-<li><strong>Pick a concept.</strong> Who were you in 20XX? Start with your tier and what you did for work.</li>
-<li><strong>Pick a class</strong> from the table below and its setting role.</li>
-<li><strong>Pick a background</strong> from the 20XX backgrounds at the end of this guide.</li>
-<li><strong>Ability scores:</strong> standard array (15, 14, 13, 12, 10, 8) or point buy.</li>
-<li><strong>Swap a skill</strong> if you like: any 20XX-born PC can trade one class skill for Technology.</li>
-<li><strong>Choose your issued item:</strong> one piece of 20XX tech from the Curator (see the gear catalog), or roll a d12.</li>
-<li><strong>Powers:</strong> only if the DM says you came out of the jump Chrono-touched. Pick one from the power registry and a power ability. It starts dormant (Tier 0): you can't use it on purpose until it awakens.</li>
-<li><strong>Write your designated talent:</strong> the special skill the Curator's dossier says he chose you for.</li>
-<li><strong>Answer one question:</strong> what did E-Corp take from you?</li>
-<li><strong>Starting gear:</strong> your class kit, reflavored. You have no 2003 money, no ID, and 20XX clothes.</li>
+<li><strong>Pick a concept.</strong> Start by deciding who you were in 20XX: your tier, and what you did for work.</li>
+<li><strong>Pick a class</strong> from the table below, along with the role it plays in this setting.</li>
+<li><strong>Pick a background</strong> from the 20XX backgrounds at the end of this page.</li>
+<li><strong>Set your ability scores</strong> using the standard array (15, 14, 13, 12, 10, 8) or point buy.</li>
+<li><strong>Swap a skill if you like.</strong> Any character born in 20XX can trade one of their class skills for Technology.</li>
+<li><strong>Choose your issued item.</strong> The Curator gives each operative one piece of 20XX tech. Pick one from the gear catalog, or roll a d12 to let fate decide.</li>
+<li><strong>Powers:</strong> only if the DM says your character came out of the jump Chrono-touched. Pick one power from the power registry and the ability that fuels it. It starts dormant (Tier 0), which means you can't use it on purpose until it awakens.</li>
+<li><strong>Write down your designated talent:</strong> the special skill the Curator's dossier claims is the reason he chose you.</li>
+<li><strong>Answer one question:</strong> what did E-Corp take from you? This is your character's reason to fight.</li>
+<li><strong>Take your starting gear.</strong> You get your class's normal starting kit, reflavored for the setting. You arrive with no 2003 money, no ID and clothes from 20XX.</li>
 </ol>
 <h3 id="making-a-character-party-roles-to-cover">Party roles to cover</h3>
 <div class="tw"><table>
@@ -220,7 +232,7 @@ section>h2:hover .lk{opacity:1}
 <td>Sorcerer, or any class with a power</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="classes-in-this-setting"><h2><span class="num">02</span>Classes in this setting<a class="lk noprint" href="#classes-in-this-setting" aria-label="Link to this section">#</a></h2><div class="body"><p>Every class keeps its rules exactly; only the story changes. Magic doesn't exist openly, so spells become tech, training, drugs or Chrono-touched powers.</p>
+</table></div></div></section><section id="classes-in-this-setting"><h2><span class="num">02</span>Classes in this setting<a class="lk noprint" href="#classes-in-this-setting" aria-label="Link to this section">#</a></h2><div class="body"><p>Every class keeps its rules exactly as written, and only the story changes. Magic doesn't exist openly in this world, so spells are explained as tech, training, drugs or Chrono-touched powers instead.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -327,10 +339,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="classes-in-this-setting-global-changes">Global changes</h3>
 <ul>
-<li>Spell slots are <strong>charges</strong>. They refill on a long rest only if you can plug in.</li>
-<li>A spellcasting focus is your <strong>rig</strong>: a laptop, a wrist deck, a med-kit.</li>
-<li>Arcana is renamed <strong>Chronics</strong>; Religion is renamed <strong>Culture</strong>; <strong>Technology</strong> is a new Int skill.</li>
-</ul></div></section><section id="spells-as-tech"><h2><span class="num">03</span>Spells as tech<a class="lk noprint" href="#spells-as-tech" aria-label="Link to this section">#</a></h2><div class="body"><p>Keep a spell's rules and rename its look. This table covers the spells players reach for most; anything else, describe it as a gadget, a drug, a trick of training, or a burst of chronal power.</p>
+<li><strong>Spell slots are charges.</strong> They work the same way, but they only refill on a long rest if you can plug your gear in to recharge.</li>
+<li><strong>Your spellcasting focus is your rig,</strong> whether that's a laptop, a wrist deck or a med-kit.</li>
+<li><strong>Two skills are renamed and one is new.</strong> Arcana becomes <strong>Chronics</strong> (time and anomalies), Religion becomes <strong>Culture</strong> (2003 brands, slang and manners), and <strong>Technology</strong> is a brand-new Int skill for computers and gadgets.</li>
+</ul></div></section><section id="spells-as-tech"><h2><span class="num">03</span>Spells as tech<a class="lk noprint" href="#spells-as-tech" aria-label="Link to this section">#</a></h2><div class="body"><p>Keep each spell's rules exactly the same and only change how it looks. This table covers the spells players use most. For anything else, describe it as a gadget, a drug, a trick of training or a burst of chronal power.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -440,7 +452,7 @@ section>h2:hover .lk{opacity:1}
 <td>Cardiac nanite surge, within 1 minute of death</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="backgrounds-from-20xx"><h2><span class="num">04</span>Backgrounds from 20XX<a class="lk noprint" href="#backgrounds-from-20xx" aria-label="Link to this section">#</a></h2><div class="body"><p>Each background gives two skills, one tool, one feature and starting gear. Every PC's dossier names the special talent the Curator chose them for.</p>
+</table></div></div></section><section id="backgrounds-from-20xx"><h2><span class="num">04</span>Backgrounds from 20XX<a class="lk noprint" href="#backgrounds-from-20xx" aria-label="Link to this section">#</a></h2><div class="body"><p>Each background gives two skills, one tool, one feature and some starting gear. Every character's dossier also names the special talent the Curator chose them for.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -504,7 +516,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="backgrounds-from-20xx-native-to-2003">Native to 2003?</h3>
-<p>A PC can be a 2003 local who gets swept into the mission (a Halden State student, a cop, a bookie's runner). Use any standard 5e background; they have advantage on Culture checks, no issued item, and $500 in cash.</p></div></section></div>
+<p>A player can also be a 2003 local who gets swept into the mission, such as a Halden State student, a cop or a bookie's runner. Use any standard 5e background. Locals have advantage on Culture checks, start with $500 in cash and don't get an issued 20XX item.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -583,6 +595,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

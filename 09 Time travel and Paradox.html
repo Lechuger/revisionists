@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Time travel and Paradox</title>
-<meta name="claude:search" content="Time travel and Paradox: a page of The Revisionists, a time-travel tabletop RPG campaign. Paradox, anomalies, the Orb, the Inkwell and changing history. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Time travel and Paradox: a page of The Revisionists, a time-travel tabletop RPG campaign. How Paradox works, what anomalies are and how to seal them, the Orb and the Inkwell, and the rules for changing history. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Time travel and Paradox</h2><p>Paradox, anomalies, the Orb, the Inkwell and changing history.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="paradox"><h2><span class="num">01</span>Paradox<a class="lk noprint" href="#paradox" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when they bend history and falls when they mend it: too low and they aren't changing anything, too high and reality starts eating them.</p>
+  <div class="intro"><h2>The Revisionists: Time travel and Paradox</h2><p>How Paradox works, what anomalies are and how to seal them, the Orb and the Inkwell, and the rules for changing history.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="paradox"><h2><span class="num">01</span>Paradox<a class="lk noprint" href="#paradox" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when they bend history and falls when they repair it. If it stays too low they aren't changing anything, and if it climbs too high reality starts eating them alive.</p>
 <h3 id="paradox-what-changes-paradox">What changes Paradox</h3>
 <div class="tw"><table>
 <thead>
@@ -227,15 +239,15 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="paradox-what-paradox-does">What Paradox does</h3>
 <ol>
-<li><strong>0 to 2, Stable.</strong> Nothing strange.</li>
-<li><strong>3 to 4, Glitches.</strong> Roll once on the d20 anomaly table at the start of each session.</li>
-<li><strong>5 to 6, Anomaly.</strong> One full anomaly encounter per session. Stitchers know the party exists.</li>
-<li><strong>7 to 8, Ripple.</strong> The DM changes one fact in a PC's past; the player makes a Wis save DC 15 to remember the old version.</li>
-<li><strong>9, Fracture warning.</strong> The sky flickers; every PC has disadvantage on death saves.</li>
-<li><strong>10, Fracture.</strong> A district slips into another era for one session. After it's resolved, Paradox resets to 5.</li>
+<li><strong>0 to 2, Stable.</strong> Nothing strange happens.</li>
+<li><strong>3 to 4, Glitches.</strong> Small oddities creep in. Roll once on the d20 anomaly table at the start of each session.</li>
+<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers know the party exists.</li>
+<li><strong>7 to 8, Ripple.</strong> The DM changes one fact about a character's past. That player can make a DC 15 Wis save to remember how it used to be.</li>
+<li><strong>9, Fracture warning.</strong> The sky flickers, and every character has disadvantage on death saves.</li>
+<li><strong>10, Fracture.</strong> A whole district slips into another era for one session. Once it's resolved, Paradox resets to 5.</li>
 </ol>
 <h3 id="paradox-the-ripple-ledger">The Ripple Ledger</h3>
-<p>Write each major change on an index card. At the end of each act, roll a d6 per card; on a 6 it echoes forward, and the party sees the result as a future echo (a vision when they touch the Orb, a changed headline, a new logo, a person who now does or doesn't exist).</p></div></section><section id="anomalies-and-sealing-them"><h2><span class="num">02</span>Anomalies and sealing them<a class="lk noprint" href="#anomalies-and-sealing-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are wounds in time torn by the Orb's crash and by the Stitchers' meddling. They are the campaign's monsters, puzzles and weather all at once.</p>
+<p>Write each major change to history on an index card. At the end of each act, roll a d6 for every card. On a 6, that change echoes forward and the party sees its result as a future echo: a vision when they touch the Orb, a changed headline, a new logo, or a person who now does or doesn't exist.</p></div></section><section id="anomalies-and-sealing-them"><h2><span class="num">02</span>Anomalies and sealing them<a class="lk noprint" href="#anomalies-and-sealing-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are wounds in time, torn open by the Orb's crash landing and by the Stitchers' meddling. They're the campaign's monsters, puzzles and weather all rolled into one.</p>
 <h3 id="anomalies-and-sealing-them-types">Types</h3>
 <div class="tw"><table>
 <thead>
@@ -279,15 +291,15 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="anomalies-and-sealing-them-sealing-an-anomaly">Sealing an anomaly</h3>
-<p>Sealing is a skill challenge: three successes before three failures on Int (Chronics) checks, DC 15, using the Orb, a chrono-scanner or an anomaly detector. Other PCs can Help with Technology, Wisdom or Medicine checks that fit what they describe.</p>
+<p>Sealing an anomaly is a skill challenge. The party needs three successful DC 15 Int (Chronics) checks before they rack up three failures, using the Orb, a chrono-scanner or an anomaly detector. Other characters can help with Technology, Wisdom or Medicine checks that fit what they're doing.</p>
 <ul>
-<li><strong>Success:</strong> −2 Paradox, and one vial of chronal residue (the Inkwell's ink needs three).</li>
-<li><strong>Failure:</strong> the anomaly spreads: it doubles in size and spawns a chimera or Echo.</li>
-</ul></div></section><section id="the-orb-and-the-inkwell"><h2><span class="num">03</span>The Orb and the Inkwell<a class="lk noprint" href="#the-orb-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The Orb is the party's one-shot miracle; the Inkwell is their way home. Act 1 finds the Inkwell, Act 2 rebuilds it, Act 3 uses it.</p>
+<li><strong>On a success,</strong> Paradox drops by 2 and the party collects one vial of chronal residue. The Inkwell's ink needs three.</li>
+<li><strong>On a failure,</strong> the anomaly spreads: it doubles in size and spawns a chimera or an Echo.</li>
+</ul></div></section><section id="the-orb-and-the-inkwell"><h2><span class="num">03</span>The Orb and the Inkwell<a class="lk noprint" href="#the-orb-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The Orb is the party's one-shot miracle, and the Inkwell is their way home. In Act 1 they find the Inkwell, in Act 2 they rebuild it, and in Act 3 they use it.</p>
 <h3 id="the-orb-and-the-inkwell-the-temporal-transit-orb">The Temporal Transit Orb</h3>
-<p>The Orb came through the jump cracked and dark. Whether it can still do anything is something the party will have to find out.</p>
+<p>The Orb came through the jump cracked and dark. Whether it can still do anything is something the party will have to find out for themselves.</p>
 <h3 id="the-orb-and-the-inkwell-the-inkwell">The Inkwell</h3>
-<p>A refrigerator-sized device of brass, carbon and glass that writes a course through time. Installed in any enclosed vehicle, it turns that vehicle into a time machine. The party chooses the vehicle; it becomes their mobile base.</p>
+<p>The Inkwell is a refrigerator-sized device of brass, carbon and glass that writes a course through time. Install it in any enclosed vehicle and that vehicle becomes a time machine. The party chooses which vehicle, and it becomes their mobile base.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -327,13 +339,13 @@ section>h2:hover .lk{opacity:1}
 <p>Where each component is hidden is for the party to discover.</p>
 <h3 id="the-orb-and-the-inkwell-jumping">Jumping</h3>
 <ul>
-<li>Each jump costs $5,000 in fuel and parts and +1 Paradox.</li>
-<li>The navigator makes Int (Chronics) DC 15 at departure; on a fail, they land 1d10 years off target (roll even/odd for before or after).</li>
-<li>On a natural 1, they land in the right year but the wrong place, roll 1d100 miles.</li>
-<li>Everyone aboard makes a Con save DC 12 or arrives with 1 exhaustion.</li>
+<li>Every jump costs $5,000 in fuel and parts, and raises Paradox by 1.</li>
+<li>The navigator makes a DC 15 Int (Chronics) check at departure. On a failure, the jump lands 1d10 years off target; roll again, with even meaning later and odd meaning earlier.</li>
+<li>On a natural 1, they arrive in the right year but the wrong place, 1d100 miles away.</li>
+<li>Everyone aboard makes a DC 12 Con save, or arrives with 1 level of exhaustion.</li>
 </ul>
 <h3 id="the-orb-and-the-inkwell-fitting-out-the-inkwell-vehicle">Fitting out the Inkwell vehicle</h3>
-<p>Once the Inkwell is installed, the party can add custom rooms to the vehicle. Each needs space (a van holds one room, a bus or boat holds three), parts and a workshop.</p>
+<p>Once the Inkwell is installed, the party can add custom rooms to their vehicle. Each room needs space, parts and a workshop to build in. A van has room for one, while a bus or boat can hold three.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -374,7 +386,7 @@ section>h2:hover .lk{opacity:1}
 <td>Int (Technology) DC 13</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="rules-for-changing-history"><h2><span class="num">04</span>Rules for changing history<a class="lk noprint" href="#rules-for-changing-history" aria-label="Link to this section">#</a></h2><div class="body"><p>History bends, but it pushes back. These rules keep changes meaningful without letting one lucky choice end the campaign.</p>
+</table></div></div></section><section id="rules-for-changing-history"><h2><span class="num">04</span>Rules for changing history<a class="lk noprint" href="#rules-for-changing-history" aria-label="Link to this section">#</a></h2><div class="body"><p>History bends, but it also pushes back. These rules keep the party's changes meaningful without letting one lucky decision end the whole campaign.</p>
 <h3 id="rules-for-changing-history-how-big-is-the-change">How big is the change?</h3>
 <div class="tw"><table>
 <thead>
@@ -403,17 +415,17 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="rules-for-changing-history-momentum">Momentum</h3>
-<p>History resists. A changed event tries to happen again in another form: if the party saves someone history says should vanish, someone else close to them falls into the same danger within a month. Fixed points need three separate interventions to truly change.</p>
+<p>History resists being changed. An event the party prevents will try to happen again in another form. For example, if they save someone history says should vanish, someone close to that person falls into the same danger within a month. Fixed points need three separate interventions before they truly change.</p>
 <h3 id="rules-for-changing-history-meeting-yourself-and-your-ancestors">Meeting yourself and your ancestors</h3>
 <ul>
-<li>A PC who meets their own younger self (only possible after time jumps) takes 1d6 psychic damage per round of contact. Both remember it afterward.</li>
-<li>Harming an ancestor causes a Ripple instantly: the PC makes a Con save DC 15 or becomes Desynced until the change is undone.</li>
+<li>A character who meets their own younger self, which is only possible after a time jump, takes 1d6 psychic damage for every round they're in contact. Both of them remember it afterward.</li>
+<li>Harming an ancestor causes a Ripple instantly. The character makes a DC 15 Con save or becomes Desynced until the change is undone.</li>
 </ul>
 <h3 id="rules-for-changing-history-paradox-proof-rules">Paradox-proof rules</h3>
 <ul>
-<li>No one can travel to a time they already occupy within 24 hours.</li>
-<li>The Orb and the Inkwell can't reach 20XX later than the raid night: the Continuity Office locked everything after it.</li>
-<li>If the party ever prevents their own trip back, they don't vanish: they become <strong>unanchored</strong>, living in a timeline that never made them. Use it as a haunting tone in the Rewrite ending.</li>
+<li>No one can travel to a time they're already in, within 24 hours of themselves.</li>
+<li>Neither the Orb nor the Inkwell can reach any point in 20XX after the night of the raid, because the Continuity Office locked everything beyond it.</li>
+<li>If the party ever stops their own trip back in time, they don't vanish. Instead they become <strong>unanchored</strong>, living on in a timeline that never created them. This works well as a haunting note in the Rewrite ending.</li>
 </ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
@@ -493,6 +505,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

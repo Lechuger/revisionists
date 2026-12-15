@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Core rules and what to roll</title>
-<meta name="claude:search" content="Core rules and what to roll: a page of The Revisionists, a time-travel tabletop RPG campaign. Rolls, new skills and conditions, hacking, infiltration and chases. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Core rules and what to roll: a page of The Revisionists, a time-travel tabletop RPG campaign. When to roll and what to roll, the new skills and conditions, and how hacking, infiltration and chases work. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Core rules and what to roll</h2><p>Rolls, new skills and conditions, hacking, infiltration and chases.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="what-to-roll"><h2><span class="num">01</span>What to roll<a class="lk noprint" href="#what-to-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>Before any roll, ask three questions: what is the character trying to do, what happens if they fail, and is failure interesting? If failure would be boring, skip the roll and let them succeed.</p>
+  <div class="intro"><h2>The Revisionists: Core rules and what to roll</h2><p>When to roll and what to roll, the new skills and conditions, and how hacking, infiltration and chases work.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="what-to-roll"><h2><span class="num">01</span>What to roll<a class="lk noprint" href="#what-to-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>Before calling for a roll, ask yourself three questions. What is the character trying to do? What happens if they fail? And is that failure interesting? If failing would just be boring, skip the roll and let them succeed.</p>
 <h3 id="what-to-roll-difficulty-classes">Difficulty classes</h3>
 <div class="tw"><table>
 <thead>
@@ -312,7 +324,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="what-to-roll-group-checks-and-helping">Group checks and helping</h3>
-<p>When the whole party sneaks, climbs or blends in, everyone rolls; if at least half succeed, the group succeeds. One character can Help another for advantage, if they could plausibly help.</p></div></section><section id="new-skills-tools-and-conditions"><h2><span class="num">02</span>New skills, tools and conditions<a class="lk noprint" href="#new-skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills change and five conditions are added. Everything else is standard 5e.</p>
+<p>When the whole party sneaks, climbs or tries to blend in together, everyone rolls, and the group succeeds if at least half of them pass. A character can also Help another to give them advantage, as long as they could realistically lend a hand.</p></div></section><section id="new-skills-tools-and-conditions"><h2><span class="num">02</span>New skills, tools and conditions<a class="lk noprint" href="#new-skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills work differently in this setting, and there are five new conditions. Everything else follows the normal 5e rules.</p>
 <h3 id="new-skills-tools-and-conditions-skills">Skills</h3>
 <div class="tw"><table>
 <thead>
@@ -429,13 +441,13 @@ section>h2:hover .lk{opacity:1}
 <td>A long rest</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="hacking-infiltration-and-chases"><h2><span class="num">03</span>Hacking, infiltration and chases<a class="lk noprint" href="#hacking-infiltration-and-chases" aria-label="Link to this section">#</a></h2><div class="body"><p>These three procedures turn common scenes into structured tension. Each uses only ordinary checks.</p>
+</table></div></div></section><section id="hacking-infiltration-and-chases"><h2><span class="num">03</span>Hacking, infiltration and chases<a class="lk noprint" href="#hacking-infiltration-and-chases" aria-label="Link to this section">#</a></h2><div class="body"><p>These three procedures turn common scenes into structured tension. Each one uses only ordinary ability checks, so there's nothing new to learn.</p>
 <h3 id="hacking-infiltration-and-chases-hacking">Hacking</h3>
-<p>A hack has three stages. Each stage is one Int (Technology) check against the system's DC and takes the listed time. Each failure adds 1 Trace; at 3 Trace, the hacker is locked out and an alarm goes off (police, security, or a Stitcher alert).</p>
+<p>A hack has three stages. Each stage is one Int (Technology) check against the system's DC and takes the time listed. Every failed check adds 1 Trace, and at 3 Trace the hacker is locked out and an alarm goes off, which might summon police, building security or a Stitcher.</p>
 <ol>
-<li><strong>Access:</strong> get in (guess a password, plug in, exploit a bug).</li>
-<li><strong>Navigate:</strong> find the right files or controls.</li>
-<li><strong>Extract or control:</strong> copy the data, open the door, kill the cameras.</li>
+<li><strong>Access:</strong> get into the system, by guessing a password, plugging in directly or exploiting a bug.</li>
+<li><strong>Navigate:</strong> find the right files or controls once inside.</li>
+<li><strong>Extract or control:</strong> copy the data, open the door or shut off the cameras.</li>
 </ol>
 <div class="tw"><table>
 <thead>
@@ -473,9 +485,9 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>20XX-born hackers have advantage against 2003 systems. Physical access (sitting at the machine) lowers the DC by 2.</p>
+<p>Hackers born in 20XX have advantage against 2003 systems, which are ancient by their standards. Having physical access, meaning sitting at the machine itself, lowers the DC by 2.</p>
 <h3 id="hacking-infiltration-and-chases-infiltration-and-alert-levels">Infiltration and alert levels</h3>
-<p>Track the building's alert level openly.</p>
+<p>Keep track of the building's alert level where the players can see it, so they feel the pressure rising.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -507,9 +519,9 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>A good Deception or a distraction can lower the level by one, once.</p>
+<p>A clever Deception or a well-timed distraction can lower the alert level by one step, but only once per infiltration.</p>
 <h3 id="hacking-infiltration-and-chases-chases">Chases</h3>
-<p>Use the 5e chase rules from the Dungeon Master's Guide: each participant can Dash a number of times equal to 3 + Con modifier before Con saves (DC 10) for exhaustion. Roll a complication each round.</p>
+<p>Use the chase rules from the 5e Dungeon Master's Guide. Each participant can Dash a number of times equal to 3 + their Con modifier, and after that every extra Dash needs a DC 10 Con save to avoid exhaustion. Roll on the complication table each round to keep things unpredictable.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -634,6 +646,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

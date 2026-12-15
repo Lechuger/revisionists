@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Player guide</title>
-<meta name="claude:search" content="The Revisionists: Player guide: a page of The Revisionists, a time-travel tabletop RPG campaign. Everything you need at the table: what to roll, guns, gear, powers, classes, Paradox and money. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="The Revisionists: Player guide: a page of The Revisionists, a time-travel tabletop RPG campaign. The rules you&#x27;ll use most at the table, from what to roll and how guns work to powers, classes, Paradox and money. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Player guide</h2><p>Everything you need at the table: what to roll, guns, gear, powers, classes, Paradox and money.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="contents"><h2><span class="num">01</span>Contents<a class="lk noprint" href="#contents" aria-label="Link to this section">#</a></h2><div class="body"><p>This handbook covers the rules you'll use most at the table. Each topic has a full doc of its own.</p>
+  <div class="intro"><h2>The Revisionists: Player guide</h2><p>The rules you&#x27;ll use most at the table, from what to roll and how guns work to powers, classes, Paradox and money.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="contents"><h2><span class="num">01</span>Contents<a class="lk noprint" href="#contents" aria-label="Link to this section">#</a></h2><div class="body"><p>This guide collects the rules you'll reach for most often during play. Each topic also has its own page with the full details, linked below.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -227,8 +239,8 @@ section>h2:hover .lk{opacity:1}
 <td>The Mission Fund, downtime jobs, Heat, heists</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="what-do-i-roll"><h2><span class="num">02</span>What do I roll?<a class="lk noprint" href="#what-do-i-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>Tell the DM what your character is trying to do; the DM decides if a roll is needed. These are the usual rolls.</p>
-<p>Difficulty: 10 easy, 13 moderate, 15 hard, 18 very hard, 20+ nearly impossible.</p>
+</table></div></div></section><section id="what-do-i-roll"><h2><span class="num">02</span>What do I roll?<a class="lk noprint" href="#what-do-i-roll" aria-label="Link to this section">#</a></h2><div class="body"><p>You don't need to know every rule. Describe what your character is trying to do, and the DM will tell you whether it needs a roll and which one. The table below covers the rolls that come up most often in this campaign.</p>
+<p>The DM sets a target number (the DC) for each roll: 10 is easy, 13 is moderate, 15 is hard, 18 is very hard, and 20 or more is close to impossible.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -319,7 +331,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Group checks:</strong> when everyone sneaks, climbs or blends in, everyone rolls; if at least half succeed, the group succeeds. <strong>Help:</strong> one character can help another for advantage, if they could plausibly help.</p></div></section><section id="skills-tools-and-conditions"><h2><span class="num">03</span>Skills, tools and conditions<a class="lk noprint" href="#skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills are different in this campaign; everything else is standard 5e.</p>
+<p><strong>Group checks:</strong> when the whole party sneaks, climbs or tries to blend in together, everyone rolls, and the group succeeds if at least half of you pass. <strong>Helping:</strong> if your character could realistically lend a hand, you can help another player, which gives them advantage on their roll.</p></div></section><section id="skills-tools-and-conditions"><h2><span class="num">03</span>Skills, tools and conditions<a class="lk noprint" href="#skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills work differently in this campaign because of the time-travel setting. Every other skill, tool and condition works exactly as it does in normal 5e.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -435,23 +447,23 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="skills-tools-and-conditions-hacking-in-three-stages">Hacking in three stages</h3>
-<p>Each stage is one Int (Technology) check against the system's DC: <strong>Access</strong> (get in), <strong>Navigate</strong> (find what you want), <strong>Extract or control</strong> (copy the data, open the door, kill the cameras). Each failure adds 1 Trace; at 3 Trace you're locked out and an alarm goes off. Sitting at the machine lowers the DC by 2.</p></div></section><section id="guns-and-combat"><h2><span class="num">04</span>Guns and combat<a class="lk noprint" href="#guns-and-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>A gun is a ranged weapon: roll d20 + Dex modifier + proficiency bonus against the target's AC, and on a hit roll the gun's damage + Dex modifier. A natural 20 doubles the dice.</p>
+<p>Hacking happens in three stages, and each stage is one Int (Technology) check against the system's DC. First you <strong>Access</strong> the system, which gets you in. Then you <strong>Navigate</strong> it to find what you're after. Finally you <strong>Extract or control</strong>: copy the data, open the door or shut off the cameras. Every failed check adds 1 Trace, and at 3 Trace the system locks you out and sets off an alarm. Working at the machine itself, rather than remotely, lowers the DC by 2.</p></div></section><section id="guns-and-combat"><h2><span class="num">04</span>Guns and combat<a class="lk noprint" href="#guns-and-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>Guns work like any ranged weapon in 5e. To shoot, roll a d20 and add your Dex modifier and proficiency bonus, then compare it to the target's AC. If you hit, roll the gun's damage and add your Dex modifier. On a natural 20 you roll the damage dice twice.</p>
 <h3 id="guns-and-combat-gun-rules">Gun rules</h3>
 <ul>
-<li><strong>Proficiency.</strong> Pistols and revolvers are simple weapons; rifles, shotguns, SMGs and sniper rifles are martial.</li>
-<li><strong>Range.</strong> Beyond normal range, disadvantage; beyond long range, no shot.</li>
-<li><strong>Point blank.</strong> A rifle or shotgun fired with an enemy within 5 ft has disadvantage. Pistols don't.</li>
-<li><strong>Reload.</strong> Swapping a magazine is a bonus action; loading loose shells or a revolver is an action.</li>
-<li><strong>Ammo die.</strong> Each spare magazine is an ammo die (d8 pistol, d6 rifle). After a fight, roll it; on a 1 or 2 it shrinks d8 → d6 → d4 → empty.</li>
-<li><strong>Jams.</strong> Cheap or improvised guns jam on a natural 1; clearing it takes an action.</li>
-<li><strong>Sneak Attack</strong> works with any gun.</li>
-<li><strong>Burst fire.</strong> Spend 10 rounds to spray a 10-ft cube within normal range; everyone in it makes a DC 15 Dex save or takes the weapon's damage dice.</li>
-<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to cover a 15-ft cone or a doorway until your next turn. Enemies there make a Wis save (DC 8 + prof + Dex) or are Suppressed.</li>
-<li><strong>Double tap.</strong> With a semi-automatic pistol, take −2 on both attacks to fire twice with one Attack action, once per turn.</li>
-<li><strong>Gunfire is loud.</strong> In the city, police arrive in a few rounds, and witnesses remember.</li>
+<li><strong>Proficiency.</strong> Pistols and revolvers count as simple weapons, so most characters can use them well. Rifles, shotguns, SMGs and sniper rifles are martial weapons.</li>
+<li><strong>Range.</strong> Every gun lists two ranges. Shooting past the first (normal) range gives you disadvantage, and you can't shoot past the second (long) range at all.</li>
+<li><strong>Point blank.</strong> Long guns are awkward up close: firing a rifle or shotgun while an enemy is within 5 ft gives you disadvantage. Pistols don't have this problem.</li>
+<li><strong>Reload.</strong> Swapping in a fresh magazine takes a bonus action, so you can still shoot that turn. Loading loose shells or a revolver one round at a time takes your whole action.</li>
+<li><strong>Ammo die.</strong> Instead of counting bullets, each spare magazine is tracked as an ammo die: a d8 for pistols and a d6 for rifles. After each fight, roll it. On a 1 or 2 your supply shrinks one step, from d8 to d6 to d4, and then you're out.</li>
+<li><strong>Jams.</strong> Cheap or improvised guns jam when you roll a natural 1, and you have to spend an action clearing them before they'll fire again.</li>
+<li><strong>Sneak Attack</strong> works with any gun, not just finesse or light weapons, so Rogues can use their full damage while shooting.</li>
+<li><strong>Burst fire.</strong> Spend 10 rounds of ammunition to spray a 10-ft cube within your gun's normal range. Everyone caught in it makes a DC 15 Dex save, and anyone who fails takes the weapon's damage dice.</li>
+<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to pin down a 15-ft cone or a doorway until your next turn. Any enemy in that area makes a Wis save against DC 8 + your proficiency bonus + your Dex modifier, and on a failure they're Suppressed.</li>
+<li><strong>Double tap.</strong> With a semi-automatic pistol, you can fire twice with a single Attack action by taking −2 on both shots. You can do this once per turn.</li>
+<li><strong>Gunfire is loud.</strong> Shooting in the city brings the police within a few rounds, and anyone who saw it will remember your face.</li>
 </ul>
 <h3 id="guns-and-combat-called-shots">Called shots</h3>
-<p>Take −5 to hit. On a hit, deal normal damage plus:</p>
+<p>A called shot aims at something specific. You take −5 on the attack roll, but if you hit you deal normal damage plus the effect below:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -479,7 +491,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="guns-and-combat-cover">Cover</h3>
-<p>Half cover is +2 AC, three-quarters +5, full blocks the shot. Bullets go through a lot of modern walls.</p>
+<p>Cover works as in normal 5e: half cover gives +2 AC, three-quarters cover gives +5, and full cover blocks the shot completely. Be careful what you hide behind, though, because bullets punch through a lot of modern walls. The table shows what actually stops them.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -601,9 +613,9 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>A grenade can be thrown 60 ft as an action.</p></div></section><section id="gear-and-prices"><h2><span class="num">05</span>Gear and prices<a class="lk noprint" href="#gear-and-prices" aria-label="Link to this section">#</a></h2><div class="body"><p>2003 weapons are cheap and loud; 20XX tech is powerful but its energy cells can't be bought in 2003. Recharging a cell takes 8 hours, a car battery or wall socket, and Int (Technology) DC 15; fail by 5 or more and the cell is ruined.</p>
+<p>Throwing a grenade takes your action, and you can throw it up to 60 ft.</p></div></section><section id="gear-and-prices"><h2><span class="num">05</span>Gear and prices<a class="lk noprint" href="#gear-and-prices" aria-label="Link to this section">#</a></h2><div class="body"><p>2003 weapons are cheap and easy to find, but loud. 20XX tech is far more powerful, but its energy cells can't be bought anywhere in 2003. To recharge a cell you need 8 hours, a car battery or wall socket, and a DC 15 Int (Technology) check. If you fail by 5 or more, the cell is ruined.</p>
 <h3 id="gear-and-prices-2003-weapons">2003 weapons</h3>
-<p>Legal purchase needs ID and a background check; black-market prices are about double.</p>
+<p>Buying a gun legally takes ID and a background check. On the black market you skip the paperwork but pay roughly double.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -880,7 +892,7 @@ section>h2:hover .lk{opacity:1}
 <td>$2,000</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="superpowers"><h2><span class="num">06</span>Superpowers<a class="lk noprint" href="#superpowers" aria-label="Link to this section">#</a></h2><div class="body"><p>Some operatives came out of the jump Chrono-touched. Your DM decides whether your character has a power; full rules are in <em>Revisionists 07</em>.</p>
+</table></div></div></section><section id="superpowers"><h2><span class="num">06</span>Superpowers<a class="lk noprint" href="#superpowers" aria-label="Link to this section">#</a></h2><div class="body"><p>Some operatives came out of the jump Chrono-touched, which means time itself left them with a power. Your DM decides whether your character has one. The full rules for every power are on the Superpowers page.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -918,11 +930,11 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <ul>
-<li><strong>Surge (Tier 0):</strong> when your trigger happens, make a Con save, DC 13. On a success you get one Tier 1 effect for up to 1 minute, then take 1 exhaustion.</li>
-<li><strong>Power ability:</strong> pick Con, Int, Wis or Cha when you gain the power.</li>
-<li><strong>Power save DC</strong> = 8 + proficiency bonus + power ability modifier. <strong>Power attack</strong> = d20 + proficiency bonus + power ability modifier.</li>
-<li><strong>Pushing it:</strong> out of Tier 2 uses, you can use one anyway: take 1 exhaustion and roll a d20; on 1 to 5, an anomaly erupts nearby.</li>
-<li><strong>In public:</strong> using a power where people can see takes a Cha (Deception) check to play it off; fail and someone films it.</li>
+<li><strong>Surging (Tier 0):</strong> a new power is dormant until its trigger happens. When it does, make a DC 13 Con save. If you succeed, you get one Tier 1 effect for up to 1 minute, and afterward you take 1 level of exhaustion.</li>
+<li><strong>Power ability:</strong> when you gain a power, choose which ability fuels it: Con, Int, Wis or Cha.</li>
+<li><strong>Power save DC and attack:</strong> when your power forces a save, the DC is 8 + your proficiency bonus + your power ability modifier. When it makes an attack, roll a d20 + your proficiency bonus + your power ability modifier.</li>
+<li><strong>Pushing it:</strong> if you've used up your Tier 2 uses, you can still force one more. You take 1 level of exhaustion and roll a d20, and on a 1 to 5 a time anomaly erupts nearby.</li>
+<li><strong>Using powers in public:</strong> if people can see you, you need a Cha (Deception) check to play it off as something ordinary. If you fail, someone gets it on camera.</li>
 </ul>
 <h3 id="superpowers-power-list">Power list</h3>
 <div class="tw"><table>
@@ -1056,11 +1068,11 @@ section>h2:hover .lk{opacity:1}
 <td>Perfect fusion: fly 60 ft, extra action</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="classes-and-backgrounds"><h2><span class="num">07</span>Classes and backgrounds<a class="lk noprint" href="#classes-and-backgrounds" aria-label="Link to this section">#</a></h2><div class="body"><p>Every class keeps its normal 5e rules; only the story changes. Magic doesn't exist openly, so spells become tech, training, drugs or Chrono-touched powers. Full details are in <em>Revisionists 08</em>.</p>
+</table></div></div></section><section id="classes-and-backgrounds"><h2><span class="num">07</span>Classes and backgrounds<a class="lk noprint" href="#classes-and-backgrounds" aria-label="Link to this section">#</a></h2><div class="body"><p>Every class keeps its normal 5e rules, and only the story around it changes. Magic doesn't exist openly in this world, so spells are explained as tech, training, drugs or Chrono-touched powers instead. The Making a character page has the full details.</p>
 <ul>
-<li><strong>Spell slots are charges.</strong> They refill on a long rest only if you can plug your rig in.</li>
-<li><strong>Your focus is your rig:</strong> a laptop, a wrist deck, a med-kit. Lose it and you lose your focus.</li>
-<li><strong>Tech ability</strong> comes from your class, as in normal 5e: Int for Artificer, Wizard, Eldritch Knight and Arcane Trickster; Wis for Cleric, Druid and Ranger; Cha for Bard, Paladin, Sorcerer and Warlock.</li>
+<li><strong>Spell slots are charges.</strong> Your slots work exactly the same, but they only refill on a long rest if you can plug your gear in to recharge.</li>
+<li><strong>Your focus is your rig.</strong> Whatever you cast through, whether a laptop, a wrist deck or a med-kit, counts as your spellcasting focus. If you lose it, you lose your focus.</li>
+<li><strong>Your tech ability</strong> is the same spellcasting ability your class uses in normal 5e: Intelligence for Artificers, Wizards, Eldritch Knights and Arcane Tricksters; Wisdom for Clerics, Druids and Rangers; and Charisma for Bards, Paladins, Sorcerers and Warlocks.</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -1264,7 +1276,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p><strong>A good crew covers:</strong> a face (Bard, Mastermind Rogue), a hacker (Rogue, Wizard, Artificer), a shooter (Fighter, Ranger), and a medic (Cleric, Underground Medic).</p></div></section><section id="paradox-and-the-inkwell"><h2><span class="num">08</span>Paradox and the Inkwell<a class="lk noprint" href="#paradox-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when you bend history and falls when you mend it.</p>
+<p><strong>Building a balanced crew:</strong> most heists go best with someone to do the talking (a Bard or Mastermind Rogue), someone to break into systems (a Rogue, Wizard or Artificer), someone who can shoot (a Fighter or Ranger), and someone to patch everyone up (a Cleric or an Underground Medic).</p></div></section><section id="paradox-and-the-inkwell"><h2><span class="num">08</span>Paradox and the Inkwell<a class="lk noprint" href="#paradox-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The whole party shares a single Paradox score from 0 to 10, and it's tracked openly on the table so everyone can see it. It goes up whenever you bend history and comes back down when you repair the damage.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1337,9 +1349,9 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Sealing an anomaly:</strong> three successes before three failures on Int (Chronics) checks, DC 15. Allies can Help with Technology, Wisdom or Medicine checks.</p>
+<p><strong>Sealing an anomaly:</strong> this is a skill challenge. You need three successful DC 15 Int (Chronics) checks before you rack up three failures. Other characters can help using Technology, Wisdom or Medicine checks.</p>
 <h3 id="paradox-and-the-inkwell-the-inkwell">The Inkwell</h3>
-<p>The Inkwell is a refrigerator-sized device that writes a course through time. Install it in any enclosed vehicle, and that vehicle becomes your time machine and mobile base. It needs five components, and finding them is up to you.</p>
+<p>The Inkwell is a refrigerator-sized device that writes a course through time. Install it in any enclosed vehicle and that vehicle becomes your time machine and your mobile base. Before it works, it needs five components, and tracking them down is up to you.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1370,7 +1382,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Once built, each jump costs $5,000 and +1 Paradox.</p></div></section><section id="money-and-downtime"><h2><span class="num">09</span>Money and downtime<a class="lk noprint" href="#money-and-downtime" aria-label="Link to this section">#</a></h2><div class="body"><p>You arrive with $0 in 2003 money; your 20XX credits are plastic. Your first objective is $150,000 in the Mission Fund by October 1, 2003.</p>
+<p>Once the Inkwell is built, every jump costs $5,000 and raises Paradox by 1.</p></div></section><section id="money-and-downtime"><h2><span class="num">09</span>Money and downtime<a class="lk noprint" href="#money-and-downtime" aria-label="Link to this section">#</a></h2><div class="body"><p>You arrive in 2003 with no money that works there, since your 20XX credits are just plastic. Your first goal is to raise $150,000 for the Mission Fund by October 1, 2003.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1487,7 +1499,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="money-and-downtime-heat">Heat</h3>
-<p>Heat (0 to 10) is how much attention the party draws in 2003. Public gunfire, visible powers, reported crimes, big black-market buys and newspaper mentions raise it. High Heat brings police files, federal agents, warrants and raids. Lie low, change identities or plant a false trail to bring it down.</p></div></section></div>
+<p>Heat measures how much attention the party is drawing in 2003, on a scale from 0 to 10. It goes up with public gunfire, powers used where people can see, crimes that get reported, big black-market purchases and any mention in the newspaper. As Heat climbs you'll face police files, federal agents, warrants and eventually raids. To bring it back down, lie low for a while, switch identities or plant a false trail.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -1566,6 +1578,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

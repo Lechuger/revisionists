@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Combat and firearms</title>
-<meta name="claude:search" content="Combat and firearms: a page of The Revisionists, a time-travel tabletop RPG campaign. Guns, cover, armor, explosives and vehicles. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Combat and firearms: a page of The Revisionists, a time-travel tabletop RPG campaign. How guns work, what counts as cover, armor, explosives, and fighting with or from vehicles. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,26 +188,26 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Combat and firearms</h2><p>Guns, cover, armor, explosives and vehicles.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="gun-rules"><h2><span class="num">01</span>Gun rules<a class="lk noprint" href="#gun-rules" aria-label="Link to this section">#</a></h2><div class="body"><p>A gun is a ranged weapon. Roll d20 + Dexterity modifier + proficiency bonus against the target's AC; on a hit, roll the gun's damage + Dexterity modifier. A natural 20 doubles the dice. Base numbers come from the 5e Dungeon Master's Guide firearms table (p. 268) (<a target="_blank" rel="noopener" href="https://dnd5e.wikidot.com/firearms">Wikidot summary</a>).</p>
+  <div class="intro"><h2>The Revisionists: Combat and firearms</h2><p>How guns work, what counts as cover, armor, explosives, and fighting with or from vehicles.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="gun-rules"><h2><span class="num">01</span>Gun rules<a class="lk noprint" href="#gun-rules" aria-label="Link to this section">#</a></h2><div class="body"><p>Guns work like any ranged weapon. Roll a d20 and add your Dexterity modifier and proficiency bonus, and compare the total to the target's AC. On a hit, roll the gun's damage and add your Dexterity modifier. A natural 20 doubles the damage dice. The base numbers come from the firearms table in the 5e Dungeon Master's Guide (p. 268), which is also summarized <a target="_blank" rel="noopener" href="https://dnd5e.wikidot.com/firearms">on Wikidot</a>.</p>
 <h3 id="gun-rules-core-rules">Core rules</h3>
 <ul>
-<li><strong>Proficiency.</strong> Pistols and revolvers are simple weapons; rifles, shotguns, SMGs and sniper rifles are martial.</li>
-<li><strong>Range.</strong> Normal/long in feet. Beyond normal range, disadvantage; beyond long, no shot.</li>
-<li><strong>Point blank.</strong> A rifle or shotgun fired with an enemy within 5 ft has disadvantage. Pistols don't.</li>
-<li><strong>Reload.</strong> Swapping a magazine is a bonus action; loading loose shells or a revolver is an action.</li>
-<li><strong>Ammo die.</strong> Each spare magazine is an ammo die (d8 pistol, d6 rifle). After a fight, roll it; on a 1 or 2 it shrinks d8 → d6 → d4 → empty.</li>
-<li><strong>Jam (optional).</strong> Cheap or improvised guns jam on a natural 1; clearing takes an action.</li>
-<li><strong>Sneak Attack</strong> works with any gun.</li>
+<li><strong>Proficiency.</strong> Pistols and revolvers count as simple weapons, so most characters can use them. Rifles, shotguns, SMGs and sniper rifles are martial weapons.</li>
+<li><strong>Range.</strong> Each gun lists a normal and a long range in feet. Shooting past normal range gives you disadvantage, and you can't shoot past long range at all.</li>
+<li><strong>Point blank.</strong> Long guns are clumsy up close: firing a rifle or shotgun while an enemy is within 5 ft of you gives you disadvantage. Pistols don't have this problem.</li>
+<li><strong>Reload.</strong> Swapping in a fresh magazine is a bonus action, so you can still shoot that turn. Loading loose shells or a revolver takes your whole action.</li>
+<li><strong>Ammo die.</strong> Rather than counting bullets, each spare magazine is an ammo die: a d8 for pistols, a d6 for rifles. After each fight, roll it. On a 1 or 2 it shrinks a step, from d8 to d6 to d4, and then you're out.</li>
+<li><strong>Jams (optional rule).</strong> Cheap or improvised guns jam on a natural 1, and clearing the jam takes an action.</li>
+<li><strong>Sneak Attack</strong> works with any gun, so Rogues keep their full damage while shooting.</li>
 </ul>
 <h3 id="gun-rules-burst-suppressing-and-double-tap">Burst, suppressing and double-tap</h3>
 <ul>
-<li><strong>Burst fire (DMG).</strong> Spend 10 rounds to spray a 10-ft cube within normal range. Each creature in it makes a DC 15 Dex save or takes the weapon's damage dice (no modifier).</li>
-<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to cover a 15-ft cone or a doorway until your next turn. An enemy that starts its turn there or enters it makes a Wis save (DC 8 + prof + Dex) or is Suppressed: it can't move closer to you and has disadvantage on attacks until its next turn.</li>
-<li><strong>Double tap.</strong> With a semi-automatic pistol, take −2 on both attacks to fire twice with one Attack action, once per turn.</li>
+<li><strong>Burst fire (from the DMG).</strong> Spend 10 rounds to spray a 10-ft cube within normal range. Every creature in it makes a DC 15 Dex save, and those who fail take the weapon's damage dice, without adding any modifier.</li>
+<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to cover a 15-ft cone or a doorway until your next turn. Any enemy that starts its turn there, or moves into it, makes a Wis save against DC 8 + your proficiency bonus + your Dex modifier. On a failure it's Suppressed: it can't move any closer to you and has disadvantage on attacks until its next turn.</li>
+<li><strong>Double tap.</strong> With a semi-automatic pistol, you can fire twice with one Attack action by taking −2 on both shots. You can only do this once per turn.</li>
 </ul>
 <h3 id="gun-rules-called-shots-optional">Called shots (optional)</h3>
-<p>Take −5 to hit. On a hit, deal normal damage plus:</p>
+<p>A called shot aims at something specific. You take −5 on the attack, but if it hits you deal normal damage plus the effect below:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -224,11 +236,11 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="gun-rules-making-firefights-fun">Making firefights fun</h3>
 <ul>
-<li>Use minions for faceless Goons and thugs: any hit kills them, but they deal full damage.</li>
-<li>Give enemies the same cover rules and make everyone move between cover.</li>
-<li>Use morale: most 2003 criminals and police flee or surrender at half strength.</li>
-<li>Gunfire has consequences: police arrive in 1d4 + 2 rounds, and witnesses talk (+1 Heat).</li>
-</ul></div></section><section id="cover-armor-and-explosives"><h2><span class="num">02</span>Cover, armor and explosives<a class="lk noprint" href="#cover-armor-and-explosives" aria-label="Link to this section">#</a></h2><div class="body"><p>Standard 5e cover applies (half +2 AC, three-quarters +5, full blocks the shot), but modern walls aren't castle walls: bullets go through a lot of them.</p>
+<li>Run faceless Goons and thugs as minions. Any hit kills one, but they still deal full damage, so a crowd of them stays dangerous.</li>
+<li>Hold enemies to the same cover rules as the players, and keep everyone moving from cover to cover.</li>
+<li>Use morale. Most 2003 criminals and police will run or surrender once they've lost half their number.</li>
+<li>Make gunfire matter. Police arrive in 1d4 + 2 rounds, and witnesses talk, which adds 1 Heat.</li>
+</ul></div></section><section id="cover-armor-and-explosives"><h2><span class="num">02</span>Cover, armor and explosives<a class="lk noprint" href="#cover-armor-and-explosives" aria-label="Link to this section">#</a></h2><div class="body"><p>The standard 5e cover rules still apply: half cover gives +2 AC, three-quarters cover gives +5, and full cover blocks the shot entirely. But modern walls aren't castle walls, and bullets go straight through a lot of them, as the table below shows.</p>
 <h3 id="cover-armor-and-explosives-what-counts-as-cover">What counts as cover</h3>
 <div class="tw"><table>
 <thead>
@@ -369,7 +381,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>A grenade can be thrown 60 ft as an action. Setting a timed charge is Int (demolitions kit) DC 13; fail by 5 or more and it goes off early.</p></div></section><section id="vehicles-and-vehicle-combat"><h2><span class="num">03</span>Vehicles and vehicle combat<a class="lk noprint" href="#vehicles-and-vehicle-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>Cars are weapons, cover and getaway plans all at once. In combat, a vehicle moves on its driver's turn at its combat speed; the driver uses their action to drive and passengers act normally.</p>
+<p>Throwing a grenade takes your action and reaches up to 60 ft. Setting a timed charge takes a DC 13 Int check with a demolitions kit, and if you fail by 5 or more it goes off early.</p></div></section><section id="vehicles-and-vehicle-combat"><h2><span class="num">03</span>Vehicles and vehicle combat<a class="lk noprint" href="#vehicles-and-vehicle-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>In this campaign a car is a weapon, a piece of cover and a getaway plan all at once. During combat, a vehicle moves on its driver's turn at its combat speed. Driving takes the driver's action, while passengers act normally.</p>
 <h3 id="vehicles-and-vehicle-combat-2003-vehicles">2003 vehicles</h3>
 <div class="tw"><table>
 <thead>
@@ -443,13 +455,13 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="vehicles-and-vehicle-combat-rules">Rules</h3>
 <ul>
-<li><strong>Driving under pressure:</strong> Dex (vehicles) checks. A sharp turn at speed is DC 13; threading traffic DC 15.</li>
-<li><strong>Ramming:</strong> the driver makes Dex (vehicles) vs the target's Dex save (or AC for vehicles). Damage is 1d10 per 30 ft of speed to both, and the rammer takes half.</li>
-<li><strong>Shooting from a moving car:</strong> passengers fire normally; the driver has disadvantage.</li>
-<li><strong>Cover inside a car:</strong> three-quarters against pistols, half against rifles.</li>
-<li><strong>Tires:</strong> AC 15, 5 HP each. A blown tire makes every driving check disadvantaged.</li>
-<li><strong>At 0 HP</strong> the vehicle stops; at −half its HP it catches fire (3d6 fire per round to those inside).</li>
-<li><strong>The Inkwell vehicle</strong> keeps its stats but gains 40 HP and resistance to force damage once the Inkwell is installed.</li>
+<li><strong>Driving under pressure:</strong> use Dex checks with vehicle proficiency. Taking a sharp turn at speed is DC 13, and weaving through traffic is DC 15.</li>
+<li><strong>Ramming:</strong> the driver rolls Dex (vehicles) against the target's Dex save, or against its AC if the target is another vehicle. Both take 1d10 damage for every 30 ft of speed, though the vehicle doing the ramming only takes half.</li>
+<li><strong>Shooting from a moving car:</strong> passengers shoot normally, but the driver has disadvantage.</li>
+<li><strong>Cover inside a car:</strong> a car gives three-quarters cover against pistols, but only half cover against rifles.</li>
+<li><strong>Tires:</strong> each tire has AC 15 and 5 HP. Once one is blown, every driving check has disadvantage.</li>
+<li><strong>Wrecking a vehicle:</strong> at 0 HP it stops moving. If it drops to negative half its HP, it catches fire and deals 3d6 fire damage each round to everyone inside.</li>
+<li><strong>The Inkwell vehicle</strong> keeps its normal stats, but once the Inkwell is installed it gains 40 HP and resistance to force damage.</li>
 </ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
@@ -529,6 +541,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

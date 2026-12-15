@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Halden Bay, 2003</title>
-<meta name="claude:search" content="Halden Bay, 2003: a page of The Revisionists, a time-travel tabletop RPG campaign. The city you are stranded in: districts, places, factions, the calendar and 2003 culture. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Halden Bay, 2003: a page of The Revisionists, a time-travel tabletop RPG campaign. The city you&#x27;re stranded in, with its districts, key places, factions and calendar, plus what everyday life in 2003 is like. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Halden Bay, 2003</h2><p>The city you are stranded in: districts, places, factions, the calendar and 2003 culture.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="districts-and-key-locations"><h2><span class="num">01</span>Districts and key locations<a class="lk noprint" href="#districts-and-key-locations" aria-label="Link to this section">#</a></h2><div class="body"><p>Halden Bay is a fictional West Coast tech city of about 900,000 people, built around a foggy harbor. Swap in a real city if you prefer; the locations transplant easily.</p>
+  <div class="intro"><h2>The Revisionists: Halden Bay, 2003</h2><p>The city you&#x27;re stranded in, with its districts, key places, factions and calendar, plus what everyday life in 2003 is like.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="districts-and-key-locations"><h2><span class="num">01</span>Districts and key locations<a class="lk noprint" href="#districts-and-key-locations" aria-label="Link to this section">#</a></h2><div class="body"><p>Halden Bay is a fictional West Coast tech city of about 900,000 people, built around a foggy harbor. If you'd rather use a real city, the locations transplant easily.</p>
 <h3 id="districts-and-key-locations-districts">Districts</h3>
 <div class="tw"><table>
 <thead>
@@ -332,7 +344,7 @@ section>h2:hover .lk{opacity:1}
 <td>Nobody goes up there</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="factions"><h2><span class="num">02</span>Factions<a class="lk noprint" href="#factions" aria-label="Link to this section">#</a></h2><div class="body"><p>Eight factions push on the party in 2003. Each wants something specific and reacts when the party draws attention (Heat, see <em>Money, heists and downtime</em>).</p>
+</table></div></div></section><section id="factions"><h2><span class="num">02</span>Factions<a class="lk noprint" href="#factions" aria-label="Link to this section">#</a></h2><div class="body"><p>Eight factions push on the party in 2003. Each one wants something specific, and each reacts when the party starts drawing attention (tracked as Heat, explained on the Money, heists and downtime page).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -401,7 +413,7 @@ section>h2:hover .lk{opacity:1}
 <td>Campus police seal the Conservatory</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="campaign-calendar"><h2><span class="num">03</span>Campaign calendar<a class="lk noprint" href="#campaign-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>The party lands on Friday, June 13, 2003. Real-world events are marked so you can keep or change them; campaign events are the default schedule if the party does nothing.</p>
+</table></div></div></section><section id="campaign-calendar"><h2><span class="num">03</span>Campaign calendar<a class="lk noprint" href="#campaign-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>The party lands on Friday, June 13, 2003. Real-world events are marked so you can keep or change them. Campaign events are what happens by default if the party doesn't interfere.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -477,7 +489,7 @@ section>h2:hover .lk{opacity:1}
 <td>Real</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="2003-tech-and-culture-reference"><h2><span class="num">04</span>2003 tech and culture reference<a class="lk noprint" href="#2003-tech-and-culture-reference" aria-label="Link to this section">#</a></h2><div class="body"><p>The biggest shock for future-born characters is what 2003 lacks: no smartphones, no social media, no maps in your pocket. Lean on these gaps for puzzles and comedy.</p>
+</table></div></div></section><section id="2003-tech-and-culture-reference"><h2><span class="num">04</span>2003 tech and culture reference<a class="lk noprint" href="#2003-tech-and-culture-reference" aria-label="Link to this section">#</a></h2><div class="body"><p>The biggest shock for future-born characters is everything 2003 doesn't have yet: no smartphones, no social media and no maps in your pocket. These gaps are great material for puzzles and comedy.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -540,7 +552,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="2003-tech-and-culture-reference-prices-approximate-2003">Prices (approximate, 2003)</h3>
-<p>Gas about $1.60 a gallon. A movie ticket about $6. A burger meal about $5. A month's rent for a one-bedroom about $900 in a tech city.&#32;</p></div></section></div>
+<p>For a sense of everyday prices: gas costs about $1.60 a gallon, a movie ticket about $6 and a burger meal about $5. Renting a one-bedroom apartment in a tech city runs about $900 a month.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -619,6 +631,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

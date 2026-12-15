@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Gear and tech</title>
-<meta name="claude:search" content="Gear and tech: a page of The Revisionists, a time-travel tabletop RPG campaign. Weapons, 20XX tech, prices, the black market and building gadgets. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Gear and tech: a page of The Revisionists, a time-travel tabletop RPG campaign. Every weapon and piece of 20XX tech, what things cost in 2003, how the black market works, and how to build gadgets. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,8 +188,8 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Gear and tech</h2><p>Weapons, 20XX tech, prices, the black market and building gadgets.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="2003-weapons"><h2><span class="num">01</span>2003 weapons<a class="lk noprint" href="#2003-weapons" aria-label="Link to this section">#</a></h2><div class="body"><p>The 2003 armory is cheap, loud and plentiful. Prices are approximate legal street prices; legal purchase needs ID and a background check, and black-market prices are about double.</p>
+  <div class="intro"><h2>The Revisionists: Gear and tech</h2><p>Every weapon and piece of 20XX tech, what things cost in 2003, how the black market works, and how to build gadgets.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="2003-weapons"><h2><span class="num">01</span>2003 weapons<a class="lk noprint" href="#2003-weapons" aria-label="Link to this section">#</a></h2><div class="body"><p>Weapons in 2003 are cheap, loud and easy to find. The prices listed are rough legal street prices. Buying legally takes ID and a background check, and the black market skips the paperwork but costs about double.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -364,7 +376,7 @@ section>h2:hover .lk{opacity:1}
 <td>$50</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="20xx-tech-and-e-corp-hardware"><h2><span class="num">02</span>20XX tech and E-Corp hardware<a class="lk noprint" href="#20xx-tech-and-e-corp-hardware" aria-label="Link to this section">#</a></h2><div class="body"><p>Future tech is devastating but irreplaceable. Energy cells can't be bought in 2003. Recharging one takes 8 hours, a car battery or wall socket, and Int (Technology) DC 15; failing by 5 or more ruins the cell.</p>
+</table></div></div></section><section id="20xx-tech-and-e-corp-hardware"><h2><span class="num">02</span>20XX tech and E-Corp hardware<a class="lk noprint" href="#20xx-tech-and-e-corp-hardware" aria-label="Link to this section">#</a></h2><div class="body"><p>Future tech is devastating, but it can't be replaced. Energy cells don't exist in 2003. Recharging one takes 8 hours, a car battery or wall socket, and a DC 15 Int (Technology) check, and failing by 5 or more ruins the cell.</p>
 <h3 id="20xx-tech-and-e-corp-hardware-issued-by-the-curator-one-per-pc-or-roll-d12">Issued by the Curator (one per PC, or roll d12)</h3>
 <div class="tw"><table>
 <thead>
@@ -475,7 +487,7 @@ section>h2:hover .lk{opacity:1}
 <td>Paired brass-and-carbon wristbands from 20XX. Two wearers fuse into one being for 1 minute (the Tier 2 fusion), once per long rest, for 1 energy cell and an Int (Chronics) DC 13 check; on a fail, each takes 1d10 psychic. A new pair: Int + electronics tools DC 18, 60 hours, $2,000</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="prices-the-black-market-and-building-gadgets"><h2><span class="num">03</span>Prices, the black market and building gadgets<a class="lk noprint" href="#prices-the-black-market-and-building-gadgets" aria-label="Link to this section">#</a></h2><div class="body"><p>The party arrives with no 2003 money. These tables cover daily costs, how to buy what's illegal, and how future know-how turns 2003 junk into useful gadgets.</p>
+</table></div></div></section><section id="prices-the-black-market-and-building-gadgets"><h2><span class="num">03</span>Prices, the black market and building gadgets<a class="lk noprint" href="#prices-the-black-market-and-building-gadgets" aria-label="Link to this section">#</a></h2><div class="body"><p>The party arrives with no 2003 money at all. These tables cover the cost of everyday life, how to buy things that aren't legal, and how future know-how can turn 2003 junk into useful gadgets.</p>
 <h3 id="prices-the-black-market-and-building-gadgets-everyday-prices-approximate-2003">Everyday prices (approximate, 2003)</h3>
 <div class="tw"><table>
 <thead>
@@ -533,13 +545,13 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="prices-the-black-market-and-building-gadgets-the-black-market">The black market</h3>
 <ul>
-<li><strong>Finding a seller:</strong> Cha (Investigation) DC 13 in Warehouse Row or Eastside, one day of asking. Vinnie Castellano's crew can find anything for a 25% cut.</li>
-<li><strong>Availability:</strong> pistols and shotguns are easy; assault rifles and explosives take a week and DC 15; anything military takes a favor.</li>
-<li><strong>Risk:</strong> each black-market purchase over $1,000 is +1 Heat. A failed check by 5 or more means the seller is an undercover cop.</li>
-<li><strong>Fencing stolen goods:</strong> a fence pays 40% of value.</li>
+<li><strong>Finding a seller:</strong> spend a day asking around Warehouse Row or Eastside and make a DC 13 Cha (Investigation) check. Alternatively, Vinnie Castellano's crew can find anything you want for a 25% cut.</li>
+<li><strong>Availability:</strong> pistols and shotguns are easy to get. Assault rifles and explosives take a week and a DC 15 check. Anything military-grade means calling in a favor.</li>
+<li><strong>Risk:</strong> every black-market purchase over $1,000 adds 1 Heat. If you fail the check to find a seller by 5 or more, the seller turns out to be an undercover cop.</li>
+<li><strong>Fencing stolen goods:</strong> a fence will pay you 40% of what the goods are worth.</li>
 </ul>
 <h3 id="prices-the-black-market-and-building-gadgets-building-gadgets-with-future-know-how">Building gadgets with future know-how</h3>
-<p>A PC who knows 20XX tech can build these from 2003 parts. Cost is parts; time is workshop hours; the check is Int + electronics or tinker's tools. Failing by 5 or more wastes the parts.</p>
+<p>A character who understands 20XX tech can build these gadgets from 2003 parts. The cost covers the parts, the time is how many hours they spend in a workshop, and the check uses Int with electronics or tinker's tools. Failing by 5 or more wastes the parts.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -602,7 +614,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Every gadget visibly ahead of its time that a 2003 civilian examines is +1 Paradox.</p></div></section></div>
+<p>Whenever a 2003 civilian gets a close look at a gadget that's obviously ahead of its time, Paradox goes up by 1.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -681,6 +693,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

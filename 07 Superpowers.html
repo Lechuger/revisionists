@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Superpowers</title>
-<meta name="claude:search" content="Superpowers: a page of The Revisionists, a time-travel tabletop RPG campaign. Tiers, triggers and the full rules for every player power. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Superpowers: a page of The Revisionists, a time-travel tabletop RPG campaign. How powers grow through four tiers, what wakes each one, and the full rules for every power players can have. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,7 +188,7 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Superpowers</h2><p>Tiers, triggers and the full rules for every player power.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div class="intro"><h2>The Revisionists: Superpowers</h2><p>How powers grow through four tiers, what wakes each one, and the full rules for every power players can have.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
   <div id="content"><section id="how-powers-work"><h2><span class="num">01</span>How powers work<a class="lk noprint" href="#how-powers-work" aria-label="Link to this section">#</a></h2><div class="body"><p>Powers come from the jump: the cracked Orb dragged the party through raw time, and some came out Chrono-touched. Every power has four tiers. It starts dormant, surfacing only in emergencies, then grows into something the character controls, and its peak costs Paradox.</p>
 <h3 id="how-powers-work-tiers">Tiers</h3>
 <div class="tw"><table>
@@ -225,19 +237,19 @@ section>h2:hover .lk{opacity:1}
 </ul>
 <h3 id="how-powers-work-numbers">Numbers</h3>
 <ul>
-<li><strong>Power ability:</strong> Constitution, Intelligence, Wisdom or Charisma, picked when the power is gained.</li>
-<li><strong>Power save DC</strong> = 8 + proficiency bonus + power ability modifier.</li>
-<li><strong>Power attack</strong> = d20 + proficiency bonus + power ability modifier.</li>
-<li><strong>Pushing it:</strong> out of Tier 2 uses, a PC can use one anyway: take 1 level of exhaustion and roll a d20. On 1 to 5, an anomaly erupts nearby.</li>
+<li><strong>Power ability:</strong> when a character gains a power, the player chooses which ability fuels it: Constitution, Intelligence, Wisdom or Charisma.</li>
+<li><strong>Power save DC:</strong> when a power forces a save, the DC is 8 + the character's proficiency bonus + their power ability modifier.</li>
+<li><strong>Power attack:</strong> when a power makes an attack, roll a d20 + proficiency bonus + power ability modifier.</li>
+<li><strong>Pushing it:</strong> once a character has used up their Tier 2 uses, they can still force one more. They take 1 level of exhaustion and roll a d20, and on a 1 to 5 an anomaly erupts nearby.</li>
 </ul>
 <h3 id="how-powers-work-who-gets-powers">Who gets powers</h3>
 <ul>
-<li>At creation, at most one player in three starts Chrono-touched (DM's call, or roll a d6 per PC at the end of session 1: 6 = powered).</li>
-<li>A Chrono-touched sorcerer gets two powers.</li>
-<li>Later, a PC can gain a power by surviving a Fracture event, or by spending a long rest inside a sealed anomaly (Con save DC 15; fail = 1 exhaustion and no power).</li>
-<li>Powers can be gained, but never removed: the Orb doesn't give refunds.</li>
+<li>At character creation, no more than one player in three should start Chrono-touched. That's the DM's call, or you can roll a d6 for each character at the end of session 1, and on a 6 they have a power.</li>
+<li>A Sorcerer who is Chrono-touched gets two powers instead of one.</li>
+<li>Later in the campaign, a character can gain a power by surviving a Fracture, or by spending a long rest inside a sealed anomaly and passing a DC 15 Con save. If they fail that save, they take 1 level of exhaustion and gain nothing.</li>
+<li>Powers can be gained but never removed. The Orb doesn't give refunds.</li>
 </ul>
-<p>The character sheet calculates DCs, attacks and unlocked tiers automatically.</p></div></section><section id="power-registry"><h2><span class="num">02</span>Power registry<a class="lk noprint" href="#power-registry" aria-label="Link to this section">#</a></h2><div class="body"><p>Seventeen powers are open to player characters; the DM may hold others in reserve. Each uses existing spells as its engine, and the player describes the look. The trigger wakes the dormant tier; the drawback is always on.</p>
+<p>The character sheet calculates DCs, attacks and unlocked tiers automatically.</p></div></section><section id="power-registry"><h2><span class="num">02</span>Power registry<a class="lk noprint" href="#power-registry" aria-label="Link to this section">#</a></h2><div class="body"><p>Seventeen powers are available to player characters, and the DM may keep others in reserve. Each power uses existing 5e spells as its engine, so the rules are familiar, while the player describes how it looks. The trigger is what wakes a dormant power, and the drawback applies all the time.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -481,7 +493,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="flight-drawback-and-look">Drawback and look</h3>
-<p>The character's balance on the ground suffers: disadvantage on saves against being knocked prone while not flying. Looks: a heat shimmer under their feet, dust swirling, or no sign at all.</p></div></section><section id="telekinesis"><h2><span class="num">05</span>Telekinesis<a class="lk noprint" href="#telekinesis" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves things with their mind. Early on it's light objects at a distance; at full strength it lifts cars and holds people in the air.</p>
+<p>Flying throws off the character's balance on the ground, so they have disadvantage on saves against being knocked prone whenever they aren't flying. The player chooses how it looks: a heat shimmer under their feet, dust swirling around them, or nothing visible at all.</p></div></section><section id="telekinesis"><h2><span class="num">05</span>Telekinesis<a class="lk noprint" href="#telekinesis" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves things with their mind. Early on it's light objects at a distance; at full strength it lifts cars and holds people in the air.</p>
 <h3 id="telekinesis-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: something is about to hit the character or an ally (a bullet, a car, a falling beam). As a reaction on a surge, the attack automatically misses or the object stops and drops.</li>
@@ -521,7 +533,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="telekinesis-drawback-and-look">Drawback and look</h3>
-<p>Nosebleeds: each Tier 2 use costs 1 HP. Looks: a ripple in the air, a hum, objects outlined in faint light.</p></div></section><section id="teleportation"><h2><span class="num">06</span>Teleportation<a class="lk noprint" href="#teleportation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character steps through space: short blinks at first, then across buildings with allies in tow. It's the best escape power in the game, so it's limited by sight and by what the character knows.</p>
+<p>Using the power strains the body: every Tier 2 use gives the character a nosebleed and costs them 1 HP. It might look like a ripple in the air, a low hum, or objects outlined in faint light.</p></div></section><section id="teleportation"><h2><span class="num">06</span>Teleportation<a class="lk noprint" href="#teleportation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character steps through space: short blinks at first, then across buildings with allies in tow. It's the best escape power in the game, so it's limited by sight and by what the character knows.</p>
 <h3 id="teleportation-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: trapped with no way out, in mortal danger. On a surge, the character teleports up to 60 ft to a space they can see or remember.</li>
@@ -557,7 +569,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="teleportation-drawback-and-look">Drawback and look</h3>
-<p>The character arrives slightly out of sync: their first attack after any teleport has disadvantage. Looks: a pop of air, a smell of ozone, a few seconds of static in nearby radios.</p></div></section><section id="invisibility"><h2><span class="num">07</span>Invisibility<a class="lk noprint" href="#invisibility" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends light around themselves. It starts as a talent for vanishing into shadow and grows into full invisibility that holds even mid-fight.</p>
+<p>After any teleport, the character arrives slightly out of sync, so their first attack has disadvantage. A teleport might come with a pop of air, a smell of ozone, or a few seconds of static on nearby radios.</p></div></section><section id="invisibility"><h2><span class="num">07</span>Invisibility<a class="lk noprint" href="#invisibility" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends light around themselves. It starts as a talent for vanishing into shadow and grows into full invisibility that holds even mid-fight.</p>
 <h3 id="invisibility-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: hiding from someone who means to kill the character. On a surge, they turn invisible for 1 minute or until they attack.</li>
@@ -669,7 +681,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="telepathy-drawback-and-look">Drawback and look</h3>
-<p>Crowds are loud: disadvantage on Perception checks in groups of 20 or more. Using Tier 2 or 3 on a 2003 civilian leaves them with a headache and a memory of a voice that wasn't theirs. Look: the eyes unfocus or flicker.</p></div></section><section id="technopathy"><h2><span class="num">10</span>Technopathy<a class="lk noprint" href="#technopathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character speaks to machines and machines listen. 2003 electronics are simple enough to bend completely; 20XX tech not so much.</p>
+<p>Crowds are deafening to a telepath, so they have disadvantage on Perception checks in groups of 20 or more. Using Tier 2 or Tier 3 on a 2003 civilian leaves them with a headache and the memory of a voice that wasn't their own. When the power is active, the character's eyes unfocus or flicker.</p></div></section><section id="technopathy"><h2><span class="num">10</span>Technopathy<a class="lk noprint" href="#technopathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character speaks to machines and machines listen. 2003 electronics are simple enough to bend completely; 20XX tech not so much.</p>
 <h3 id="technopathy-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: a machine is about to kill the character or an ally (a car, an elevator, a door, an automated gun). On a surge, that machine obeys one command, such as stop, open, or turn off.</li>
@@ -705,7 +717,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="technopathy-drawback-and-look">Drawback and look</h3>
-<p>Electronics glitch around the character: calls drop, TVs flicker, and they can't use a pay phone without static. Look: screens flash green or show their face for a frame.</p></div></section><section id="shapeshifting"><h2><span class="num">11</span>Shapeshifting<a class="lk noprint" href="#shapeshifting" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body is clay. It starts with small changes to the face and grows into becoming another person entirely, voice and fingerprints included. It's the ultimate con artist's power.</p>
+<p>Electronics glitch around the character all the time: calls drop, TVs flicker and pay phones fill with static when they pick one up. When the power is active, screens flash green or show the character's face for a single frame.</p></div></section><section id="shapeshifting"><h2><span class="num">11</span>Shapeshifting<a class="lk noprint" href="#shapeshifting" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body is clay. It starts with small changes to the face and grows into becoming another person entirely, voice and fingerprints included. It's the ultimate con artist's power.</p>
 <h3 id="shapeshifting-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: an enemy recognizes the character and they're cornered. On a surge, their body morphs for 1 minute.</li>
@@ -741,7 +753,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="shapeshifting-drawback-and-look">Drawback and look</h3>
-<p>The character's face drifts while they sleep; they wake up looking slightly different and must concentrate to look like themselves (anyone who knows them gets Insight DC 10 to notice). Look: skin ripples like water while it changes.</p></div></section><section id="healing-factor"><h2><span class="num">12</span>Healing factor<a class="lk noprint" href="#healing-factor" aria-label="Link to this section">#</a></h2><div class="body"><p>The character doesn't stay down. Wounds close in seconds; at full strength they get up from injuries that should kill them. It's not flashy, but it keeps the party's tank alive.</p>
+<p>The character's face drifts while they sleep, so they wake up looking slightly different and have to concentrate to look like themselves. Anyone who knows them can make a DC 10 Insight check to notice something's off. When the power works, their skin ripples like water as it changes.</p></div></section><section id="healing-factor"><h2><span class="num">12</span>Healing factor<a class="lk noprint" href="#healing-factor" aria-label="Link to this section">#</a></h2><div class="body"><p>The character doesn't stay down. Wounds close in seconds; at full strength they get up from injuries that should kill them. It's not flashy, but it keeps the party's tank alive.</p>
 <h3 id="healing-factor-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: dropping to 0 HP. On a surge, the character regains 1d10 + Con modifier HP and can stand up for free.</li>
@@ -895,7 +907,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="healing-factor-drawback-and-look">Drawback and look</h3>
-<p>Painkillers, nanite injectors and healing from other characters work at half strength on this body. Look: wounds steam and close, bullets push themselves out.</p></div></section><section id="phasing"><h2><span class="num">13</span>Phasing<a class="lk noprint" href="#phasing" aria-label="Link to this section">#</a></h2><div class="body"><p>The character slips partly out of the physical world. Thin things first, then whole walls; at full strength they're a ghost that nothing from 2003 can touch.</p>
+<p>This body doesn't respond well to outside help: painkillers, nanite injectors and healing from other characters all work at half strength. When it heals, wounds steam and close on their own, and bullets push themselves back out.</p></div></section><section id="phasing"><h2><span class="num">13</span>Phasing<a class="lk noprint" href="#phasing" aria-label="Link to this section">#</a></h2><div class="body"><p>The character slips partly out of the physical world. Thin things first, then whole walls; at full strength they're a ghost that nothing from 2003 can touch.</p>
 <h3 id="phasing-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: about to be crushed, shot point blank or restrained. As a reaction on a surge, that attack or effect passes through the character, and they stay intangible until the end of their next turn.</li>
@@ -935,7 +947,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="phasing-drawback-and-look">Drawback and look</h3>
-<p>The character drops things when startled (Wis save DC 10), because their hands go partly intangible. Look: they turn translucent and blurred at the edges.</p></div></section><section id="duplication"><h2><span class="num">14</span>Duplication<a class="lk noprint" href="#duplication" aria-label="Link to this section">#</a></h2><div class="body"><p>The character splits into copies of themselves. One copy at first, five at full strength. The copies are fragile but real enough to fight.</p>
+<p>When the character is startled, their hands go partly intangible, and they must make a DC 10 Wis save or drop whatever they're holding. While phasing, they turn translucent and blur at the edges.</p></div></section><section id="duplication"><h2><span class="num">14</span>Duplication<a class="lk noprint" href="#duplication" aria-label="Link to this section">#</a></h2><div class="body"><p>The character splits into copies of themselves. One copy at first, five at full strength. The copies are fragile but real enough to fight.</p>
 <h3 id="duplication-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: alone and outnumbered 3 to 1. On a surge, two copies appear for 1 minute; they can only take the Help or Dodge action.</li>
@@ -971,7 +983,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="duplication-drawback-and-look">Drawback and look</h3>
-<p>The copies argue with the character. Once per scene, the DM can have a copy do something the character didn't intend. Look: the copies are perfect, except each wears a slightly different expression.</p></div></section><section id="precognition"><h2><span class="num">15</span>Precognition<a class="lk noprint" href="#precognition" aria-label="Link to this section">#</a></h2><div class="body"><p>The character sees seconds, then minutes, ahead. They are never caught off guard, and at full strength they move through a fight as if they've already seen it.</p>
+<p>The copies have opinions and argue with the character. Once per scene, the DM can have a copy do something the character didn't intend. The copies look perfect, except that each one wears a slightly different expression.</p></div></section><section id="precognition"><h2><span class="num">15</span>Precognition<a class="lk noprint" href="#precognition" aria-label="Link to this section">#</a></h2><div class="body"><p>The character sees seconds, then minutes, ahead. They are never caught off guard, and at full strength they move through a fight as if they've already seen it.</p>
 <h3 id="precognition-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: an ally is about to be hit by a surprise attack. On a surge, the character shouts a warning in time: the ally isn't surprised and the attack has disadvantage.</li>
@@ -1007,7 +1019,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="precognition-drawback-and-look">Drawback and look</h3>
-<p>The character gets flashes of tomorrow when they wake: disadvantage on their first Wis save each day. Look: their eyes track things before they happen; they sometimes answer questions before they're asked.</p></div></section><section id="force-fields"><h2><span class="num">16</span>Force fields<a class="lk noprint" href="#force-fields" aria-label="Link to this section">#</a></h2><div class="body"><p>The character projects hard barriers of energy. It starts as a quick block for an ally and grows into walls no 2003 weapon can break. It's the purest defensive power.</p>
+<p>The character wakes up with flashes of the day ahead, which leaves them distracted: they have disadvantage on their first Wis save each day. Their eyes track things before they happen, and they sometimes answer questions before anyone asks them.</p></div></section><section id="force-fields"><h2><span class="num">16</span>Force fields<a class="lk noprint" href="#force-fields" aria-label="Link to this section">#</a></h2><div class="body"><p>The character projects hard barriers of energy. It starts as a quick block for an ally and grows into walls no 2003 weapon can break. It's the purest defensive power.</p>
 <h3 id="force-fields-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: an explosion or burst fire hits the character and their allies. On a surge, a dome forms: the character and every ally within 10 ft take no damage from that effect.</li>
@@ -1043,7 +1055,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="force-fields-drawback-and-look">Drawback and look</h3>
-<p>The character gives off a faint hum: disadvantage on Stealth checks. Look: hexagon patterns, glassy light, or a heat shimmer that the player chooses.</p></div></section><section id="gravity"><h2><span class="num">17</span>Gravity<a class="lk noprint" href="#gravity" aria-label="Link to this section">#</a></h2><div class="body"><p>The character changes how heavy things are. They start by never falling and walking up walls; at full strength they can flip gravity in a whole area and send a squad into the sky.</p>
+<p>The character gives off a faint hum, which gives them disadvantage on Stealth checks. The player chooses how their fields look: hexagon patterns, glassy light or a heat shimmer.</p></div></section><section id="gravity"><h2><span class="num">17</span>Gravity<a class="lk noprint" href="#gravity" aria-label="Link to this section">#</a></h2><div class="body"><p>The character changes how heavy things are. They start by never falling and walking up walls; at full strength they can flip gravity in a whole area and send a squad into the sky.</p>
 <h3 id="gravity-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: the character falls, or a structure collapses around them. On a surge, gravity within 10 ft drops to almost nothing for 1 minute: people float down gently and debris hangs in the air.</li>
@@ -1079,7 +1091,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="gravity-drawback-and-look">Drawback and look</h3>
-<p>Small objects drift toward the character: coins, paper, crumbs. Disadvantage on Sleight of Hand checks to hide small items. Look: the air around them warps like a lens.</p></div></section><section id="luck-manipulation"><h2><span class="num">18</span>Luck manipulation<a class="lk noprint" href="#luck-manipulation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends chance. Dice simply land their way more often. It's subtle, hard to prove and very useful, which makes it the con artist's favorite power after shapeshifting.</p>
+<p>Small objects like coins, paper and crumbs drift toward the character, which gives them disadvantage on Sleight of Hand checks to hide small items. The air around them warps slightly, like looking through a lens.</p></div></section><section id="luck-manipulation"><h2><span class="num">18</span>Luck manipulation<a class="lk noprint" href="#luck-manipulation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends chance. Dice simply land their way more often. It's subtle, hard to prove and very useful, which makes it the con artist's favorite power after shapeshifting.</p>
 <h3 id="luck-manipulation-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Tier 0 (dormant) surge.</strong> Trigger: rolling a natural 1 on a death save. On a surge, it counts as a natural 20: the character regains 1 HP.</li>
@@ -1115,7 +1127,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="luck-manipulation-drawback-and-look">Drawback and look</h3>
-<p>Bad luck has to go somewhere. Once per session, the DM can make a creature standing next to the character reroll a successful roll; it might be an enemy, or a friend. Look: nothing at all, except that small things keep going right around them.</p></div></section><section id="fusion"><h2><span class="num">19</span>Fusion<a class="lk noprint" href="#fusion" aria-label="Link to this section">#</a></h2><div class="body"><p>Two player characters merge into one being for a short time. They can do it through the Fusion power, or through a piece of tech, the Fusion Harness. The fused being is strong, but the party gives up a whole character's turn to make it, and that is what keeps it balanced.</p>
+<p>Bad luck has to go somewhere. Once per session, the DM can make a creature standing next to the character reroll a successful roll, and it might be an enemy or a friend. Nothing visible marks the power, except that small things keep going right for them.</p></div></section><section id="fusion"><h2><span class="num">19</span>Fusion<a class="lk noprint" href="#fusion" aria-label="Link to this section">#</a></h2><div class="body"><p>Two player characters merge into one being for a short time. They can do it through the Fusion power, or through a piece of tech, the Fusion Harness. The fused being is strong, but the party gives up a whole character's turn to make it, and that is what keeps it balanced.</p>
 <h3 id="fusion-two-ways-to-fuse">Two ways to fuse</h3>
 <div class="tw"><table>
 <thead>
@@ -1144,34 +1156,34 @@ section>h2:hover .lk{opacity:1}
 <p><strong>The Fusion Harness</strong> is a pair of linked brass-and-carbon wristbands from 20XX. Where the party finds one is up to the DM. A new pair can be built by copying a working pair or its plans (Int + electronics tools DC 18, 60 hours, $2,000 in parts). To fuse, both wearers take an action and the pair makes one Int (Chronics) check, DC 13. On a fail, each takes 1d10 psychic damage and nothing happens.</p>
 <h3 id="fusion-the-fused-being-tier-2">The fused being (Tier 2)</h3>
 <ul>
-<li><strong>Starting:</strong> both partners use their action while adjacent. Both must be conscious and willing; a fusion never works on someone unwilling. They become one Medium creature in either partner's space.</li>
-<li><strong>Turn:</strong> the fused being acts once per round on the higher initiative of the two: one action, one bonus action, one reaction. The partners decide together what it does; if they disagree, alternate who decides each round.</li>
-<li><strong>Hit points:</strong> the two partners' current HP added together.</li>
-<li><strong>AC:</strong> the higher of the two, +1.</li>
-<li><strong>Ability scores:</strong> each player picks three abilities. Use their character's score for those three and the partner's for the other three.</li>
-<li><strong>Proficiency:</strong> the higher bonus. Skill and save proficiencies from both.</li>
-<li><strong>What it can use:</strong> either partner's weapons, class features and spells, and the Tier 1 effect of each partner's power (Tier 2 uses still come from their owner's pool).</li>
-<li><strong>Flight:</strong> fly speed 30 ft (it can hover).</li>
-<li><strong>Two minds:</strong> advantage on saves against being charmed or frightened.</li>
-<li><strong>Holding it:</strong> when the fused being takes damage, it makes a Con save (DC 10 or half the damage, whichever is higher). On a fail, the fusion ends.</li>
-<li><strong>Ending:</strong> after 1 minute, at 0 HP, on a failed Con save, or when either partner chooses. They split into adjacent spaces, and the HP left is divided evenly (round down). If the fused being hit 0 HP, both partners are at 0 HP and making death saves.</li>
+<li><strong>Starting a fusion:</strong> both partners use their action while standing next to each other. Both must be conscious and willing, because a fusion never works on someone who doesn't want it. They become one Medium creature in either partner's space.</li>
+<li><strong>Taking turns:</strong> the fused being acts once per round, on whichever partner's initiative is higher, with one action, one bonus action and one reaction. The two players decide together what it does, and if they can't agree, they take turns deciding each round.</li>
+<li><strong>Hit points:</strong> add the two partners' current HP together.</li>
+<li><strong>Armor class:</strong> use the higher of the two partners' AC, plus 1.</li>
+<li><strong>Ability scores:</strong> each player picks three abilities. The fused being uses that character's scores for those three, and the partner's scores for the other three.</li>
+<li><strong>Proficiency:</strong> use the higher of the two proficiency bonuses, and combine both partners' skill and save proficiencies.</li>
+<li><strong>What it can use:</strong> either partner's weapons, class features and spells, plus the Tier 1 effect of each partner's power. Tier 2 uses still come out of each power's owner's pool.</li>
+<li><strong>Flight:</strong> the fused being has a fly speed of 30 ft and can hover.</li>
+<li><strong>Two minds:</strong> with two minds in one body, it has advantage on saves against being charmed or frightened.</li>
+<li><strong>Holding it together:</strong> whenever the fused being takes damage, it makes a Con save against DC 10 or half the damage taken, whichever is higher. If it fails, the fusion ends.</li>
+<li><strong>Ending a fusion:</strong> the fusion ends after 1 minute, at 0 HP, on a failed Con save, or whenever either partner chooses. The partners split into spaces next to each other and divide the remaining HP evenly, rounding down. If the fused being dropped to 0 HP, both partners are at 0 HP and making death saves.</li>
 </ul>
 <h3 id="fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</h3>
-<p>Works like the Tier 2 fusion, plus: fly speed 60 ft, one extra action each turn (Attack, Dash, Dodge or Use Object only), and one free Tier 2 use of either partner's power during the fusion. After it ends, both partners gain 1 exhaustion and the party gains +1 Paradox.</p>
+<p>A perfect fusion works like a Tier 2 fusion, with three extras: a fly speed of 60 ft, one extra action each turn (Attack, Dash, Dodge or Use Object only), and one free Tier 2 use of either partner's power during the fusion. When it ends, both partners take 1 level of exhaustion and Paradox rises by 1.</p>
 <h3 id="fusion-looks-and-roleplay">Looks and roleplay</h3>
-<p>The fused being looks like both partners, blended: one face that shifts between them, two voices speaking at once, mixed clothes and gear. It needs a name, and the players should choose it together. Fusing in public is an obvious power use (+1 Heat).</p></div></section><section id="running-powers-in-play"><h2><span class="num">20</span>Running powers in play<a class="lk noprint" href="#running-powers-in-play" aria-label="Link to this section">#</a></h2><div class="body"><p>When a player uses a power in a way no table covers, rule it by size: match the effect to a spell of the same tier, use the power save DC, and keep going.</p>
+<p>The fused being looks like both partners, blended: one face that shifts between them, two voices speaking at once, mixed clothes and gear. It needs a name, and the players should choose it together. Fusing in public is an obvious power use (+1 Heat).</p></div></section><section id="running-powers-in-play"><h2><span class="num">20</span>Running powers in play<a class="lk noprint" href="#running-powers-in-play" aria-label="Link to this section">#</a></h2><div class="body"><p>When a player uses a power in a way none of these rules cover, rule it by size: match the effect to a spell of the same tier, use the power save DC, and keep the game moving.</p>
 <h3 id="running-powers-in-play-ruling-creative-uses">Ruling creative uses</h3>
 <ol>
-<li><strong>Is it within the tier?</strong> A Tier 1 trick should be about cantrip-sized; Tier 2 about a 2nd- to 3rd-level spell.</li>
-<li><strong>Is it a check or a save?</strong> If it affects a creature, the creature saves against the power DC. If it affects the world, the player rolls a check with the power ability.</li>
-<li><strong>What does failure cost?</strong> A drawback kicks in, an anomaly flickers, or the effect goes slightly wrong.</li>
+<li><strong>Does it fit the tier?</strong> A Tier 1 trick should be about as strong as a cantrip, and a Tier 2 effect about as strong as a 2nd- or 3rd-level spell.</li>
+<li><strong>Is it a check or a save?</strong> If it affects a creature, that creature makes a save against the power DC. If it affects the world, the player makes a check with their power ability.</li>
+<li><strong>What does failure cost?</strong> On a failure, the power's drawback kicks in, an anomaly flickers, or the effect goes slightly wrong.</li>
 </ol>
 <h3 id="running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</h3>
 <ul>
-<li>Using a power in public needs a Cha (Deception) check to play it off; on a fail, someone films it on a camcorder (+1 Heat).</li>
-<li>Three public incidents bring Agent Prentiss and Federal Task Force 9 into the story.</li>
-<li>Stitchers have advantage on saves against powers while their chrono-tether is intact.</li>
-<li>Powers stop working inside an active bleed zone on a d6 roll of 1.</li>
+<li>Using a power where people can see takes a Cha (Deception) check to play it off. If it fails, someone catches it on a camcorder, adding 1 Heat.</li>
+<li>After three public incidents, Agent Prentiss and Federal Task Force 9 enter the story.</li>
+<li>Stitchers have advantage on saves against powers as long as their chrono-tether is intact.</li>
+<li>Inside an active bleed zone, powers are unreliable: roll a d6 each time, and on a 1 the power doesn't work.</li>
 </ul>
 <h3 id="running-powers-in-play-growth">Growth</h3>
 <p>At level 8, each powered PC picks a <strong>signature trick</strong>: one specific use of their power that no longer costs a Tier 2 use (for example, a teleporter's "blink behind and strike" or a telepath's "read the room"). At level 14, they can pick a second power or a second signature trick.</p>
@@ -1255,6 +1267,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

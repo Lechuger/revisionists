@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: The world of 20XX</title>
-<meta name="claude:search" content="The world of 20XX: a page of The Revisionists, a time-travel tabletop RPG campaign. Where you come from: E-Corp, the tiers, subscriptions, Goons, the Revisionists and slang. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="The world of 20XX: a page of The Revisionists, a time-travel tabletop RPG campaign. The future your characters come from: how E-Corp runs everything, the tier system, subscriptions, the Goons, the Revisionists and the slang. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -45,7 +45,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -56,7 +56,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -160,6 +160,18 @@ section>h2:hover .lk{opacity:1}
   html{scroll-padding-top:70px}
   section>h2,.body h3{scroll-margin-top:70px}
 }
+@media (max-width:640px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody{display:block}
+  .tw.cards thead{display:none}
+  .tw.cards tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px;padding:6px 12px}
+  .tw.cards td{display:grid;grid-template-columns:minmax(84px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tw.cards td:last-child{border-bottom:0}
+  .tw.cards td::before{content:attr(data-l);font-size:.82em;font-weight:600;color:var(--muted)}
+  .tw.cards td:first-child{grid-template-columns:1fr;font-size:1.02em}
+  .tw.cards td:first-child::before{display:none}
+  .tw.cards tbody tr:hover td{background:none}
+}
 @media print{aside,.mbar,#top{display:none!important}.app{display:block}main{max-width:none;padding:0}.tw{border:0}section{break-inside:auto}}
 </style>
 </head>
@@ -176,14 +188,14 @@ section>h2:hover .lk{opacity:1}
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: The world of 20XX</h2><p>Where you come from: E-Corp, the tiers, subscriptions, Goons, the Revisionists and slang.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
-  <div id="content"><section id="e-corp-and-how-it-rules"><h2><span class="num">01</span>E-Corp and how it rules<a class="lk noprint" href="#e-corp-and-how-it-rules" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp is not a company that runs the world; it is the world. Nations, courts and currencies were absorbed decade by decade until nothing outside the corporation remained. Players born in 20XX have never seen anything else.</p>
+  <div class="intro"><h2>The Revisionists: The world of 20XX</h2><p>The future your characters come from: how E-Corp runs everything, the tier system, subscriptions, the Goons, the Revisionists and the slang.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div id="content"><section id="e-corp-and-how-it-rules"><h2><span class="num">01</span>E-Corp and how it rules<a class="lk noprint" href="#e-corp-and-how-it-rules" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp isn't a company that runs the world. It is the world. Decade by decade it absorbed nations, courts and currencies until nothing outside the corporation was left, and characters born in 20XX have never known anything else.</p>
 <h3 id="e-corp-and-how-it-rules-the-history-e-corp-teaches">The history E-Corp teaches</h3>
 <ul>
-<li><strong>2004, The Founding.</strong> A visionary engineer, Delia Corr, launches InfoHarvest, "the platform that knows what you need before you do." (The official record leaves some names out.)</li>
-<li><strong>2020s, The Debt Winters.</strong> Governments collapse under debt and disaster. E-Corp offers Stability Contracts: it pays the bills, it gets the keys.</li>
-<li><strong>2030s, The Consolidation.</strong> One by one, the few remaining world governments sign away the rights of billions. Elections are replaced by Satisfaction Surveys.</li>
-<li><strong>20XX, The Present.</strong> Every citizen is safe, scored, served and subscribed.</li>
+<li><strong>2004, The Founding.</strong> A visionary engineer named Delia Corr launches InfoHarvest, billed as "the platform that knows what you need before you do." The official record quietly leaves a few names out of this story.</li>
+<li><strong>2020s, The Debt Winters.</strong> Governments collapse under debt and disaster. E-Corp steps in with Stability Contracts, which work exactly as they sound: E-Corp pays the bills, and in return it gets the keys.</li>
+<li><strong>2030s, The Consolidation.</strong> One by one, the last remaining governments sign away the rights of billions of people. Elections are replaced by Satisfaction Surveys.</li>
+<li><strong>20XX, The Present.</strong> Every citizen is safe, scored, served and subscribed, and E-Corp reminds them of it constantly.</li>
 </ul>
 <h3 id="e-corp-and-how-it-rules-the-five-pillars-of-control">The five pillars of control</h3>
 <div class="tw"><table>
@@ -224,10 +236,10 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="e-corp-and-how-it-rules-e-corp-s-public-face">E-Corp's public face</h3>
 <ul>
-<li><strong>Slogan:</strong> "Everything you need. Nothing you don't."</li>
-<li><strong>Logo:</strong> a black hexagon holding three bars of shrinking length (the tiers).</li>
-<li><strong>Holidays:</strong> Consolidation Day (the day the last nation signed) and Founder's Day (Delia Corr's birthday).</li>
-</ul></div></section><section id="the-tier-system-and-subscriptions"><h2><span class="num">02</span>The tier system and subscriptions<a class="lk noprint" href="#the-tier-system-and-subscriptions" aria-label="Link to this section">#</a></h2><div class="body"><p>Every citizen has a tier from 1 to 10, printed as a barcode behind the left ear. Tier decides where you can live, what you can buy and who is allowed to look at you. Most player characters are Tier 7 to 10.</p>
+<li><strong>Slogan:</strong> "Everything you need. Nothing you don't." It's on every screen, wall and receipt.</li>
+<li><strong>Logo:</strong> a black hexagon holding three bars that get shorter from top to bottom, standing for the tiers.</li>
+<li><strong>Holidays:</strong> Consolidation Day marks the day the last nation signed, and Founder's Day celebrates Delia Corr's birthday.</li>
+</ul></div></section><section id="the-tier-system-and-subscriptions"><h2><span class="num">02</span>The tier system and subscriptions<a class="lk noprint" href="#the-tier-system-and-subscriptions" aria-label="Link to this section">#</a></h2><div class="body"><p>Every citizen is assigned a tier from 1 to 10, printed as a barcode behind the left ear. Your tier decides where you're allowed to live, what you can buy and even who is permitted to look at you. Most player characters come from Tiers 7 to 10.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -312,7 +324,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="the-tier-system-and-subscriptions-subscriptions">Subscriptions</h3>
-<p>Prices are in credits (cr). A Tier 7 worker earns about 2,000 cr a month.</p>
+<p>Prices are in credits (cr). To give a sense of scale, a Tier 7 worker earns about 2,000 cr a month, so losing a subscription is a real blow.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -359,49 +371,49 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Ask each player at session 0 which subscription their character lost first. It is a good place to anchor their reason to fight.</p></div></section><section id="goons-the-continuity-office-and-the-revisionists"><h2><span class="num">03</span>Goons, the Continuity Office and the Revisionists<a class="lk noprint" href="#goons-the-continuity-office-and-the-revisionists" aria-label="Link to this section">#</a></h2><div class="body"><p>Three forces matter to the party: the Goons who enforce the present, the Continuity Office that guards the past, and the Revisionists who want to undo both.</p>
+<p>At session 0, ask each player which subscription their character lost first. It's a good, personal way to anchor their reason to fight.</p></div></section><section id="goons-the-continuity-office-and-the-revisionists"><h2><span class="num">03</span>Goons, the Continuity Office and the Revisionists<a class="lk noprint" href="#goons-the-continuity-office-and-the-revisionists" aria-label="Link to this section">#</a></h2><div class="body"><p>Three forces matter to the party. The Goons enforce the present, the Continuity Office guards the past, and the Revisionists want to undo both.</p>
 <h3 id="goons-the-continuity-office-and-the-revisionists-the-goons-security-directorate">The Goons (Security Directorate)</h3>
-<p>"Goons" is street slang; the official name is the E-Corp Security Directorate. They are recruited from Tier 7 and 8, conditioned, and paid in tier promotions.</p>
+<p>"Goons" is street slang. Their official name is the E-Corp Security Directorate. Recruits are drawn from Tiers 7 and 8, conditioned to obey, and paid in tier promotions rather than money.</p>
 <ul>
-<li><strong>Look:</strong> matte black carapace armor, mirrored visors, a glowing tier mark on the chest.</li>
-<li><strong>Ranks:</strong> Trooper, Enforcer, Sergeant, Inspector, Commander.</li>
-<li><strong>Gear:</strong> pulse carbines, stun batons, drones, breaching charges.</li>
-<li><strong>Tactics:</strong> they never fight fair. Drones scout, troopers suppress, enforcers flank. They retreat to reset rather than lose.</li>
-<li><strong>Weakness:</strong> they follow procedure. Anything procedure doesn't cover (a 2003 crowd, a dial-up phone line, a dog) slows them down.</li>
+<li><strong>What they look like:</strong> matte black carapace armor, mirrored visors, and a tier mark glowing on the chest.</li>
+<li><strong>Ranks:</strong> from lowest to highest, Trooper, Enforcer, Sergeant, Inspector and Commander.</li>
+<li><strong>What they carry:</strong> pulse carbines, stun batons, drones and breaching charges.</li>
+<li><strong>How they fight:</strong> they never fight fair. Drones scout ahead, troopers lay down suppressing fire and enforcers move around the flanks. When a fight turns against them, they fall back and regroup rather than lose.</li>
+<li><strong>Their weakness:</strong> they follow procedure, and anything procedure doesn't cover slows them down. A 2003 crowd, a dial-up phone line or even a barking dog can throw them off.</li>
 </ul>
 <h3 id="goons-the-continuity-office-and-the-revisionists-the-continuity-office">The Continuity Office</h3>
-<p>A secret E-Corp division with time technology, unknown even to most Goons. Its job is to keep history on the path that leads to E-Corp.</p>
+<p>The Continuity Office is a secret E-Corp division with access to time technology, unknown even to most Goons. Its job is to keep history on the path that leads to E-Corp.</p>
 <ul>
-<li><strong>The Editor</strong> runs it. Few have seen the Editor's face; orders come in red ink.</li>
-<li><strong>Stitchers</strong> are field agents planted in the past. They wear chrono-tethers that let them blink short distances and recall home when they fall.</li>
-<li><strong>Archived persons</strong> are people the Office removed from history rather than killed, because killing makes things too messy by means of chancing a paradox. They vanish into the future or the distant past.</li>
-<li>The Office built the first Inkwell prototype. One of its own engineers stole it and vanished.</li>
+<li><strong>The Editor</strong> runs the Office. Few people have ever seen the Editor's face, and orders arrive written in red ink.</li>
+<li><strong>Stitchers</strong> are field agents planted in the past. Each wears a chrono-tether that lets them blink short distances and pulls them home when they fall in battle.</li>
+<li><strong>Archived persons</strong> are people the Office removed from history instead of killing them, because a killing risks causing a paradox. They simply vanish into the far future or the distant past.</li>
+<li>The Office built the first Inkwell prototype, but one of its own engineers stole it and disappeared.</li>
 </ul>
 <h3 id="goons-the-continuity-office-and-the-revisionists-the-revisionists">The Revisionists</h3>
-<p>The resistance believes the present can't be beaten, only prevented. They are small, scattered and hunted.</p>
+<p>The resistance believes the present can't be beaten head-on, only prevented from ever happening. They're small, scattered and constantly hunted.</p>
 <ul>
-<li><strong>Cells</strong> of 3 to 5 people who know only their own cell.</li>
-<li><strong>Safehouses</strong> in dead zones, in buildings InfoHarvest can't hear: old concrete, lead-lined basements, abandoned subway stations.</li>
-<li><strong>Work:</strong> smuggling pre-E-Corp media, forging tier marks, sabotaging InfoHarvest towers.</li>
-<li><strong>The Curator</strong> leads them. He stole the Temporal Transit Orb from a Continuity Office lab. It was a one-use prototype, and he spent years finding people to use it.</li>
-<li><strong>The Orb raid night</strong> is where the campaign starts. The Goons found the safehouse <em>somehow. Nobody knows how they found it</em>.</li>
-</ul></div></section><section id="daily-life-and-slang"><h2><span class="num">04</span>Daily life and slang<a class="lk noprint" href="#daily-life-and-slang" aria-label="Link to this section">#</a></h2><div class="body"><p>Life in 20XX is clean surfaces over rot: perfect ads, recycled air, nutrient loaf, and a social media feed that never stops talking. Use these details to make players feel how strange 2003 is by contrast.</p>
+<li><strong>Cells:</strong> members work in groups of 3 to 5 and only know the people in their own cell, so a captured member can't give the others away.</li>
+<li><strong>Safehouses</strong> sit in dead zones, buildings where InfoHarvest can't listen in, such as old concrete structures, lead-lined basements and abandoned subway stations.</li>
+<li><strong>Their work</strong> includes smuggling pre-E-Corp media, forging tier marks and sabotaging InfoHarvest towers.</li>
+<li><strong>The Curator</strong> leads them. He stole the Temporal Transit Orb, a one-use prototype, from a Continuity Office lab, and spent years finding the right people to use it.</li>
+<li><strong>The night of the Orb raid</strong> is where the campaign begins. The Goons somehow found the safehouse, and nobody knows how.</li>
+</ul></div></section><section id="daily-life-and-slang"><h2><span class="num">04</span>Daily life and slang<a class="lk noprint" href="#daily-life-and-slang" aria-label="Link to this section">#</a></h2><div class="body"><p>Life in 20XX is clean surfaces over rot: flawless ads, recycled air, nutrient loaf and a social feed that never stops talking. Lean on these details to make players feel how strange and free 2003 seems by contrast.</p>
 <h3 id="daily-life-and-slang-a-day-for-a-tier-8-citizen">A day for a Tier 8 citizen</h3>
 <ol>
-<li><strong>5:30 a.m.</strong> Your bunk scans your face and reports your sleep score.</li>
-<li><strong>6:00.</strong> Nutri-Ration loaf, flavored "breakfast." Your water meter shows 11 liters left this week.</li>
-<li><strong>6:45.</strong> Transit pod to the shift. The ads in your lenses can be dismissed for 2 cr each.</li>
-<li><strong>7:00 to 19:00.</strong> Work. Your foreman is an algorithm that docks pay for idle seconds.</li>
-<li><strong>19:30.</strong> E-Stream. Three hours of approved entertainment raises your Compliance Score by 5.</li>
-<li><strong>23:00.</strong> Lights out unless you pay for Light &amp; Power Plus.</li>
+<li><strong>5:30 a.m.</strong> Your bunk scans your face and reports how well you slept.</li>
+<li><strong>6:00.</strong> Breakfast is a Nutri-Ration loaf, flavored to taste like "breakfast." Your water meter says you have 11 liters left this week.</li>
+<li><strong>6:45.</strong> A transit pod takes you to your shift. The ads playing in your lenses can be dismissed, for 2 cr each.</li>
+<li><strong>7:00 to 19:00.</strong> Work. Your foreman is an algorithm that docks your pay for every idle second.</li>
+<li><strong>19:30.</strong> E-Stream time. Watching three hours of approved entertainment raises your Compliance Score by 5.</li>
+<li><strong>23:00.</strong> Lights out, unless you pay for the Light &amp; Power Plus subscription.</li>
 </ol>
 <h3 id="daily-life-and-slang-what-would-shock-a-20xx-native-in-2003">What would shock a 20XX native in 2003</h3>
 <ul>
-<li>Real fruit, sold loose, that anyone can touch.</li>
-<li>Nobody listening: a phone call that no one records.</li>
-<li>Strangers who don't know your tier and don't ask.</li>
-<li>Paper money. Libraries that lend books for free.</li>
-<li>The sky. In 2003 it is simply blue.</li>
+<li>Real fruit, sold loose, that anyone can pick up and touch.</li>
+<li>Nobody listening in: a phone call that no one records.</li>
+<li>Strangers who don't know your tier and never ask.</li>
+<li>Paper money, and libraries that lend books for free.</li>
+<li>The sky. In 2003 it's simply blue.</li>
 </ul>
 <h3 id="daily-life-and-slang-slang-glossary">Slang glossary</h3>
 <div class="tw"><table>
@@ -486,7 +498,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Using 20XX slang in public in 2003 calls for a Cha (Deception) check to cover it.</p></div></section></div>
+<p>Using 20XX slang in public in 2003 draws strange looks. Covering a slip takes a Cha (Deception) check.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
@@ -565,6 +577,8 @@ window.flash=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth
 <script>
 (function(){
 const $=id=>document.getElementById(id);
+// phone-friendly tables: label every cell with its column name
+document.querySelectorAll('#content .tw').forEach(w=>{const t=w.querySelector('table');const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<3)return;w.classList.add('cards');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',hs[i]||'')))});
 const secs=[...document.querySelectorAll('#content section')];
 const bodies=secs.map(s=>s.querySelector('.body'));
 const orig=bodies.map(b=>b.innerHTML);

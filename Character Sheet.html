@@ -44,7 +44,7 @@ td:first-child{font-weight:500}
 /* dice roller */
 #dice{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #diceBtn{height:48px;padding:0 18px;border-radius:24px;box-shadow:0 4px 16px rgb(0 0 0/.15);font-weight:600}
-#dicePanel{width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
+#dicePanel{width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:14px}
 #dicePanel .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #dicePanel .row .btn{flex:1 0 54px}
 #dicePanel label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -55,7 +55,7 @@ td:first-child{font-weight:500}
 #dHist li{display:flex;justify-content:space-between;gap:8px}
 #dHist b{color:var(--text);font-family:var(--mono)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;background:var(--panel);padding:6px 4px;font-size:13px;cursor:pointer}
+.seg button{flex:1 1 auto;border:0;background:var(--panel);padding:7px 6px;font-size:13px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .nat20{color:#2f9e44}.nat1{color:var(--warn)}
 @media print{#dice,.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -197,7 +197,8 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 @media(max-width:820px){.c2,.c3{grid-column:span 4}.c4,.c5{grid-column:span 6}.c6,.c8{grid-column:span 12}.ss,.pw{grid-template-columns:minmax(0,1fr)}.abil{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.c2,.c3,.c4,.c5{grid-column:span 6}.f.photo{grid-column:span 12;grid-row:auto!important}.skills{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.wrap,.bar,.tabs{padding-left:14px;padding-right:14px}
   .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:center;padding:3px 0}.stack td::before{content:attr(data-l);font-size:12.5px;color:var(--muted)}
-  .bar{gap:6px;padding-top:8px;padding-bottom:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar>*{flex:none}.bar h1{display:none}.bar .pr{display:none}#saved{display:none}.card{scroll-margin-top:96px}}
+  .bar{gap:6px;padding-top:8px;padding-bottom:6px}.bar .btn,.bar select{min-height:32px;height:32px;padding:0 10px;font-size:13px}.bar select{flex:1 1 100%}.bar .btn{flex:1 1 auto}.bar h1{display:none}.bar .pr{display:none}#saved{display:none}.card{scroll-margin-top:130px}.f.full{grid-column:span 12}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 @media print{.top,.drawer,.wtools,.photo .btns,.hpbox,.noprint,.xp,.rb,#ed{display:none!important}textarea.in{overflow:visible}.card{box-shadow:none}.card{break-inside:avoid;border-color:#ccc}.wrap{padding:0}}
 </style>
 </head>
@@ -220,29 +221,29 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
   <h3>Save and load</h3>
   <p class="hint" style="margin:0 0 10px">Everything saves automatically in this browser, in 6 slots. Slot 1 starts with a sample character, Rook. To move a character to another device, download it as a file or copy it as text.</p>
   <div class="row2"><button class="btn" id="dl" type="button">Download file</button><label class="btn" for="upl">Open file</label><input type="file" id="upl" accept=".json,application/json" hidden><button class="btn" id="copy" type="button">Copy as text</button><button class="btn danger" id="reset" type="button">Clear this slot</button></div>
-  <textarea id="xfer" aria-label="Character text" placeholder="Or paste copied text here and press Load text" style="margin-top:10px"></textarea>
+  <textarea id="xfer" aria-label="Character text" placeholder="Or paste a character copied from another device here, then press Load text" style="margin-top:10px"></textarea>
   <div class="row2"><button class="btn" id="imp" type="button">Load text into this slot</button><span id="xmsg" class="hint"></span></div>
 </div>
 <div class="drawer noprint" id="expBox" hidden>
   <h3>Export your character</h3>
-  <p class="hint" style="margin:0 0 10px">Make a copy of this sheet to keep, print or share.</p>
+  <p class="hint" style="margin:0 0 10px">Turn this character into a file you can keep, print or send to someone.</p>
   <div class="row2"><button class="btn" id="exPdf" type="button">Save as PDF</button><button class="btn" id="exDoc" type="button">Google Docs / Word file</button><button class="btn" id="exShare" type="button">Share or save to Drive</button></div>
   <p class="hint" id="exMsg" style="margin-top:8px"></p>
   <p class="hint" style="margin-top:6px"><b>PDF:</b> choose "Save as PDF" as the printer. <b>Google Docs:</b> upload the file to Google Drive, then open it with Google Docs. <b>Share:</b> on phones, pick Google Drive, Files or email from the list.</p>
 </div>
-<p class="hint noprint" style="margin:0 0 14px">Tip: click any bonus to roll it, use Hit and Dmg on weapons, press D for the dice, and tap ⤢ on any text box to open a bigger editor.</p>
+<p class="hint noprint" style="margin:0 0 14px">Tip: click any bonus to roll it, use the Hit and Dmg buttons on weapons to roll attacks and damage, press D to open the dice, and tap ⤢ on a text box to write in a bigger editor.</p>
 
 <section class="card" id="ident"><h2>Identity</h2>
 <div class="g">
 <div class="f c4 photo" style="grid-row:span 2"><div id="ph"><span id="phx">No photo</span></div><div class="btns"><label class="btn" for="photoin">Add photo</label><input id="photoin" type="file" accept="image/*"><button class="btn" id="phclr" type="button">Remove</button></div></div>
 <div class="f c4"><label class="lb" for="name">Name or alias</label><input class="in" id="name" data-s></div>
 <div class="f c4"><label class="lb" for="player">Player</label><input class="in" id="player" data-s></div>
-<div class="f c5"><label class="lb" for="cls">Class</label><select class="in" id="cls" data-s></select></div>
+<div class="f c5 full"><label class="lb" for="cls">Class</label><select class="in" id="cls" data-s></select></div>
 <div class="f c3"><label class="lb" for="lvl">Level</label><input class="in" id="lvl" data-s data-d="1" type="number" min="1" max="20" value="1"></div>
 <div class="f c4"><label class="lb" for="sub">Subclass</label><textarea class="in grow" rows="1" id="sub" data-s></textarea></div>
-<div class="f c4"><label class="lb" for="bg">Background</label><select class="in" id="bg" data-s></select></div>
-<div class="f c4"><label class="lb" for="origin">Where you're from</label><select class="in" id="origin" data-s><option>Born 20XX</option><option>Native to 2003</option><option>Other era</option></select></div>
-<div class="f c4"><label class="lb" for="tier">Citizen tier</label><select class="in" id="tier" data-s></select></div>
+<div class="f c4 full"><label class="lb" for="bg">Background</label><select class="in" id="bg" data-s></select></div>
+<div class="f c4 full"><label class="lb" for="origin">Where you're from</label><select class="in" id="origin" data-s><option>Born 20XX</option><option>Native to 2003</option><option>Other era</option></select></div>
+<div class="f c4 full"><label class="lb" for="tier">Citizen tier</label><select class="in" id="tier" data-s></select></div>
 <div class="f c2"><label class="lb" for="age">Age</label><input class="in" id="age" data-s></div>
 <div class="f c2"><label class="lb" for="ht">Height</label><input class="in" id="ht" data-s></div>
 <div class="f c2"><label class="lb" for="eyes">Eyes</label><input class="in" id="eyes" data-s></div>
@@ -255,12 +256,12 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 <div class="g">
 <div class="f c4"><label class="lb" for="cvname">Cover name</label><input class="in" id="cvname" data-s></div>
 <div class="f c4"><label class="lb" for="cvjob">Cover job</label><input class="in" id="cvjob" data-s></div>
-<div class="f c4"><label class="lb" for="cvid">Fake ID quality</label><select class="in" id="cvid" data-s><option>None</option><option>Bad (disadvantage when checked)</option><option>Good</option><option>Excellent (passes a background check)</option></select></div>
+<div class="f c4 full"><label class="lb" for="cvid">Fake ID quality</label><select class="in" id="cvid" data-s><option>None</option><option>Bad (disadvantage when checked)</option><option>Good</option><option>Excellent (passes a background check)</option></select></div>
 <div class="f c6"><label class="lb" for="cvaddr">Address or safehouse</label><textarea class="in grow" rows="1" id="cvaddr" data-s></textarea></div>
 <div class="f c6"><label class="lb" for="cvslip">Slang slips and close calls</label><textarea class="in grow" rows="1" id="cvslip" data-s></textarea></div>
 </div></section>
 
-<section class="card" id="phys"><h2>Abilities <small>score below, bonus above</small></h2><div class="abil" id="abil"></div></section>
+<section class="card" id="phys"><h2>Abilities <small>type each score in the box; the bonus above it updates on its own</small></h2><div class="abil" id="abil"></div></section>
 
 <section class="card" id="apt"><h2>Saves &amp; skills</h2>
 <div class="ss">
@@ -268,7 +269,7 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 <div class="kv"><span>Proficiency bonus</span><b id="pb">+2</b></div>
 <div class="kv"><span>Passive Perception</span><b id="pp">10</b></div></div>
 <div><h3>Skills <span style="font-weight:400">· 1st box proficient, 2nd box expertise</span></h3><div class="skills" id="skills"></div>
-<p class="hint">New skills: Chronics (replaces Arcana), Culture (replaces Religion), Technology.</p></div>
+<p class="hint">Three skills are different in this setting. Chronics replaces Arcana and covers time and anomalies, Culture replaces Religion and covers 2003 slang, brands and manners, and Technology is a new skill for computers and gadgets.</p></div>
 </div></section>
 
 <section class="card" id="vital"><h2>Health &amp; combat</h2>
@@ -279,7 +280,7 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 <div class="f c2"><label class="lb" for="hpmax">Max HP</label><input class="in" id="hpmax" data-s type="number"></div>
 <div class="f c2"><label class="lb" for="hp">Current HP</label><input class="in" id="hp" data-s type="number"></div>
 <div class="f c2"><label class="lb" for="thp">Temp HP</label><input class="in" id="thp" data-s type="number"></div>
-<div class="f c6 noprint"><span class="lb">Take damage or heal</span><div class="hpbox"><input class="in" id="hpd" type="number" min="0" placeholder="Amount" aria-label="Amount"><button class="btn" id="dmg" type="button">Damage</button><button class="btn" id="heal" type="button">Heal</button><span class="hint" id="hpmsg"></span></div></div>
+<div class="f c6 noprint"><span class="lb">Take damage or heal</span><div class="hpbox"><input class="in" id="hpd" type="number" min="0" placeholder="How much" aria-label="Amount"><button class="btn" id="dmg" type="button">Damage</button><button class="btn" id="heal" type="button">Heal</button><span class="hint" id="hpmsg"></span></div></div>
 <div class="f c3"><label class="lb" for="hd">Hit dice (total / left)</label><input class="in" id="hd" data-s></div>
 <div class="f c3"><label class="lb" for="exh">Exhaustion</label><select class="in" id="exh" data-s><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 (dead)</option></select></div>
 <div class="f c6"><span class="lb">Death saves</span><div class="dots"><span style="width:5.5em">Successes</span><input type="checkbox" id="ds0" data-s aria-label="Success 1"><input type="checkbox" id="ds1" data-s aria-label="Success 2"><input type="checkbox" id="ds2" data-s aria-label="Success 3"></div><div class="dots"><span style="width:5.5em">Failures</span><input type="checkbox" id="df0" data-s aria-label="Failure 1"><input type="checkbox" id="df1" data-s aria-label="Failure 2"><input type="checkbox" id="df2" data-s aria-label="Failure 3"></div></div>
@@ -288,9 +289,9 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 </div></section>
 
 <section class="card" id="arm"><h2>Weapons</h2>
-<div class="wtools noprint"><select id="wadd" aria-label="Add a weapon"></select><span class="hint">Adds to the next empty row with your attack bonus worked out.</span></div>
+<div class="wtools noprint"><select id="wadd" aria-label="Add a weapon"></select><span class="hint">Pick a weapon and it fills the next empty row, with your attack bonus already worked out.</span></div>
 <div class="tw" style="border:0;background:none;margin:0"><table class="stack wt"><thead><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Range (ft)</th><th>Mag</th><th>Ammo die</th><th class="noprint"></th></tr></thead><tbody id="wrows"></tbody></table></div>
-<p class="hint">Attack: d20 + Dex + proficiency vs AC. Burst fire: 10 rounds, 10-ft cube, DC 15 Dex save. Reload a magazine as a bonus action. After a fight, roll the ammo die; on 1–2 it shrinks d8 → d6 → d4 → empty.</p>
+<p class="hint">To shoot, roll a d20 and add your Dex modifier and proficiency bonus against the target's AC. Burst fire uses 10 rounds to spray a 10-ft cube, and everyone inside makes a DC 15 Dex save. Swapping in a fresh magazine takes a bonus action. After each fight, roll your ammo die: on a 1 or 2 it drops a size (d8, then d6, then d4, then empty).</p>
 </section>
 
 <section class="card" id="anom"><h2>Powers</h2>
@@ -303,7 +304,7 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 
 <section class="card" id="equip"><h2>Gear &amp; money</h2>
 <div class="g">
-<div class="f c6"><label class="lb" for="item">20XX item from the Curator</label><select class="in" id="item" data-s></select><p class="hint" id="itemr"></p></div>
+<div class="f c6 full"><label class="lb" for="item">20XX item from the Curator</label><select class="in" id="item" data-s></select><p class="hint" id="itemr"></p></div>
 <div class="f c2"><label class="lb" for="cells">Energy cells</label><input class="in" id="cells" data-s type="number" min="0"></div>
 <div class="f c2"><label class="lb" for="cash">Cash ($)</label><input class="in" id="cash" data-s></div>
 <div class="f c2"><label class="lb" for="fund">Paid to Mission Fund ($)</label><input class="in" id="fund" data-s></div>
@@ -312,18 +313,18 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 <div class="f c12"><label class="lb" for="gear">Gear and possessions</label><textarea class="in" id="gear" data-s></textarea></div>
 </div></section>
 
-<section class="card" id="tech"><h2>Tech &amp; features <small>spells work as gadgets in this setting</small></h2>
+<section class="card" id="tech"><h2>Tech &amp; features <small>your spells, described as gadgets and tricks</small></h2>
 <div class="g">
 <div class="f c4"><label class="lb" for="castab">Tech ability</label><select class="in" id="castab" data-s><option value="">None</option><option value="int">Intelligence</option><option value="wis">Wisdom</option><option value="cha">Charisma</option></select></div>
 <div class="f c4"><span class="lb">Tech save DC</span><span class="num" id="cdc">–</span></div>
 <div class="f c4"><span class="lb">Tech attack</span><span class="num roll" id="cat" data-roll="Tech attack">–</span></div>
-<div class="f c12"><span class="lb">Charges (spell slots): used / max</span><div class="g" id="slots"></div><p class="hint">Charges refill on a long rest only if the rig can be plugged in.</p></div>
+<div class="f c12"><span class="lb">Charges (spell slots): used / max</span><div class="g" id="slots"></div><p class="hint">Charges work like spell slots. They refill on a long rest, but only if you can plug your gear in to recharge.</p></div>
 <div class="f c12"><label class="lb" for="spells">Gadgets and tech (your spells)</label><textarea class="in" id="spells" data-s></textarea></div>
 <div class="f c6"><label class="lb" for="feat">Class features and traits</label><textarea class="in" id="feat" data-s></textarea></div>
 <div class="f c6"><label class="lb" for="prof">Proficiencies, tools and languages</label><textarea class="in" id="prof" data-s></textarea></div>
 </div></section>
 
-<section class="card" id="notes-card"><h2>Notes <small>session notes, clues, contacts, anything else</small></h2>
+<section class="card" id="notes-card"><h2>Notes <small>anything you want to remember between sessions</small></h2>
 <div class="g"><div class="f c12"><label class="lb" for="notes">Notes</label><textarea class="in" id="notes" data-s style="min-height:120px" placeholder="Write anything here: who you met, clues, debts, plans…"></textarea></div></div></section>
 
 <section class="card" id="psych"><h2>Story</h2>
@@ -475,14 +476,14 @@ function calc(){
     $('pol'+p).hidden=t<3;$('puw'+p).hidden=t<2;
     $('prg'+p).hidden=v!=='Healing factor';
     $('paw'+p).parentElement.parentElement.hidden=v==='';
-    if(v===''){box.innerHTML='<li class="lock"><b>No power</b>Pick one if this character came out of the jump with a power.</li>';['pdc','pat','ptr'].forEach(k=>$(k+p).textContent='–');return}
+    if(v===''){box.innerHTML='<li class="lock"><b>No power yet</b>If the DM says this character came out of the jump with a power, choose it above.</li>';['pdc','pat','ptr'].forEach(k=>$(k+p).textContent='–');return}
     const am=m[$('pa'+p).value]||0;
     $('pdc'+p).textContent=8+pb+am;$('pat'+p).textContent=fmt(pb+am);$('ptr'+p).textContent=t===0?'0 (dormant)':t;
-    if(v==='__other'){box.innerHTML='<li class="chk"><b>Power granted by the DM</b>Write its tiers in the box above; the DM has the full rules.</li>';return}
+    if(v==='__other'){box.innerHTML='<li class="chk"><b>Power granted by the DM</b>Write its tiers and trigger in the box above. Your DM has the full rules for it.</li>';return}
     const P=PBN[v];if(!P){box.innerHTML='';return}
-    const tl=[`<li class="${t===0?'':'lock'}"><b>Tier 0, dormant${t===0?'':' (done)'}</b>Trigger: ${P[2]} Surges so far: ${$('psg'+p).value||0} of 3.</li>`];
+    const tl=[`<li class="${t===0?'':'lock'}"><b>Tier 0, dormant${t===0?'':' (done)'}</b>It surges when this happens: ${P[2]} So far it has surged ${$('psg'+p).value||0} of the 3 times it needs to awaken.</li>`];
     [3,4,5].forEach((j,k)=>{const n=k+1,open=t>=n;tl.push(`<li class="${open?'':'lock'}"><b>Tier ${n}${open?'':n===1?', unlocks when the power awakens':', unlocks at level '+[0,1,5,11][n]+(aw?'':' once awakened')}</b>${P[j]}</li>`)});
-    box.innerHTML=tl.join('')+`<li class="chk"><b>Main check</b>${P[1]}</li>`});
+    box.innerHTML=tl.join('')+`<li class="chk"><b>Roll used most</b>${P[1]}</li>`});
   $('init').textContent=fmt(m.dex);
   const ca=$('castab').value;
   $('cdc').textContent=ca?8+pb+m[ca]:'–';$('cat').textContent=ca?fmt(pb+m[ca]):'–';
@@ -497,7 +498,7 @@ function load(o){o=o&&typeof o==='object'?Object.assign({},o):{};
   photo=typeof o.photo==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(o.photo)?o.photo:'';
   showPhoto();calc();requestAnimationFrame(growAll)}
 function read(s){try{return JSON.parse(localStorage.getItem(KEY+s)||'null')}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY+slot,JSON.stringify(collect()));localStorage.setItem(KEY+'slot',String(slot));$('saved').textContent='Saved · slot '+slot}catch(e){$('saved').textContent='Not saved (this browser blocks storage). Use Save / load.'}}
+function save(){try{localStorage.setItem(KEY+slot,JSON.stringify(collect()));localStorage.setItem(KEY+'slot',String(slot));$('saved').textContent='Saved · slot '+slot}catch(e){$('saved').textContent='Not saved: this browser blocks storage. Use Save / load to keep a copy.'}}
 function queue(){clearTimeout(timer);$('saved').textContent='Saving…';timer=setTimeout(save,300)}
 function slotNames(){[...$('slot').options].forEach(o=>{const d=read(o.value);const n=d&&d.name?d.name:(o.value==='1'&&!d?'Rook (sample)':'Empty');o.textContent='Slot '+o.value+': '+n})}
 const SAMPLE={name:'Rook',player:'',cls:CLS[9],lvl:'3',sub:'Arcane Trickster (gadgets)',bg:'Data Scavenger',origin:'Born 20XX',tier:TIER[8],age:'24',ht:"5'9\"",eyes:'Grey',hair:'Shaved, dyed blue',marks:'Barcode tattoo behind left ear (tier brand)',talent:'Unmatched intrusion specialist, top 0.1% of Tier 9',cvname:'Danny Marsh',cvjob:'Freelance IT repair',cvid:'Bad (disadvantage when checked)',cvaddr:'Room 14, Bayview Motor Lodge',cvslip:'Said "subbed" to a waitress',
@@ -533,7 +534,7 @@ $('rest').onclick=()=>{const b=$('rest');if(!rArm){rArm=1;b.textContent='Click a
   [1,2].forEach(p=>{for(let u=0;u<6;u++)$('pu'+p+'_'+u).checked=false;$('po'+p).checked=false});
   [1,2,3,4,5].forEach(l=>$('su'+l).value='');
   const ex=$('exh').selectedIndex;if(ex>0&&ex<6)$('exh').selectedIndex=ex-1;
-  haptic('done');calc();save();$('saved').textContent='Rested: HP full, uses and charges reset, −1 exhaustion'};
+  haptic('done');calc();save();$('saved').textContent='Long rest done: HP is full, power uses and charges are reset, and exhaustion went down by 1.'};
 // save / load panel
 $('xferBtn').onclick=()=>{const b=$('xferBox');b.hidden=!b.hidden;$('xferBtn').setAttribute('aria-expanded',String(!b.hidden))};
 $('slot').addEventListener('change',e=>{save();slot=+e.target.value||1;const o=read(slot);load(o||(slot===1?SAMPLE:{}));save();slotNames()});
