@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="rev-home" content="index.html" data-label="Player guide">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3b5bdb">
 <link rel="icon" href="icons/icon-192.png">
@@ -87,6 +88,11 @@ mark.cur{animation:ping .6s ease}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 #dF{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);font:14px var(--mono)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+#homeBtn{height:42px;padding:0 16px;border-radius:21px;box-shadow:0 4px 14px rgb(0 0 0/.12);font-weight:600;text-decoration:none;color:var(--text);animation:rise .3s ease}
+#homeBtn svg{flex:none}
+#dicePanel:not([hidden]) ~ #homeBtn{display:none}
+#dicePanel .row #dGo{flex:none;padding:0 14px}
+#dF{min-width:0}
 
 .app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
 aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;display:flex;flex-direction:column;gap:14px}
@@ -167,7 +173,7 @@ section>h2:hover .lk{opacity:1}
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
   <nav id="nav"><div class="grp"><a href="#what-to-roll"><span>What to roll</span><span class="n"></span></a><div class="subs"><a href="#what-to-roll-difficulty-classes">Difficulty classes</a><a href="#what-to-roll-cheat-sheet">Cheat sheet</a><a href="#what-to-roll-group-checks-and-helping">Group checks and helping</a></div></div><div class="grp"><a href="#new-skills-tools-and-conditions"><span>New skills, tools and conditions</span><span class="n"></span></a><div class="subs"><a href="#new-skills-tools-and-conditions-skills">Skills</a><a href="#new-skills-tools-and-conditions-tools">Tools</a><a href="#new-skills-tools-and-conditions-new-conditions">New conditions</a></div></div><div class="grp"><a href="#hacking-infiltration-and-chases"><span>Hacking, infiltration and chases</span><span class="n"></span></a><div class="subs"><a href="#hacking-infiltration-and-chases-hacking">Hacking</a><a href="#hacking-infiltration-and-chases-infiltration-and-alert-levels">Infiltration and alert levels</a><a href="#hacking-infiltration-and-chases-chases">Chases</a></div></div></nav>
-  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button></div>
+  <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
   <div class="intro"><h2>The Revisionists: Core rules and what to roll</h2><p>Rolls, new skills and conditions, hacking, infiltration and chases.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
@@ -558,6 +564,13 @@ section>h2:hover .lk{opacity:1}
 (function(){
 const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
 window.RS=st;
+// ---- haptics: Android via vibrate(), iOS 18+ via the native switch tick ----
+let hsw=null;
+function iosTick(){try{if(!hsw){const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);hsw=l}hsw.click()}catch(e){}}
+const HP={tap:[8],select:[12],roll:[6,40,6,40,10],land:[18],crit:[30,60,30,60,60],fail:[90],hurt:[40,30,40],heal:[15,60,15],done:[20,80,20]};
+window.haptic=function(kind){if(st.get('haptics')==='off')return;const p=HP[kind]||HP.tap;
+  if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}return}
+  const n=Math.min(3,Math.ceil(p.length/2));for(let k=0;k<n;k++)setTimeout(iosTick,k*90)};
 const root=document.documentElement;
 const th=st.get('theme');if(th)root.dataset.theme=th;
 const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
@@ -571,17 +584,23 @@ wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller
 <label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
 <label>Bonus <input type="number" id="dM" value="0"></label></div>
 <div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
-<div class="row" style="flex-wrap:nowrap"><input id="dF" placeholder="Type a roll, e.g. 2d6+3" aria-label="Dice formula" autocomplete="off"><button class="btn" id="dGo">Roll</button></div>
+<div class="row" style="flex-wrap:nowrap"><input id="dF" placeholder="e.g. 2d6+3" aria-label="Dice formula" autocomplete="off"><button class="btn" id="dGo">Roll</button></div>
 <div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<a class="btn" id="homeBtn" hidden href="#" aria-label="Home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z"/></svg><span>Home</span></a>
 <button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
-document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(wrap);
+  const m=document.querySelector('meta[name=rev-home]');if(m){const h=m.content,here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+    if(decodeURIComponent(h)!==here&&!(h==='index.html'&&here==='')){const a=wrap.querySelector('#homeBtn');a.href=h;a.hidden=false;a.title=m.dataset.label||'Home';a.querySelector('span').textContent=m.dataset.label||'Home';a.addEventListener('click',()=>haptic('select'))}}
+  // light tap on every button and nav link
+  document.addEventListener('click',e=>{const t=e.target.closest('button,.btn,nav a,.tabs a,select,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
+  document.addEventListener('change',e=>{if(e.target.matches('select'))haptic('select')},true)});
 let mode='norm';
 const $=id=>wrap.querySelector('#'+id);
 const d=n=>1+Math.floor(Math.random()*n);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let spin=0;
 function show(label,total,detail,cls){const r=$('dRes');clearInterval(spin);$('dDet').textContent='';
-  const land=()=>{clearInterval(spin);r.className='';void r.offsetWidth;r.className=cls||'pop';r.textContent=total;$('dDet').textContent=detail;add()};
-  if(calm){land()}else{let n=0;r.className='roll';spin=setInterval(()=>{r.textContent=1+Math.floor(Math.random()*20);if(++n>8)land()},38)}
+  const land=()=>{clearInterval(spin);haptic(cls==='nat20'?'crit':cls==='nat1'?'fail':'land');r.className='';void r.offsetWidth;r.className=cls||'pop';r.textContent=total;$('dDet').textContent=detail;add()};
+  if(calm){land()}else{haptic('roll');let n=0;r.className='roll';spin=setInterval(()=>{r.textContent=1+Math.floor(Math.random()*20);if(++n>8)land()},38)}
   function add(){
   const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}}
 function rollFormula(f){const src=f.replace(/\s+/g,'').toLowerCase();if(!src)return;const re=/([+-]?)(\d*)d(\d+)|([+-]?)(\d+)/g;let m,tot=0,parts=[],ok=false,used=0;
@@ -598,7 +617,8 @@ window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '
   show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
 function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
 wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='diceBtn')return open();
+  if(b.id==='diceBtn'){haptic('tap');return open()}
+  if(b.dataset.die||b.id==='dGo'||['dDis','dNorm','dAdv'].includes(b.id))haptic('tap');
   if(b.dataset.die)return rollDie(+b.dataset.die);
   if(b.id==='dGo')return rollFormula($('dF').value);
   if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
@@ -656,7 +676,7 @@ function search(){
   $('none').hidden=secCount>0;secN=secCount;
   if(marks.length)go(0,false);spy();
 }
-function go(i,scroll=true){if(!marks.length)return;if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
+function go(i,scroll=true){if(!marks.length)return;if(scroll)haptic('select');if(cur>=0)marks[cur].classList.remove('cur');cur=(i+marks.length)%marks.length;marks[cur].classList.add('cur');
   $('qc').textContent=`${cur+1} of ${marks.length} · ${secN} section${secN>1?'s':''}`;if(scroll)marks[cur].scrollIntoView({block:'center',behavior:'smooth'})}
 $('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,140)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(marks.length)go(cur+(e.shiftKey?-1:1));closeDrawer()}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
@@ -683,6 +703,8 @@ $('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 function hit(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(!el)return;const h=el.matches('h3')?el:el.querySelector('h2');if(h){h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}}
 addEventListener('hashchange',hit);if(location.hash)setTimeout(hit,300);
 spy();
+const hb=$('hapt');const hset=()=>hb.setAttribute('aria-pressed',String(RS.get('haptics')!=='off'));hset();
+hb.onclick=()=>{RS.set('haptics',RS.get('haptics')==='off'?'on':'off');hset();haptic('select')};
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>

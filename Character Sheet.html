@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="rev-home" content="index.html" data-label="Player guide">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3b5bdb">
 <link rel="icon" href="icons/icon-192.png">
@@ -86,6 +87,11 @@ mark.cur{animation:ping .6s ease}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 #dF{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);font:14px var(--mono)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+#homeBtn{height:42px;padding:0 16px;border-radius:21px;box-shadow:0 4px 14px rgb(0 0 0/.12);font-weight:600;text-decoration:none;color:var(--text);animation:rise .3s ease}
+#homeBtn svg{flex:none}
+#dicePanel:not([hidden]) ~ #homeBtn{display:none}
+#dicePanel .row #dGo{flex:none;padding:0 14px}
+#dF{min-width:0}
 
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -311,6 +317,13 @@ details.ref summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 (function(){
 const st={get(k){try{return localStorage.getItem('rev:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rev:'+k,v)}catch(e){}}};
 window.RS=st;
+// ---- haptics: Android via vibrate(), iOS 18+ via the native switch tick ----
+let hsw=null;
+function iosTick(){try{if(!hsw){const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);hsw=l}hsw.click()}catch(e){}}
+const HP={tap:[8],select:[12],roll:[6,40,6,40,10],land:[18],crit:[30,60,30,60,60],fail:[90],hurt:[40,30,40],heal:[15,60,15],done:[20,80,20]};
+window.haptic=function(kind){if(st.get('haptics')==='off')return;const p=HP[kind]||HP.tap;
+  if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}return}
+  const n=Math.min(3,Math.ceil(p.length/2));for(let k=0;k<n;k++)setTimeout(iosTick,k*90)};
 const root=document.documentElement;
 const th=st.get('theme');if(th)root.dataset.theme=th;
 const fs=+st.get('fs');if(fs)root.style.setProperty('--fs',fs+'px');
@@ -324,17 +337,23 @@ wrap.innerHTML=`<div id="dicePanel" hidden role="dialog" aria-label="Dice roller
 <label>Dice <input type="number" id="dN" value="1" min="1" max="20"></label>
 <label>Bonus <input type="number" id="dM" value="0"></label></div>
 <div class="seg" style="margin-bottom:8px"><button id="dDis" aria-pressed="false">Disadvantage</button><button id="dNorm" aria-pressed="true">Normal</button><button id="dAdv" aria-pressed="false">Advantage</button></div>
-<div class="row" style="flex-wrap:nowrap"><input id="dF" placeholder="Type a roll, e.g. 2d6+3" aria-label="Dice formula" autocomplete="off"><button class="btn" id="dGo">Roll</button></div>
+<div class="row" style="flex-wrap:nowrap"><input id="dF" placeholder="e.g. 2d6+3" aria-label="Dice formula" autocomplete="off"><button class="btn" id="dGo">Roll</button></div>
 <div id="dRes" aria-live="polite">–</div><div id="dDet">Pick a die</div><ul id="dHist"></ul></div>
+<a class="btn" id="homeBtn" hidden href="#" aria-label="Home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z"/></svg><span>Home</span></a>
 <button class="btn primary" id="diceBtn" aria-expanded="false">Roll dice</button>`;
-document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(wrap));
+document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(wrap);
+  const m=document.querySelector('meta[name=rev-home]');if(m){const h=m.content,here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+    if(decodeURIComponent(h)!==here&&!(h==='index.html'&&here==='')){const a=wrap.querySelector('#homeBtn');a.href=h;a.hidden=false;a.title=m.dataset.label||'Home';a.querySelector('span').textContent=m.dataset.label||'Home';a.addEventListener('click',()=>haptic('select'))}}
+  // light tap on every button and nav link
+  document.addEventListener('click',e=>{const t=e.target.closest('button,.btn,nav a,.tabs a,select,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
+  document.addEventListener('change',e=>{if(e.target.matches('select'))haptic('select')},true)});
 let mode='norm';
 const $=id=>wrap.querySelector('#'+id);
 const d=n=>1+Math.floor(Math.random()*n);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let spin=0;
 function show(label,total,detail,cls){const r=$('dRes');clearInterval(spin);$('dDet').textContent='';
-  const land=()=>{clearInterval(spin);r.className='';void r.offsetWidth;r.className=cls||'pop';r.textContent=total;$('dDet').textContent=detail;add()};
-  if(calm){land()}else{let n=0;r.className='roll';spin=setInterval(()=>{r.textContent=1+Math.floor(Math.random()*20);if(++n>8)land()},38)}
+  const land=()=>{clearInterval(spin);haptic(cls==='nat20'?'crit':cls==='nat1'?'fail':'land');r.className='';void r.offsetWidth;r.className=cls||'pop';r.textContent=total;$('dDet').textContent=detail;add()};
+  if(calm){land()}else{haptic('roll');let n=0;r.className='roll';spin=setInterval(()=>{r.textContent=1+Math.floor(Math.random()*20);if(++n>8)land()},38)}
   function add(){
   const li=document.createElement('li');li.innerHTML=`<span></span><b></b>`;li.firstChild.textContent=label;li.lastChild.textContent=total;$('dHist').prepend(li);while($('dHist').children.length>8)$('dHist').lastChild.remove()}}
 function rollFormula(f){const src=f.replace(/\s+/g,'').toLowerCase();if(!src)return;const re=/([+-]?)(\d*)d(\d+)|([+-]?)(\d+)/g;let m,tot=0,parts=[],ok=false,used=0;
@@ -351,7 +370,8 @@ window.R={roll(label,mod){open(true);const a=d(20),b=d(20);let k=a,det='rolled '
   show(label+(mode==='adv'?' (adv)':mode==='dis'?' (dis)':''),k+mod,det+` ${mod>=0?'+':'−'} ${Math.abs(mod)}`,k===20?'nat20':k===1?'nat1':'')}};
 function open(v){const p=$('dicePanel');p.hidden=v===undefined?!p.hidden:!v;$('diceBtn').setAttribute('aria-expanded',String(!p.hidden));$('diceBtn').textContent=p.hidden?'Roll dice':'Close'}
 wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='diceBtn')return open();
+  if(b.id==='diceBtn'){haptic('tap');return open()}
+  if(b.dataset.die||b.id==='dGo'||['dDis','dNorm','dAdv'].includes(b.id))haptic('tap');
   if(b.dataset.die)return rollDie(+b.dataset.die);
   if(b.id==='dGo')return rollFormula($('dF').value);
   if(['dDis','dNorm','dAdv'].includes(b.id)){mode={dDis:'dis',dNorm:'norm',dAdv:'adv'}[b.id];['dDis','dNorm','dAdv'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===b.id)))}});
@@ -477,8 +497,8 @@ document.addEventListener('click',e=>{const r=e.target.closest('.roll');if(r){co
   const w=e.target.closest('[data-w]');if(w){const i=w.dataset.w,v=parseInt($('wa'+i).value);R.roll(($('wn'+i).value||'Weapon')+' attack',isNaN(v)?0:v)}});
 // HP tools
 const num=id=>parseInt($(id).value)||0;
-$('dmg').onclick=()=>{let a=num('hpd');if(a<=0)return;const t=num('thp'),use=Math.min(t,a);a-=use;$('thp').value=t-use||'';$('hp').value=Math.max(0,num('hp')-a);(e=>{e.classList.remove('hurt','mend');void e.offsetWidth;e.classList.add('hurt')})($('hp'));$('hpmsg').textContent=`−${num('hpd')} HP`+(use?` (${use} from temp)`:'');$('hpd').value='';calc();save()};
-$('heal').onclick=()=>{const a=num('hpd');if(a<=0)return;const mx=num('hpmax')||Infinity;$('hp').value=Math.min(mx,num('hp')+a);(e=>{e.classList.remove('hurt','mend');void e.offsetWidth;e.classList.add('mend')})($('hp'));$('hpmsg').textContent=`+${a} HP`;$('hpd').value='';calc();save()};
+$('dmg').onclick=()=>{let a=num('hpd');if(a<=0)return;const t=num('thp'),use=Math.min(t,a);a-=use;$('thp').value=t-use||'';$('hp').value=Math.max(0,num('hp')-a);haptic('hurt');(e=>{e.classList.remove('hurt','mend');void e.offsetWidth;e.classList.add('hurt')})($('hp'));$('hpmsg').textContent=`−${num('hpd')} HP`+(use?` (${use} from temp)`:'');$('hpd').value='';calc();save()};
+$('heal').onclick=()=>{const a=num('hpd');if(a<=0)return;const mx=num('hpmax')||Infinity;$('hp').value=Math.min(mx,num('hp')+a);haptic('heal');(e=>{e.classList.remove('hurt','mend');void e.offsetWidth;e.classList.add('mend')})($('hp'));$('hpmsg').textContent=`+${a} HP`;$('hpd').value='';calc();save()};
 $('hpd').addEventListener('keydown',e=>{if(e.key==='Enter')$(e.shiftKey?'heal':'dmg').click()});
 // long rest
 let rArm=0,rT=0;
@@ -489,7 +509,7 @@ $('rest').onclick=()=>{const b=$('rest');if(!rArm){rArm=1;b.textContent='Click a
   [1,2].forEach(p=>{for(let u=0;u<6;u++)$('pu'+p+'_'+u).checked=false;$('po'+p).checked=false});
   [1,2,3,4,5].forEach(l=>$('su'+l).value='');
   const ex=$('exh').selectedIndex;if(ex>0&&ex<6)$('exh').selectedIndex=ex-1;
-  calc();save();$('saved').textContent='Rested: HP full, uses and charges reset, −1 exhaustion'};
+  haptic('done');calc();save();$('saved').textContent='Rested: HP full, uses and charges reset, −1 exhaustion'};
 // save / load panel
 $('xferBtn').onclick=()=>{const b=$('xferBox');b.hidden=!b.hidden;$('xferBtn').setAttribute('aria-expanded',String(!b.hidden))};
 $('slot').addEventListener('change',e=>{save();slot=+e.target.value||1;const o=read(slot);load(o||(slot===1?SAMPLE:{}));save();slotNames()});
