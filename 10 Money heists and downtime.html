@@ -100,6 +100,7 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid va
 .brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em}
 .badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
 .badge.dm{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pagepick{display:flex;flex-direction:column;gap:4px}.pagepick label{font-size:12px;font-weight:600;color:var(--muted)}
 .pages{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px;cursor:pointer}
 .sbox{position:relative}
 .sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 64px 0 34px;background:var(--bg);font-size:15px}
@@ -181,7 +182,7 @@ section>h2:hover .lk{opacity:1}
 <div class="app">
 <aside>
   <div class="brand"><h1>Money and downtime</h1><span class="badge">Players</span></div>
-  <select class="pages noprint" aria-label="Go to page" onchange="location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html" selected>Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html" selected>Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
   <nav id="nav"><div class="grp"><a href="#the-mission-fund"><span>The Mission Fund</span><span class="n"></span></a><div class="subs"><a href="#the-mission-fund-if-they-miss-the-deadline">If they miss the deadline</a><a href="#the-mission-fund-lifestyle">Lifestyle</a></div></div><div class="grp"><a href="#downtime-activities"><span>Downtime activities</span><span class="n"></span></a></div><div class="grp"><a href="#heat"><span>Heat</span><span class="n"></span></a><div class="subs"><a href="#heat-gaining-heat">Gaining Heat</a><a href="#heat-what-heat-brings">What Heat brings</a><a href="#heat-losing-heat">Losing Heat</a></div></div><div class="grp"><a href="#running-a-heist"><span>Running a heist</span><span class="n"></span></a><div class="subs"><a href="#running-a-heist-phases">Phases</a><a href="#running-a-heist-prep-and-flashbacks">Prep and flashbacks</a><a href="#running-a-heist-complications">Complications</a><a href="#running-a-heist-payout">Payout</a></div></div></nav>
@@ -492,7 +493,11 @@ let ticking=false;
 function iosTick(){if(ticking)return;ticking=true;try{if(!hsw){const l=document.createElement('label');l.id='hapticSwitch';l.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;
   // the switch's own clicks must never reach the page (they'd close menus or re-trigger haptics)
   ['click','change','input'].forEach(t=>{l.addEventListener(t,e=>e.stopPropagation());i.addEventListener(t,e=>e.stopPropagation())});
-  l.appendChild(i);document.body.appendChild(l);hsw=l}hsw.click()}catch(e){}ticking=false}
+  l.appendChild(i);document.body.appendChild(l);hsw=l}
+  const act=document.activeElement;
+  // never tick while a dropdown or text field is focused: the switch would steal focus and close it (iPhone)
+  if(act&&act.matches&&act.matches('select,input:not([type=checkbox]),textarea')){ticking=false;return}
+  hsw.click();if(act&&act!==document.activeElement&&act.focus)try{act.focus({preventScroll:true})}catch(e){}}catch(e){}ticking=false}
 window.isHapticEvent=e=>!!(e&&e.target&&e.target.closest&&e.target.closest('#hapticSwitch'));
 const HP={tap:[8],select:[12],roll:[6,40,6,40,10],land:[18],crit:[30,60,30,60,60],fail:[90],hurt:[40,30,40],heal:[15,60,15],done:[20,80,20]};
 window.haptic=function(kind){if(st.get('haptics')==='off')return;const p=HP[kind]||HP.tap;
@@ -519,7 +524,7 @@ document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(wrap
   const m=document.querySelector('meta[name=rev-home]');if(m){const h=m.content,here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
     if(decodeURIComponent(h)!==here&&!(h==='index.html'&&here==='')){const a=wrap.querySelector('#homeBtn');a.href=h;a.hidden=false;a.title=m.dataset.label||'Home';a.querySelector('span').textContent=m.dataset.label||'Home';a.addEventListener('click',()=>haptic('select'))}}
   // light tap on every button and nav link
-  document.addEventListener('click',e=>{if(isHapticEvent(e)||!e.isTrusted)return;const t=e.target.closest('button,.btn,nav a,.tabs a,select,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
+  document.addEventListener('click',e=>{if(isHapticEvent(e)||!e.isTrusted)return;const t=e.target.closest('button,.btn,nav a,.tabs a,summary,input[type=checkbox]');if(t&&!t.closest('#dice'))haptic('tap')},true);
   document.addEventListener('change',e=>{if(isHapticEvent(e))return;if(e.target.matches('select'))haptic('select')},true)});
 let mode='norm';
 const $=id=>wrap.querySelector('#'+id);
