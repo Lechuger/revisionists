@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -185,12 +188,13 @@ section>h2:hover .lk{opacity:1}
   <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html" selected>Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#the-mission-fund"><span>The Mission Fund</span><span class="n"></span></a><div class="subs"><a href="#the-mission-fund-if-they-miss-the-deadline">If they miss the deadline</a><a href="#the-mission-fund-lifestyle">Lifestyle</a></div></div><div class="grp"><a href="#downtime-activities"><span>Downtime activities</span><span class="n"></span></a></div><div class="grp"><a href="#heat"><span>Heat</span><span class="n"></span></a><div class="subs"><a href="#heat-gaining-heat">Gaining Heat</a><a href="#heat-what-heat-brings">What Heat brings</a><a href="#heat-losing-heat">Losing Heat</a></div></div><div class="grp"><a href="#running-a-heist"><span>Running a heist</span><span class="n"></span></a><div class="subs"><a href="#running-a-heist-phases">Phases</a><a href="#running-a-heist-prep-and-flashbacks">Prep and flashbacks</a><a href="#running-a-heist-complications">Complications</a><a href="#running-a-heist-payout">Payout</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#the-mission-fund"><span>The Mission Fund</span><span class="n"></span></a><div class="subs"><a href="#the-mission-fund-if-they-miss-the-deadline">If they miss the deadline</a><a href="#the-mission-fund-weekly-upkeep">Weekly upkeep</a></div></div><div class="grp"><a href="#downtime-activities"><span>Downtime activities</span><span class="n"></span></a></div><div class="grp"><a href="#heat"><span>Heat</span><span class="n"></span></a><div class="subs"><a href="#heat-being-seen">Being seen</a><a href="#heat-gaining-heat">Gaining Heat</a><a href="#heat-what-heat-brings">What Heat brings</a><a href="#heat-losing-heat">Losing Heat</a></div></div><div class="grp"><a href="#running-a-heist"><span>Running a heist</span><span class="n"></span></a><div class="subs"><a href="#running-a-heist-phases">Phases</a><a href="#running-a-heist-prep-and-flashbacks">Prep and flashbacks</a><a href="#running-a-heist-complications">Complications</a><a href="#running-a-heist-payout">Payout</a></div></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
   <div class="intro"><h2>The Revisionists: Money, heists and downtime</h2><p>Raising money for the Mission Fund, what to do in downtime, how Heat works, and how to run a heist.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
   <div id="content"><section id="the-mission-fund"><h2><span class="num">01</span>The Mission Fund<a class="lk noprint" href="#the-mission-fund" aria-label="Link to this section">#</a></h2><div class="body"><p>The dossier's first objective is to raise $150,000 for the Mission Fund by October 1, 2003. The party starts with no 2003 money at all. Let them decide how to raise it, and track the fund somewhere everyone can see.</p>
+<p><strong>All money is the Mission Fund.</strong> Everything the party earns goes in, and everything they buy comes out. Small personal spending, like meals, bus fare or a cheap phone, is free and never tracked.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -207,12 +211,12 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Safehouse</td>
-<td>$3,000 setup + $1,200 per month</td>
+<td>$3,000 setup, then $300 a week of upkeep</td>
 <td>Long rests without random encounters; a workshop</td>
 </tr>
 <tr>
 <td>Inkwell components</td>
-<td>About $40,000 in total</td>
+<td>$8,000 each in installation parts, paid when it's installed ($40,000 for all five)</td>
 <td>Act 2 progress</td>
 </tr>
 <tr>
@@ -234,12 +238,13 @@ section>h2:hover .lk{opacity:1}
 </table></div>
 <h3 id="the-mission-fund-if-they-miss-the-deadline">If they miss the deadline</h3>
 <p>If they miss the deadline, nothing explodes. They simply start Act 2 without a safehouse, with bad IDs, and with the Inkwell's parts costing 25% more. Treat being broke as something that makes the story harder and more interesting, not as a way to lose.</p>
-<h3 id="the-mission-fund-lifestyle">Lifestyle</h3>
+<h3 id="the-mission-fund-weekly-upkeep">Weekly upkeep</h3>
+<p>The whole party pays upkeep from the Fund at the end of each week of game time, depending on where they live.</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Lifestyle</th>
-<th>Cost per week</th>
+<th>Where you live</th>
+<th>Per week</th>
 <th>Effect</th>
 </tr>
 </thead>
@@ -247,25 +252,20 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Street</td>
 <td>$0</td>
-<td>Disadvantage on Cha checks with respectable people; random encounter each week</td>
+<td>Disadvantage on Cha checks with respectable people; a random encounter each week</td>
 </tr>
 <tr>
-<td>Motel</td>
-<td>$315</td>
+<td>Motel rooms</td>
+<td>$300</td>
 <td>Normal</td>
 </tr>
 <tr>
-<td>Apartment</td>
-<td>$225 + deposit</td>
-<td>Advantage on Culture checks after a month</td>
-</tr>
-<tr>
-<td>Comfortable</td>
-<td>$600</td>
-<td>Advantage on Persuasion with business types</td>
+<td>Safehouse</td>
+<td>$300, after $3,000 setup</td>
+<td>Long rests without random encounters; a workshop for gadgets and repairs</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="downtime-activities"><h2><span class="num">02</span>Downtime activities<a class="lk noprint" href="#downtime-activities" aria-label="Link to this section">#</a></h2><div class="body"><p>In each week of downtime, every player character picks one activity and rolls for it. Whatever they earn goes into the Mission Fund or into their own pocket.</p>
+</table></div></div></section><section id="downtime-activities"><h2><span class="num">02</span>Downtime activities<a class="lk noprint" href="#downtime-activities" aria-label="Link to this section">#</a></h2><div class="body"><p>In each week of downtime, every player character picks one activity and rolls for it. Whatever they earn goes into the Mission Fund.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -298,7 +298,7 @@ section>h2:hover .lk{opacity:1}
 <td>Card counting</td>
 <td>Int + gaming set DC 15, three times</td>
 <td>$1,000 per success</td>
-<td>Three wins in a row: banned and photographed (+1 Paradox, +1 Heat)</td>
+<td>Three wins in a row: banned and photographed (+1 Heat)</td>
 </tr>
 <tr>
 <td>Sports betting on "future knowledge"</td>
@@ -356,6 +356,8 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div></div></section><section id="heat"><h2><span class="num">03</span>Heat<a class="lk noprint" href="#heat" aria-label="Link to this section">#</a></h2><div class="body"><p>Heat measures how much attention the party is drawing in 2003, on a scale from 0 to 10. It's different from Paradox: Paradox is time itself noticing them, while Heat is people noticing them.</p>
+<h3 id="heat-being-seen">Being seen</h3>
+<p>When a power, gunfire or 20XX tech is used where 2003 people can see it, one character makes a Cha (Deception) check to play it off (DC 13, or the best Insight among the witnesses). On a fail, the party gains <strong>1 Heat</strong>, or 2 Heat if it's caught on camera or makes the news. That's the only cost of being seen. Paradox is different: it only rises when history itself changes (see <em>Time travel and Paradox</em>).</p>
 <h3 id="heat-gaining-heat">Gaining Heat</h3>
 <div class="tw"><table>
 <thead>
@@ -366,12 +368,8 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Gunfire in public</td>
-<td>+1</td>
-</tr>
-<tr>
-<td>A power used where it's seen</td>
-<td>+1</td>
+<td>Being seen (a failed play-it-off check, above)</td>
+<td>+1, or +2 if it's caught on camera or makes the news</td>
 </tr>
 <tr>
 <td>A con or theft with a victim who reports it</td>

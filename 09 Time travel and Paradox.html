@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -192,6 +195,7 @@ section>h2:hover .lk{opacity:1}
   <div class="intro"><h2>The Revisionists: Time travel and Paradox</h2><p>How Paradox works, what anomalies are and how to seal them, the Orb and the Inkwell, and the rules for changing history.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
   <div id="content"><section id="paradox"><h2><span class="num">01</span>Paradox<a class="lk noprint" href="#paradox" aria-label="Link to this section">#</a></h2><div class="body"><p>The party shares one Paradox score from 0 to 10, tracked openly on the table. It rises when they bend history and falls when they repair it. If it stays too low they aren't changing anything, and if it climbs too high reality starts eating them alive.</p>
 <h3 id="paradox-what-changes-paradox">What changes Paradox</h3>
+<p>Paradox only rises when history itself changes. Being seen by 2003 people (a power on a camcorder, gunfire, a glowing gadget) raises Heat instead, as explained on the <em>Money, heists and downtime</em> page.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -201,7 +205,7 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>A 2003 civilian sees 20XX tech in use</td>
+<td>A 2003 person studies 20XX tech up close (buys it, copies an invention, takes a lab sample)</td>
 <td>+1</td>
 </tr>
 <tr>
@@ -209,11 +213,11 @@ section>h2:hover .lk{opacity:1}
 <td>+1 per big win</td>
 </tr>
 <tr>
-<td>Use a Tier 3 power, or a power combo</td>
+<td>Use an Overdrive (Tier 3), Rewind, or a regeneration</td>
 <td>+1</td>
 </tr>
 <tr>
-<td>Get photographed, filmed or written about</td>
+<td>Jump with the Inkwell</td>
 <td>+1</td>
 </tr>
 <tr>
@@ -242,7 +246,7 @@ section>h2:hover .lk{opacity:1}
 <ol>
 <li><strong>0 to 2, Stable.</strong> Nothing strange happens.</li>
 <li><strong>3 to 4, Glitches.</strong> Small oddities creep in. Roll once on the d20 anomaly table at the start of each session.</li>
-<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers know the party exists.</li>
+<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers stop watching and start acting against the party.</li>
 <li><strong>7 to 8, Ripple.</strong> The DM changes one fact about a character's past. That player can make a DC 15 Wis save to remember how it used to be.</li>
 <li><strong>9, Fracture warning.</strong> The sky flickers, and every character has disadvantage on death saves.</li>
 <li><strong>10, Fracture.</strong> A whole district slips into another era for one session. Once it's resolved, Paradox resets to 5.</li>

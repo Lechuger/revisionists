@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -464,6 +467,10 @@ section>h2:hover .lk{opacity:1}
 <td>2d6 radiant, 60/180, 40 shots per cell, burst fire. Biolocked: Int (Technology) DC 18 to use</td>
 </tr>
 <tr>
+<td>Antimatter pistol</td>
+<td>2d8 necrotic, 60/180, 6 shots per cell. Biolocked: Int (Technology) DC 18 to use</td>
+</tr>
+<tr>
 <td>Antimatter rifle</td>
 <td>6d8 necrotic, 120/360, 2 shots per cell, two-handed (DMG)</td>
 </tr>
@@ -485,7 +492,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Fusion Harness</td>
-<td>Paired brass-and-carbon wristbands from 20XX. Two wearers fuse into one being for 1 minute (the Tier 2 fusion), once per long rest, for 1 energy cell and an Int (Chronics) DC 13 check; on a fail, each takes 1d10 psychic. A new pair: Int + electronics tools DC 18, 60 hours, $2,000</td>
+<td>Paired brass-and-carbon wristbands from 20XX. Two wearers fuse into one being for 1 minute (the Tier 2 fusion), once per long rest, for 1 energy cell and an Int (Chronics) DC 13 check made by one of the wearers; on a fail, each takes 1d10 psychic. A new pair: Int + electronics tools DC 18, 60 hours, $2,000</td>
 </tr>
 </tbody>
 </table></div></div></section><section id="prices-the-black-market-and-building-gadgets"><h2><span class="num">03</span>Prices, the black market and building gadgets<a class="lk noprint" href="#prices-the-black-market-and-building-gadgets" aria-label="Link to this section">#</a></h2><div class="body"><p>The party arrives with no 2003 money at all. These tables cover the cost of everyday life, how to buy things that aren't legal, and how future know-how can turn 2003 junk into useful gadgets.</p>
@@ -552,7 +559,7 @@ section>h2:hover .lk{opacity:1}
 <li><strong>Fencing stolen goods:</strong> a fence will pay you 40% of what the goods are worth.</li>
 </ul>
 <h3 id="prices-the-black-market-and-building-gadgets-building-gadgets-with-future-know-how">Building gadgets with future know-how</h3>
-<p>A character who understands 20XX tech can build these gadgets from 2003 parts. The cost covers the parts, the time is how many hours they spend in a workshop, and the check uses Int with electronics or tinker's tools. Failing by 5 or more wastes the parts.</p>
+<p>A character who understands 20XX tech can build these gadgets from 2003 parts. The cost covers the parts, the time is how many hours they spend in a workshop, and the check uses Int with electronics or tinker's tools. Failing by 5 or more wastes the parts. A Gadgeteer (see <em>Superpowers</em>, Archetypes) builds them in half the time with advantage on the check, and a workshop, in a safehouse or in the Inkwell vehicle, also gives advantage.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -615,7 +622,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p>Whenever a 2003 civilian gets a close look at a gadget that's obviously ahead of its time, Paradox goes up by 1.</p></div></section></div>
+<p>Whenever a 2003 civilian gets a close look at a gadget that's obviously ahead of its time, Paradox goes up by 1, because a 2003 person is studying 20XX tech up close.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>

@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -185,7 +188,7 @@ section>h2:hover .lk{opacity:1}
   <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html" selected>Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#what-to-roll"><span>What to roll</span><span class="n"></span></a><div class="subs"><a href="#what-to-roll-difficulty-classes">Difficulty classes</a><a href="#what-to-roll-cheat-sheet">Cheat sheet</a><a href="#what-to-roll-group-checks-and-helping">Group checks and helping</a></div></div><div class="grp"><a href="#new-skills-tools-and-conditions"><span>New skills, tools and conditions</span><span class="n"></span></a><div class="subs"><a href="#new-skills-tools-and-conditions-skills">Skills</a><a href="#new-skills-tools-and-conditions-tools">Tools</a><a href="#new-skills-tools-and-conditions-new-conditions">New conditions</a></div></div><div class="grp"><a href="#hacking-infiltration-and-chases"><span>Hacking, infiltration and chases</span><span class="n"></span></a><div class="subs"><a href="#hacking-infiltration-and-chases-hacking">Hacking</a><a href="#hacking-infiltration-and-chases-infiltration-and-alert-levels">Infiltration and alert levels</a><a href="#hacking-infiltration-and-chases-chases">Chases</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#what-to-roll"><span>What to roll</span><span class="n"></span></a><div class="subs"><a href="#what-to-roll-difficulty-classes">Difficulty classes</a><a href="#what-to-roll-cheat-sheet">Cheat sheet</a><a href="#what-to-roll-group-checks-and-helping">Group checks and helping</a></div></div><div class="grp"><a href="#new-skills-tools-and-conditions"><span>New skills, tools and conditions</span><span class="n"></span></a><div class="subs"><a href="#new-skills-tools-and-conditions-skills">Skills</a><a href="#new-skills-tools-and-conditions-tools">Tools</a><a href="#new-skills-tools-and-conditions-new-conditions">New conditions</a><a href="#new-skills-tools-and-conditions-exhaustion">Exhaustion</a></div></div><div class="grp"><a href="#hacking-infiltration-and-chases"><span>Hacking, infiltration and chases</span><span class="n"></span></a><div class="subs"><a href="#hacking-infiltration-and-chases-hacking">Hacking</a><a href="#hacking-infiltration-and-chases-infiltration-and-alert-levels">Infiltration and alert levels</a><a href="#hacking-infiltration-and-chases-chases">Chases</a></div></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
@@ -325,7 +328,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="what-to-roll-group-checks-and-helping">Group checks and helping</h3>
-<p>When the whole party sneaks, climbs or tries to blend in together, everyone rolls, and the group succeeds if at least half of them pass. A character can also Help another to give them advantage, as long as they could realistically lend a hand.</p></div></section><section id="new-skills-tools-and-conditions"><h2><span class="num">02</span>New skills, tools and conditions<a class="lk noprint" href="#new-skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills work differently in this setting, and there are five new conditions. Everything else follows the normal 5e rules.</p>
+<p>When the whole party sneaks, climbs or tries to blend in together, everyone rolls, and the group succeeds if at least half of them pass. A character can also Help another to give them advantage, as long as they could realistically lend a hand.</p></div></section><section id="new-skills-tools-and-conditions"><h2><span class="num">02</span>New skills, tools and conditions<a class="lk noprint" href="#new-skills-tools-and-conditions" aria-label="Link to this section">#</a></h2><div class="body"><p>Three skills work differently in this setting, and there are four new conditions. Everything else follows the normal 5e rules.</p>
 <h3 id="new-skills-tools-and-conditions-skills">Skills</h3>
 <div class="tw"><table>
 <thead>
@@ -418,8 +421,8 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Bleeding</td>
-<td>Lose 1d4 HP at the start of each turn</td>
-<td>Wis (Medicine) DC 15, any magical or nanite healing</td>
+<td>Lose 1d4 HP at the start of each turn. Caused by a critical hit with a gun or blade, or a called shot to the legs</td>
+<td>Wis (Medicine) DC 15, or any magical or nanite healing</td>
 </tr>
 <tr>
 <td>Suppressed</td>
@@ -432,17 +435,14 @@ section>h2:hover .lk{opacity:1}
 <td>A short rest, or the anomaly is sealed</td>
 </tr>
 <tr>
-<td>Exposed</td>
-<td>Caught with no cover in a firefight: attackers get +2</td>
-<td>You reach cover</td>
-</tr>
-<tr>
 <td>Concussed</td>
-<td>Disadvantage on Int and Wis checks</td>
+<td>Disadvantage on Int and Wis checks. Caused by failing the save against a flashbang or explosion by 5 or more</td>
 <td>A long rest</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="hacking-infiltration-and-chases"><h2><span class="num">03</span>Hacking, infiltration and chases<a class="lk noprint" href="#hacking-infiltration-and-chases" aria-label="Link to this section">#</a></h2><div class="body"><p>These three procedures turn common scenes into structured tension. Each one uses only ordinary ability checks, so there's nothing new to learn.</p>
+</table></div>
+<h3 id="new-skills-tools-and-conditions-exhaustion">Exhaustion</h3>
+<p>This campaign uses the 2014 exhaustion table (levels 1 to 6). The Overdrive, failed jump saves, regeneration, perfect fusion and the speedster all cost exhaustion, and a long rest removes one level. House rule: a creature that reaches 3 levels of exhaustion from a regeneration falls unconscious for 1 minute, or until someone uses an action to shake them awake.</p></div></section><section id="hacking-infiltration-and-chases"><h2><span class="num">03</span>Hacking, infiltration and chases<a class="lk noprint" href="#hacking-infiltration-and-chases" aria-label="Link to this section">#</a></h2><div class="body"><p>These three procedures turn common scenes into structured tension. Each one uses only ordinary ability checks, so there's nothing new to learn.</p>
 <h3 id="hacking-infiltration-and-chases-hacking">Hacking</h3>
 <p>A hack has three stages. Each stage is one Int (Technology) check against the system's DC and takes the time listed. Every failed check adds 1 Trace, and at 3 Trace the hacker is locked out and an alarm goes off, which might summon police, building security or a Stitcher.</p>
 <ol>

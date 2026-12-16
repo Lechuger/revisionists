@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -193,7 +196,7 @@ section>h2:hover .lk{opacity:1}
   <div id="content"><section id="e-corp-and-how-it-rules"><h2><span class="num">01</span>E-Corp and how it rules<a class="lk noprint" href="#e-corp-and-how-it-rules" aria-label="Link to this section">#</a></h2><div class="body"><p>E-Corp isn't a company that runs the world. It is the world. Decade by decade it absorbed nations, courts and currencies until nothing outside the corporation was left, and characters born in 20XX have never known anything else.</p>
 <h3 id="e-corp-and-how-it-rules-the-history-e-corp-teaches">The history E-Corp teaches</h3>
 <ul>
-<li><strong>2004, The Founding.</strong> A visionary engineer named Delia Corr launches InfoHarvest, billed as "the platform that knows what you need before you do." The official record quietly leaves a few names out of this story.</li>
+<li><strong>2004, The Founding.</strong> A visionary engineer named Delia Corr launches Harvest (renamed InfoHarvest in the 2010s), billed as "the platform that knows what you need before you do." The official record quietly leaves a few names out of this story.</li>
 <li><strong>2020s, The Debt Winters.</strong> Governments collapse under debt and disaster. E-Corp steps in with Stability Contracts, which work exactly as they sound: E-Corp pays the bills, and in return it gets the keys.</li>
 <li><strong>2030s, The Consolidation.</strong> One by one, the last remaining governments sign away the rights of billions of people. Elections are replaced by Satisfaction Surveys.</li>
 <li><strong>20XX, The Present.</strong> Every citizen is safe, scored, served and subscribed, and E-Corp reminds them of it constantly.</li>
@@ -216,22 +219,22 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>InfoHarvest</td>
 <td>Every device listens. Every purchase, word and heartbeat feeds a Compliance Score from 0 to 1,000</td>
-<td>Your door won't open if your score drops below 300, there’s probably a social credit joke somewhere.</td>
+<td>Your door won't open if your score drops below 300.</td>
 </tr>
 <tr>
 <td>Dependency</td>
 <td>Water, air filtration, medicine and light are subscriptions. Devices brick the second a payment lapses</td>
-<td>People ration breath-mask hours at the end of the month, workers rights nonexistent, the works.</td>
+<td>People ration breath-mask hours at the end of the month; workers have no rights left to lose.</td>
 </tr>
 <tr>
 <td>Corporate Code</td>
 <td>Law is the Code. Courts are Arbitration Halls; judges are Arbiters paid per verdict</td>
-<td>Arrest is a billing event, streamed live &amp; all that.</td>
+<td>Arrest is a billing event, streamed live.</td>
 </tr>
 <tr>
 <td>Curated culture</td>
 <td>One approved feed, E-Stream. History is edited. Pre-E-Corp media is contraband</td>
-<td>Old songs are played via shitty instruments (contraband) &amp; garage-band Esq old devices</td>
+<td>Old songs survive on contraband instruments and garage-built players.</td>
 </tr>
 </tbody>
 </table></div>

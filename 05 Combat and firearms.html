@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -219,7 +222,7 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Legs</td>
-<td>Speed halved until the end of the scene</td>
+<td>Speed halved until the end of the scene, and the target is Bleeding</td>
 </tr>
 <tr>
 <td>Weapon hand</td>
@@ -240,7 +243,7 @@ section>h2:hover .lk{opacity:1}
 <li>Run faceless Goons and thugs as minions. Any hit kills one, but they still deal full damage, so a crowd of them stays dangerous.</li>
 <li>Hold enemies to the same cover rules as the players, and keep everyone moving from cover to cover.</li>
 <li>Use morale. Most 2003 criminals and police will run or surrender once they've lost half their number.</li>
-<li>Make gunfire matter. Police arrive in 1d4 + 2 rounds, and witnesses talk, which adds 1 Heat.</li>
+<li>Make gunfire matter. Police arrive in 1d4 + 2 rounds, and witnesses talk: gunfire in public counts as being seen (see Heat on the <em>Money, heists and downtime</em> page).</li>
 </ul></div></section><section id="cover-armor-and-explosives"><h2><span class="num">02</span>Cover, armor and explosives<a class="lk noprint" href="#cover-armor-and-explosives" aria-label="Link to this section">#</a></h2><div class="body"><p>The standard 5e cover rules still apply: half cover gives +2 AC, three-quarters cover gives +5, and full cover blocks the shot entirely. But modern walls aren't castle walls, and bullets go straight through a lot of them, as the table below shows.</p>
 <h3 id="cover-armor-and-explosives-what-counts-as-cover">What counts as cover</h3>
 <div class="tw"><table>
@@ -278,7 +281,7 @@ section>h2:hover .lk{opacity:1}
 <td>None</td>
 </tr>
 <tr>
-<td>Riot shield</td>
+<td>Riot shield (braced)</td>
 <td>Three-quarters</td>
 <td>Half</td>
 </tr>
@@ -325,6 +328,13 @@ section>h2:hover .lk{opacity:1}
 <td>Police issue</td>
 </tr>
 <tr>
+<td>Riot shield</td>
+<td>Shield</td>
+<td>+2</td>
+<td>Or brace it without moving for three-quarters cover against pistols (half against rifles)</td>
+<td>$150</td>
+</tr>
+<tr>
 <td>Goon carapace (20XX)</td>
 <td>Heavy</td>
 <td>18</td>
@@ -360,7 +370,7 @@ section>h2:hover .lk{opacity:1}
 <td>Flashbang</td>
 <td>20-ft radius</td>
 <td>DC 13 Con</td>
-<td>Blinded and deafened until end of next turn</td>
+<td>Blinded and deafened until end of next turn; fail by 5 or more and you're also Concussed</td>
 </tr>
 <tr>
 <td>Smoke grenade</td>

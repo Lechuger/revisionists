@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -345,7 +348,7 @@ section>h2:hover .lk{opacity:1}
 <td>Nobody goes up there</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="factions"><h2><span class="num">02</span>Factions<a class="lk noprint" href="#factions" aria-label="Link to this section">#</a></h2><div class="body"><p>Eight factions push on the party in 2003. Each one wants something specific, and each reacts when the party starts drawing attention (tracked as Heat, explained on the Money, heists and downtime page).</p>
+</table></div></div></section><section id="factions"><h2><span class="num">02</span>Factions<a class="lk noprint" href="#factions" aria-label="Link to this section">#</a></h2><div class="body"><p>Eight factions push on the party in 2003. Each one wants something specific, and each one acts once the party's Heat reaches the number in the last column (Heat is explained on the Money, heists and downtime page). The Continuity Office is the exception: it watches Paradox, not Heat.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -353,7 +356,7 @@ section>h2:hover .lk{opacity:1}
 <th>Leader</th>
 <th>Wants</th>
 <th>Resources</th>
-<th>When Heat rises</th>
+<th>Acts at Heat</th>
 </tr>
 </thead>
 <tbody>
@@ -362,65 +365,66 @@ section>h2:hover .lk{opacity:1}
 <td>Lt. Ray Colombo (case lead)</td>
 <td>Order; an explanation for the break-in</td>
 <td>Patrol cars, SWAT, evidence lockup</td>
-<td>Questions witnesses, then issues warrants</td>
+<td><strong>3:</strong> questions witnesses, then issues warrants</td>
 </tr>
 <tr>
 <td>Castellano outfit</td>
 <td>Vinnie Castellano</td>
 <td>Money and respect</td>
 <td>Muscle, forgers, a bookie network</td>
-<td>Sends enforcers to collect or recruit</td>
+<td><strong>5:</strong> sends enforcers to collect or recruit</td>
 </tr>
 <tr>
 <td>Ennis &amp; Corr</td>
 <td>Marcus Ennis and Delia Corr</td>
 <td>A successful launch of Harvest</td>
 <td>30 employees, servers, lawyers</td>
-<td>Hires private security and lawyers</td>
+<td><strong>5:</strong> hires private security and lawyers</td>
 </tr>
 <tr>
 <td>Thorne Capital</td>
 <td>Gordon Thorne</td>
 <td>E&amp;C's success, on schedule</td>
 <td>Money, influence, private security</td>
-<td>Makes the problem disappear</td>
+<td><strong>7:</strong> makes the problem disappear</td>
 </tr>
 <tr>
 <td>Halden Courier</td>
 <td>Editor J. Jonas Delgado; reporter April O'Neal</td>
 <td>A big story to save the paper</td>
 <td>Press, archives, sources</td>
-<td>Runs a story about "strange visitors"</td>
+<td><strong>5:</strong> runs a story about "strange visitors"</td>
 </tr>
 <tr>
 <td>Federal Task Force 9</td>
 <td>Agent Kay Prentiss</td>
 <td>Proof of powered people</td>
 <td>Surveillance vans, warrants, lab</td>
-<td>Opens a file; plants a tail</td>
+<td><strong>7:</strong> opens a file; plants a tail</td>
 </tr>
 <tr>
 <td>Continuity Office</td>
 <td>Unknown</td>
 <td>History on its correct path</td>
 <td>Stitchers, Goons, time tech</td>
-<td>Unknown</td>
+<td>Paradox, not Heat</td>
 </tr>
 <tr>
 <td>Halden State University</td>
 <td>Dr. Ellie Sadler (informal)</td>
 <td>Scientific discovery</td>
 <td>Labs, a particle accelerator</td>
-<td>Campus police seal the Conservatory</td>
+<td><strong>3</strong> (when the Conservatory is involved): campus police seal it</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="campaign-calendar"><h2><span class="num">03</span>Campaign calendar<a class="lk noprint" href="#campaign-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>The party lands on Friday, June 13, 2003. Real-world events are marked so you can keep or change them. Campaign events are what happens by default if the party doesn't interfere.</p>
+</table></div></div></section><section id="campaign-calendar"><h2><span class="num">03</span>Campaign calendar<a class="lk noprint" href="#campaign-calendar" aria-label="Link to this section">#</a></h2><div class="body"><p>The party lands on Friday, June 13, 2003. Real-world events are marked so you can keep or change them. Campaign events are what happens by default if the party doesn't interfere. The last column shows how a time traveler could exploit a real event; recalling one takes a DC 15 Int (History) check first, and profiting from it raises Paradox.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Date</th>
 <th>Event</th>
 <th>Type</th>
+<th>Exploit</th>
 </tr>
 </thead>
 <tbody>
@@ -428,66 +432,79 @@ section>h2:hover .lk{opacity:1}
 <td>Fri, Jun 13, 2003</td>
 <td>The party lands in the Conservatory at 2:14 a.m.</td>
 <td>Campaign</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Mon, Jun 16</td>
 <td>Halden PD opens a case on the break-in</td>
 <td>Campaign</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Fri, Jul 4</td>
 <td>Fireworks over the harbor</td>
 <td>Real</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Fri, Jul 18</td>
 <td>Ennis &amp; Corr investor demo day</td>
 <td>Campaign</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Thu, Aug 14</td>
 <td>The great blackout (real: the Northeast US; moved here to Halden Bay)</td>
 <td>Real, relocated</td>
+<td>The perfect heist night: the party may be the only ones who know it's coming</td>
 </tr>
 <tr>
 <td>Aug 2003</td>
 <td>Skype and Myspace launch</td>
 <td>Real</td>
+<td>Startup investment, early domain names</td>
 </tr>
 <tr>
 <td>Fri, Sep 5</td>
 <td>Thorne Capital gala</td>
 <td>Campaign</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Wed, Oct 1</td>
 <td>Mission Fund deadline: $150,000</td>
 <td>Campaign</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Oct 2003</td>
 <td>The Florida Marlins win the World Series</td>
 <td>Real</td>
+<td>A huge long-odds bet; Vinnie the bookie will notice</td>
 </tr>
 <tr>
 <td>Fri, Oct 31</td>
 <td>Halloween</td>
 <td>Real</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Sat, Dec 13</td>
 <td>US forces capture Saddam Hussein</td>
 <td>Real</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Sun, Feb 1, 2004</td>
 <td>New England wins Super Bowl XXXVIII</td>
 <td>Real</td>
+<td>A late-campaign bet</td>
 </tr>
 <tr>
 <td>Wed, Feb 4, 2004</td>
 <td>Facebook launches</td>
 <td>Real</td>
+<td>Startup investment</td>
 </tr>
 </tbody>
 </table></div></div></section><section id="2003-tech-and-culture-reference"><h2><span class="num">04</span>2003 tech and culture reference<a class="lk noprint" href="#2003-tech-and-culture-reference" aria-label="Link to this section">#</a></h2><div class="body"><p>The biggest shock for future-born characters is everything 2003 doesn't have yet: no smartphones, no social media and no maps in your pocket. These gaps are great material for puzzles and comedy.</p>

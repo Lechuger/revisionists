@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Revisionists: Superpowers</title>
-<meta name="claude:search" content="Superpowers: a page of The Revisionists, a time-travel tabletop RPG campaign. How powers grow through four tiers, what wakes each one, and the full rules for every power players can have. Searchable reference with a contents sidebar and a dice roller.">
+<meta name="claude:search" content="Superpowers: a page of The Revisionists, a time-travel tabletop RPG campaign. How to build a super with archetypes, picks and Traits, and the full rules for every power players can have. Searchable reference with a contents sidebar and a dice roller.">
 <style>:root{--bg:#fafaf9;--panel:#ffffff;--text:#17181b;--muted:#6b6f76;--line:#e7e7e4;--soft:#f3f3f1;--accent:#3b5bdb;--accent-soft:#e9edff;--warn:#d6336c;--mark:#ffe58a;--markcur:#ffb84d;--radius:10px;--fs:16px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1012;--panel:#16181b;--text:#e9e9eb;--muted:#9a9ea6;--line:#272a2f;--soft:#1d2024;--accent:#8fa3ff;--accent-soft:#1f2643;--warn:#ff6b98;--mark:#6d5c10;--markcur:#a8640f;color-scheme:dark}}
@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -185,11 +188,11 @@ section>h2:hover .lk{opacity:1}
   <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html" selected>Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html">Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
-  <nav id="nav"><div class="grp"><a href="#how-powers-work"><span>How powers work</span><span class="n"></span></a><div class="subs"><a href="#how-powers-work-building-your-super">Building your super</a><a href="#how-powers-work-picks-and-tiers">Picks and tiers</a><a href="#how-powers-work-how-often">How often</a><a href="#how-powers-work-tier-0-dormant">Tier 0: Dormant</a><a href="#how-powers-work-numbers">Numbers</a><a href="#how-powers-work-archetypes">Archetypes</a><a href="#how-powers-work-traits">Traits</a><a href="#how-powers-work-power-origin">Power origin</a><a href="#how-powers-work-weakness-and-belief">Weakness and belief</a><a href="#how-powers-work-play-modes">Play modes</a><a href="#how-powers-work-who-gets-powers">Who gets powers</a></div></div><div class="grp"><a href="#power-registry"><span>Power registry</span><span class="n"></span></a></div><div class="grp"><a href="#armored"><span>Armored</span><span class="n"></span></a><div class="subs"><a href="#armored-tiers-in-detail">Tiers in detail</a><a href="#armored-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#super-strength"><span>Super strength</span><span class="n"></span></a><div class="subs"><a href="#super-strength-tiers-in-detail">Tiers in detail</a><a href="#super-strength-common-uses">Common uses</a><a href="#super-strength-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#flight"><span>Flight</span><span class="n"></span></a><div class="subs"><a href="#flight-tiers-in-detail">Tiers in detail</a><a href="#flight-common-uses">Common uses</a><a href="#flight-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#telekinesis"><span>Telekinesis</span><span class="n"></span></a><div class="subs"><a href="#telekinesis-tiers-in-detail">Tiers in detail</a><a href="#telekinesis-common-uses">Common uses</a><a href="#telekinesis-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#teleportation"><span>Teleportation</span><span class="n"></span></a><div class="subs"><a href="#teleportation-tiers-in-detail">Tiers in detail</a><a href="#teleportation-common-uses">Common uses</a><a href="#teleportation-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#invisibility"><span>Invisibility</span><span class="n"></span></a><div class="subs"><a href="#invisibility-tiers-in-detail">Tiers in detail</a><a href="#invisibility-common-uses">Common uses</a><a href="#invisibility-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#energy-blast"><span>Energy blast</span><span class="n"></span></a><div class="subs"><a href="#energy-blast-tiers-in-detail">Tiers in detail</a><a href="#energy-blast-common-uses">Common uses</a><a href="#energy-blast-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#elemental-control"><span>Elemental control</span><span class="n"></span></a><div class="subs"><a href="#elemental-control-tiers-in-detail">Tiers in detail</a><a href="#elemental-control-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#energy-control"><span>Energy control</span><span class="n"></span></a><div class="subs"><a href="#energy-control-tiers-in-detail">Tiers in detail</a><a href="#energy-control-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#telepathy"><span>Telepathy</span><span class="n"></span></a><div class="subs"><a href="#telepathy-tiers-in-detail">Tiers in detail</a><a href="#telepathy-common-uses">Common uses</a><a href="#telepathy-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#technopathy"><span>Technopathy</span><span class="n"></span></a><div class="subs"><a href="#technopathy-tiers-in-detail">Tiers in detail</a><a href="#technopathy-common-uses">Common uses</a><a href="#technopathy-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#shapeshifting"><span>Shapeshifting</span><span class="n"></span></a><div class="subs"><a href="#shapeshifting-tiers-in-detail">Tiers in detail</a><a href="#shapeshifting-common-uses">Common uses</a><a href="#shapeshifting-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#healing-factor"><span>Healing factor</span><span class="n"></span></a><div class="subs"><a href="#healing-factor-tiers-in-detail">Tiers in detail</a><a href="#healing-factor-regeneration-tier-3">Regeneration (Tier 3)</a><a href="#healing-factor-three-kinds-of-regeneration">Three kinds of regeneration</a><a href="#healing-factor-new-body-d6">New body (d6)</a><a href="#healing-factor-new-personality-d6">New personality (d6)</a><a href="#healing-factor-common-uses">Common uses</a><a href="#healing-factor-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#healing-touch"><span>Healing touch</span><span class="n"></span></a><div class="subs"><a href="#healing-touch-tiers-in-detail">Tiers in detail</a><a href="#healing-touch-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#immunity"><span>Immunity</span><span class="n"></span></a><div class="subs"><a href="#immunity-tiers-in-detail">Tiers in detail</a><a href="#immunity-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#phasing"><span>Phasing</span><span class="n"></span></a><div class="subs"><a href="#phasing-tiers-in-detail">Tiers in detail</a><a href="#phasing-common-uses">Common uses</a><a href="#phasing-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#duplication"><span>Duplication</span><span class="n"></span></a><div class="subs"><a href="#duplication-tiers-in-detail">Tiers in detail</a><a href="#duplication-common-uses">Common uses</a><a href="#duplication-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#precognition"><span>Precognition</span><span class="n"></span></a><div class="subs"><a href="#precognition-tiers-in-detail">Tiers in detail</a><a href="#precognition-common-uses">Common uses</a><a href="#precognition-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#force-fields"><span>Force fields</span><span class="n"></span></a><div class="subs"><a href="#force-fields-tiers-in-detail">Tiers in detail</a><a href="#force-fields-common-uses">Common uses</a><a href="#force-fields-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#gravity"><span>Gravity</span><span class="n"></span></a><div class="subs"><a href="#gravity-tiers-in-detail">Tiers in detail</a><a href="#gravity-common-uses">Common uses</a><a href="#gravity-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#luck-manipulation"><span>Luck manipulation</span><span class="n"></span></a><div class="subs"><a href="#luck-manipulation-tiers-in-detail">Tiers in detail</a><a href="#luck-manipulation-common-uses">Common uses</a><a href="#luck-manipulation-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#fusion"><span>Fusion</span><span class="n"></span></a><div class="subs"><a href="#fusion-tiers-in-detail">Tiers in detail</a><a href="#fusion-two-ways-to-fuse">Two ways to fuse</a><a href="#fusion-the-fused-being-tier-2">The fused being (Tier 2)</a><a href="#fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</a><a href="#fusion-looks-and-roleplay">Looks and roleplay</a><a href="#fusion-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#running-powers-in-play"><span>Running powers in play</span><span class="n"></span></a><div class="subs"><a href="#running-powers-in-play-ruling-creative-uses">Ruling creative uses</a><a href="#running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</a><a href="#running-powers-in-play-growth">Growth</a><a href="#running-powers-in-play-power-combos">Power combos</a></div></div></nav>
+  <nav id="nav"><div class="grp"><a href="#how-powers-work"><span>How powers work</span><span class="n"></span></a><div class="subs"><a href="#how-powers-work-building-your-super">Building your super</a><a href="#how-powers-work-picks-and-tiers">Picks and tiers</a><a href="#how-powers-work-how-often">How often</a><a href="#how-powers-work-awakening">Awakening</a><a href="#how-powers-work-numbers">Numbers</a><a href="#how-powers-work-archetypes">Archetypes</a><a href="#how-powers-work-traits">Traits</a><a href="#how-powers-work-power-origin">Power origin</a><a href="#how-powers-work-weakness-and-belief">Weakness and belief</a><a href="#how-powers-work-who-gets-powers">Who gets powers</a></div></div><div class="grp"><a href="#power-registry"><span>Power registry</span><span class="n"></span></a></div><div class="grp"><a href="#armored"><span>Armored</span><span class="n"></span></a><div class="subs"><a href="#armored-tiers-in-detail">Tiers in detail</a><a href="#armored-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#super-strength"><span>Super strength</span><span class="n"></span></a><div class="subs"><a href="#super-strength-tiers-in-detail">Tiers in detail</a><a href="#super-strength-common-uses">Common uses</a><a href="#super-strength-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#flight"><span>Flight</span><span class="n"></span></a><div class="subs"><a href="#flight-tiers-in-detail">Tiers in detail</a><a href="#flight-common-uses">Common uses</a><a href="#flight-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#telekinesis"><span>Telekinesis</span><span class="n"></span></a><div class="subs"><a href="#telekinesis-tiers-in-detail">Tiers in detail</a><a href="#telekinesis-common-uses">Common uses</a><a href="#telekinesis-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#teleportation"><span>Teleportation</span><span class="n"></span></a><div class="subs"><a href="#teleportation-tiers-in-detail">Tiers in detail</a><a href="#teleportation-common-uses">Common uses</a><a href="#teleportation-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#invisibility"><span>Invisibility</span><span class="n"></span></a><div class="subs"><a href="#invisibility-tiers-in-detail">Tiers in detail</a><a href="#invisibility-common-uses">Common uses</a><a href="#invisibility-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#energy-blast"><span>Energy blast</span><span class="n"></span></a><div class="subs"><a href="#energy-blast-tiers-in-detail">Tiers in detail</a><a href="#energy-blast-common-uses">Common uses</a><a href="#energy-blast-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#elemental-control"><span>Elemental control</span><span class="n"></span></a><div class="subs"><a href="#elemental-control-tiers-in-detail">Tiers in detail</a><a href="#elemental-control-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#energy-control"><span>Energy control</span><span class="n"></span></a><div class="subs"><a href="#energy-control-tiers-in-detail">Tiers in detail</a><a href="#energy-control-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#telepathy"><span>Telepathy</span><span class="n"></span></a><div class="subs"><a href="#telepathy-tiers-in-detail">Tiers in detail</a><a href="#telepathy-common-uses">Common uses</a><a href="#telepathy-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#technopathy"><span>Technopathy</span><span class="n"></span></a><div class="subs"><a href="#technopathy-tiers-in-detail">Tiers in detail</a><a href="#technopathy-common-uses">Common uses</a><a href="#technopathy-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#shapeshifting"><span>Shapeshifting</span><span class="n"></span></a><div class="subs"><a href="#shapeshifting-tiers-in-detail">Tiers in detail</a><a href="#shapeshifting-common-uses">Common uses</a><a href="#shapeshifting-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#healing-factor"><span>Healing factor</span><span class="n"></span></a><div class="subs"><a href="#healing-factor-tiers-in-detail">Tiers in detail</a><a href="#healing-factor-regeneration-tier-3">Regeneration (Tier 3)</a><a href="#healing-factor-three-kinds-of-regeneration">Three kinds of regeneration</a><a href="#healing-factor-new-body-d6">New body (d6)</a><a href="#healing-factor-new-personality-d6">New personality (d6)</a><a href="#healing-factor-common-uses">Common uses</a><a href="#healing-factor-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#healing-touch"><span>Healing touch</span><span class="n"></span></a><div class="subs"><a href="#healing-touch-tiers-in-detail">Tiers in detail</a><a href="#healing-touch-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#immunity"><span>Immunity</span><span class="n"></span></a><div class="subs"><a href="#immunity-tiers-in-detail">Tiers in detail</a><a href="#immunity-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#phasing"><span>Phasing</span><span class="n"></span></a><div class="subs"><a href="#phasing-tiers-in-detail">Tiers in detail</a><a href="#phasing-common-uses">Common uses</a><a href="#phasing-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#duplication"><span>Duplication</span><span class="n"></span></a><div class="subs"><a href="#duplication-tiers-in-detail">Tiers in detail</a><a href="#duplication-common-uses">Common uses</a><a href="#duplication-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#precognition"><span>Precognition</span><span class="n"></span></a><div class="subs"><a href="#precognition-tiers-in-detail">Tiers in detail</a><a href="#precognition-common-uses">Common uses</a><a href="#precognition-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#force-fields"><span>Force fields</span><span class="n"></span></a><div class="subs"><a href="#force-fields-tiers-in-detail">Tiers in detail</a><a href="#force-fields-common-uses">Common uses</a><a href="#force-fields-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#gravity"><span>Gravity</span><span class="n"></span></a><div class="subs"><a href="#gravity-tiers-in-detail">Tiers in detail</a><a href="#gravity-common-uses">Common uses</a><a href="#gravity-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#luck-manipulation"><span>Luck manipulation</span><span class="n"></span></a><div class="subs"><a href="#luck-manipulation-tiers-in-detail">Tiers in detail</a><a href="#luck-manipulation-common-uses">Common uses</a><a href="#luck-manipulation-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#fusion"><span>Fusion</span><span class="n"></span></a><div class="subs"><a href="#fusion-tiers-in-detail">Tiers in detail</a><a href="#fusion-two-ways-to-fuse">Two ways to fuse</a><a href="#fusion-the-fused-being-tier-2">The fused being (Tier 2)</a><a href="#fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</a><a href="#fusion-looks-and-roleplay">Looks and roleplay</a><a href="#fusion-weakness-and-look">Weakness and look</a></div></div><div class="grp"><a href="#running-powers-in-play"><span>Running powers in play</span><span class="n"></span></a><div class="subs"><a href="#running-powers-in-play-ruling-creative-uses">Ruling creative uses</a><a href="#running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</a></div></div></nav>
   <div class="tools noprint"><button class="btn" onclick="toggleTheme()" title="Light or dark">Theme</button><button class="btn" onclick="textSize(-1)" aria-label="Smaller text">A−</button><button class="btn" onclick="textSize(1)" aria-label="Larger text">A+</button><button class="btn" onclick="print()">Print</button><button class="btn" id="hapt" aria-pressed="true" title="Vibration on phones">Haptics</button></div>
 </aside>
 <main>
-  <div class="intro"><h2>The Revisionists: Superpowers</h2><p>How powers grow through four tiers, what wakes each one, and the full rules for every power players can have.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
+  <div class="intro"><h2>The Revisionists: Superpowers</h2><p>How to build a super with archetypes, picks and Traits, and the full rules for every power players can have.</p><div class="keys noprint">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> for the next match, <kbd>Esc</kbd> to clear.</div></div>
   <div id="content"><section id="how-powers-work"><h2><span class="num">01</span>How powers work<a class="lk noprint" href="#how-powers-work" aria-label="Link to this section">#</a></h2><div class="body"><p>Powers come from the jump. The cracked Orb dragged the party through raw time, and some of them came out changed. This page builds powers the way the Tiny Supers game does: you spend <strong>picks</strong> to buy powers and raise their tiers, or to buy smaller <strong>Traits</strong>, and every character has an <strong>archetype</strong>, a <strong>weakness</strong> and a <strong>belief</strong>. The numbers underneath are still 5e.</p>
 <h3 id="how-powers-work-building-your-super">Building your super</h3>
 <p>Make your 5e character first (class, background, ability scores), then build their super profile in five steps. The order doesn't matter much; it's an outline.</p>
@@ -202,7 +205,7 @@ section>h2:hover .lk{opacity:1}
 </ol>
 <h3 id="how-powers-work-picks-and-tiers">Picks and tiers</h3>
 <ul>
-<li><strong>Getting picks:</strong> 3 picks at level 1, and one more at levels 5, 11 and 17. Paragons get one extra pick, which must go on a power.</li>
+<li><strong>Getting picks:</strong> 3 picks at level 1, and one more at levels 5, 11 and 17. Paragons get one extra pick, which must go on a power. (This campaign starts at level 3, still with 3 picks.)</li>
 <li><strong>Buying a power:</strong> the first pick on a power gives you its Tier 1. A second pick on the same power gives Tier 2, and a third gives Tier 3. Each tier keeps everything from the tiers below it.</li>
 <li><strong>Level caps:</strong> a power can't go above Tier 1 before level 5, or above Tier 2 before level 11. You can hold a pick until you reach the level, or spend it on something else.</li>
 <li><strong>Swapping in a Trait:</strong> any pick can buy a Trait instead of a power. You can't take the same Trait twice.</li>
@@ -210,6 +213,7 @@ section>h2:hover .lk{opacity:1}
 <li><strong>Powers inside powers:</strong> some tiers give you another power at a tier (for example, "you gain Flight at Tier 1"). You have that effect without spending a pick on it. If you later buy that power yourself, your picks raise it from that tier.</li>
 <li><strong>Passive and Active:</strong> every power is tagged. A Passive power is always on. An Active power needs the action named in its tier (an action, unless it says a bonus action or reaction).</li>
 <li><strong>Retraining:</strong> when you gain a level, you can move one pick to something else, with the DM's OK.</li>
+<li><strong>Bigger games:</strong> for a one-shot or a louder game, the DM can give everyone 5 picks (or 8 for a cosmic finale). The character sheet has a box for extra picks from the DM.</li>
 </ul>
 <h3 id="how-powers-work-how-often">How often</h3>
 <div class="tw"><table>
@@ -222,8 +226,8 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>0: Dormant</td>
-<td>Never on purpose; only when its trigger happens</td>
+<td>Asleep</td>
+<td>Until its trigger first happens</td>
 <td>An instinct the character can't control</td>
 </tr>
 <tr>
@@ -243,20 +247,15 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<h3 id="how-powers-work-tier-0-dormant">Tier 0: Dormant</h3>
-<p>Every power starts dormant when a character first gains it, however many picks are spent on it. A dormant power can't be used on purpose; the character may not even know they have it. It only surges when its <strong>trigger</strong> happens (each power's trigger is in the registry), or when the character drops to 0 HP.</p>
-<ul>
-<li><strong>Surge:</strong> when the trigger happens, the DM calls for a Con save, DC 13. On a success, the power surges: the character gets one Tier 1 effect right away, lasting up to 1 minute. On a fail, nothing happens, except a flicker someone nearby might notice.</li>
-<li><strong>Cost:</strong> after a surge, the character takes 1 level of exhaustion.</li>
-<li><strong>Control:</strong> the player describes the surge, but the DM decides what it hits. Roll a d6: 1 = it also tears open a small anomaly (+1 Paradox), 2 to 3 = it works but goes wrong (wrong target, too strong, very public), 4 to 6 = it works as intended.</li>
-<li><strong>Awakening:</strong> after three surges, or at a story moment the DM chooses, the power awakens and every tier the character has paid for (and reached the level for) works from then on.</li>
-</ul>
+<h3 id="how-powers-work-awakening">Awakening</h3>
+<p>A new power is asleep until its <strong>trigger</strong> first happens in play (each power's trigger is in the registry below). DM, build every powered character's trigger into session 1 or 2 so it actually happens.</p>
+<p>That first time, the power simply fires. The character uses its Tier 1 effect right away, for free; the player describes it, and the DM decides what it hits. From then on the power is awake, and every tier the character has paid for (and reached the level for) works. If you like drama, the DM can make that first surge public or a little too strong (+1 Heat). A power gained mid-campaign, from a Fracture, a sealed anomaly or the Orb's spark, awakens the same way.</p>
 <h3 id="how-powers-work-numbers">Numbers</h3>
 <ul>
 <li><strong>Power ability:</strong> when a character gains a power, the player chooses which ability fuels it: Constitution, Intelligence, Wisdom or Charisma.</li>
 <li><strong>Power save DC:</strong> when a power forces a save, the DC is 8 + the character's proficiency bonus + their power ability modifier.</li>
 <li><strong>Power attack:</strong> when a power makes an attack, roll a d20 + proficiency bonus + power ability modifier.</li>
-<li><strong>Pushing it:</strong> once a character has used up a Tier 2 effect's uses, they can still force one more. They take 1 level of exhaustion and roll a d20, and on a 1 to 5 an anomaly erupts nearby.</li>
+<li><strong>Exhaustion:</strong> the Overdrive and some other effects cost levels of exhaustion. This campaign uses the 2014 exhaustion table (see <em>Core rules</em>, New conditions).</li>
 </ul>
 <h3 id="how-powers-work-archetypes">Archetypes</h3>
 <p>Every character picks one archetype, powered or not. The extra HP is added to the HP maximum and grows as proficiency bonus grows.</p>
@@ -292,7 +291,7 @@ section>h2:hover .lk{opacity:1}
 <td>Gadgeteer</td>
 <td>+1 × proficiency bonus</td>
 <td>Brilliant and a bit odd, with a tool for every problem.</td>
-<td><strong>Inventor:</strong> At the end of a long rest, you can build one gadget that copies the Tier 1 effect of any power for one use. You can have at most three gadgets at once, and it takes a day to build each one.</td>
+<td><strong>Inventor:</strong> At the end of each long rest, you can build one gadget that copies the Tier 1 effect of any power for one use. You can have at most three of these gadgets at once. You also build the gadgets in Gear and tech in half the time, and you have advantage on the check.</td>
 </tr>
 <tr>
 <td>Expert</td>
@@ -315,7 +314,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="how-powers-work-traits">Traits</h3>
-<p>Traits are smaller than powers: a knack, a skill honed past normal, a quirk that pays off. Anyone can take them, and a character without powers spends all their picks on them.</p>
+<p>Traits are smaller than powers: a knack, a skill honed past normal, a quirk that pays off. Anyone can take them, and a character without powers spends all their picks on them. A Trait never stacks with a power that does the same thing.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -462,7 +461,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Wealthy</td>
-<td>Once per session, when you want to buy something that costs $500 or less, make a Cha check with advantage (DC set by the DM). On a success you have the money. Don't use it to skip the mission's money problems.</td>
+<td>Once per session, when you want to buy something that costs $500 or less, make a Cha check with advantage (DC set by the DM). On a success you have the money, and it doesn't come out of the Mission Fund. Don't use it to skip the mission's money problems.</td>
 </tr>
 </tbody>
 </table></div>
@@ -478,7 +477,7 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Chrono-touched</td>
+<td>Raw time</td>
 <td>The jump through raw time left the power in you.</td>
 <td>Once per long rest, advantage on a check about time, anomalies or the Orb.</td>
 </tr>
@@ -509,55 +508,22 @@ section>h2:hover .lk{opacity:1}
 <li><strong>Weakness:</strong> take the weakness listed for one of your powers, or invent your own with the DM's OK (something that comes up in play, not something that never will). Characters without powers pick a personal weakness: an old injury, a debt, a phobia. When your weakness causes you real trouble in a session, the DM gives you Inspiration.</li>
 <li><strong>Belief:</strong> one sentence your character acts on, like "Nobody gets left behind," "Money fixes everything" or "Hit first." When you follow your belief at a real cost, the DM gives you Inspiration. You can change it later with the DM's OK.</li>
 </ul>
-<h3 id="how-powers-work-play-modes">Play modes</h3>
-<p>The DM picks a mode for the table. Standard is the default for this campaign.</p>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>Picks at level 1</th>
-<th>What it feels like</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Street level</td>
-<td>3</td>
-<td>At most one power; every other pick is a Trait. Subtle, grounded play.</td>
-</tr>
-<tr>
-<td>Standard</td>
-<td>3</td>
-<td>The default for this campaign. A city-sized team.</td>
-</tr>
-<tr>
-<td>Super team</td>
-<td>5</td>
-<td>Five picks each. Bigger, louder heroes.</td>
-</tr>
-<tr>
-<td>Cosmic</td>
-<td>8</td>
-<td>Eight picks each. For a one-shot or the final act.</td>
-</tr>
-</tbody>
-</table></div>
 <h3 id="how-powers-work-who-gets-powers">Who gets powers</h3>
 <ul>
-<li>Only Chrono-touched characters can spend picks on powers. At character creation, no more than one player in three should start with powers. That's the DM's call, or roll a d6 for each character at the end of session 1, and on a 6 they have a power (they can then move picks from Traits to a power).</li>
+<li>Characters with powers are called <strong>Chrono-touched</strong>, whatever the origin of the power. The DM decides who is, and no more than one player in three should start that way. Or the DM can roll a d6 for each character at the end of session 1: on a 6, they're Chrono-touched and can move picks from Traits to a power.</li>
 <li>Everyone else spends their picks on Traits and can take any archetype except Paragon.</li>
 <li>A Chrono-touched Sorcerer gets one extra pick, which must go on a power.</li>
 <li>Later in the campaign, a character can become Chrono-touched by surviving a Fracture, or by spending a long rest inside a sealed anomaly and passing a DC 15 Con save. If they fail that save, they take 1 level of exhaustion and gain nothing. On a success, they can move one pick from a Trait to a power.</li>
 <li>Powers can be gained but never removed. The Orb doesn't give refunds.</li>
 </ul>
-<p>The character sheet counts picks, works out DCs and attacks, and shows which tiers are switched on.</p></div></section><section id="power-registry"><h2><span class="num">02</span>Power registry<a class="lk noprint" href="#power-registry" aria-label="Link to this section">#</a></h2><div class="body"><p>Twenty-two powers are available to player characters, and the DM may keep others in reserve (Speedster, Rewind and Time energy stay DM-only). The trigger is what wakes a dormant power. The weakness is a suggestion; a character only has one weakness, chosen at creation.</p>
+<p>The character sheet counts picks, works out DCs and attacks, and shows which tiers you've bought.</p></div></section><section id="power-registry"><h2><span class="num">02</span>Power registry<a class="lk noprint" href="#power-registry" aria-label="Link to this section">#</a></h2><div class="body"><p>Twenty-two powers are available to player characters. The DM keeps three more in reserve (Speedster, Rewind and Time energy), which never appear on this list. The trigger is what first wakes a power. The weakness is a suggestion; a character only has one weakness, chosen at creation.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Power</th>
 <th>Type</th>
 <th>Choices</th>
-<th>Tier 0 trigger</th>
+<th>Trigger</th>
 <th>Main check</th>
 <th>Suggested weakness</th>
 </tr>
@@ -609,7 +575,7 @@ section>h2:hover .lk{opacity:1}
 <td>–</td>
 <td>You're hiding from someone who means to kill you.</td>
 <td>Dex (Stealth)</td>
-<td>Cameras don't see you either. You can't get a working ID photo, and the Rook's best gear is useless on you.</td>
+<td>Cameras don't see you either. You can't get a working ID photo, and E-Corp's visors and scanners can't lock on to you, even to help you.</td>
 </tr>
 <tr>
 <td>Energy blast</td>
@@ -681,7 +647,7 @@ section>h2:hover .lk{opacity:1}
 <td>Pick from a list</td>
 <td>Something that should kill you outright doesn't: gas, a fall into ice water, a fire.</td>
 <td>Con saves</td>
-<td>Doctors can't read you. Medicine and Medicine checks on you have disadvantage, and E-Corp would love a blood sample.</td>
+<td>Doctors can't read you. Wis (Medicine) checks to treat you have disadvantage, healing from medicine works at half strength, and E-Corp would love a blood sample.</td>
 </tr>
 <tr>
 <td>Phasing</td>
@@ -744,7 +710,8 @@ section>h2:hover .lk{opacity:1}
 <h3 id="armored-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> A weapon hit would drop you below half your HP.</li>
+<li><strong>Trigger (wakes it up):</strong> A weapon hit would drop you below half your HP.</li>
+<li><strong>Main check:</strong> Con saves</li>
 <li><strong>Tier 1.</strong> Your skin or suit turns blows. When you aren't wearing armor, your AC is 13 + your Dex modifier. Bludgeoning, piercing and slashing damage you take is reduced by 2, but never below 1.</li>
 <li><strong>Tier 2.</strong> The reduction rises to your proficiency bonus + 1 and now works on every damage type except psychic. It can now reduce damage to 0.</li>
 <li><strong>Tier 3.</strong> Your hit point maximum rises by 2 for every level you have, and you have resistance to bludgeoning, piercing and slashing damage. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you're immune to bludgeoning, piercing and slashing damage, and nothing can knock you prone, push you or grapple you against your will.</li>
@@ -755,7 +722,8 @@ section>h2:hover .lk{opacity:1}
 <h3 id="super-strength-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Someone you care about is pinned, crushed or trapped.</li>
+<li><strong>Trigger (wakes it up):</strong> Someone you care about is pinned, crushed or trapped.</li>
+<li><strong>Main check:</strong> Str (Athletics)</li>
 <li><strong>Tier 1.</strong> You have advantage on Strength checks, and your carrying, pushing and lifting capacity is four times normal. Your unarmed strikes deal 1d8 + your Str modifier bludgeoning damage. Wooden doors break with no roll, and steel doors take DC 15 instead of 18.</li>
 <li><strong>Tier 2.</strong> Your unarmed strikes now deal 1d10. As an action, you can lift a Large object within 5 ft (a car, a dumpster, a vending machine) and hurl it, proficiency bonus times per long rest. Either every creature in a 30-ft line, 5 ft wide, makes a Dex save (4d10 bludgeoning, half on a success), or you make a power attack against one creature within 60 ft (4d10 on a hit).</li>
 <li><strong>Tier 3.</strong> You also gain Armored at Tier 1, and you count as Huge for carrying and lifting. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute your Strength becomes 25 and your melee and thrown attacks deal an extra 2d10 bludgeoning. Once in that minute, as an action, you stomp: every creature within 30 ft makes a Str save, taking 8d10 thunder and falling prone on a fail, or half and staying up on a success. Structures take double damage, and windows within 100 ft shatter.</li>
@@ -771,33 +739,30 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Lifting the end of a car off someone</td>
-<td>Str (Athletics) DC 15, with advantage</td>
+<td>Str (Athletics) DC 15, with advantage from Tier 1; no roll at Tier 3</td>
 </tr>
 <tr>
 <td>Tearing off a car door as a shield</td>
-<td>Action, Str DC 13; it gives half cover (+2 AC) and breaks after 20 damage</td>
-</tr>
-<tr>
-<td>Grappling</td>
-<td>Advantage, and you can grapple Large creatures</td>
+<td>Action, Str DC 13 with advantage; it gives half cover (+2 AC) and breaks after 20 damage</td>
 </tr>
 <tr>
 <td>Holding a closing elevator door or gate</td>
-<td>Str DC 15 each round</td>
+<td>Str DC 15 each round, with advantage</td>
 </tr>
 <tr>
 <td>Throwing a person</td>
-<td>Grappled creature, 20 ft, 2d6 bludgeoning to it and anything it hits</td>
+<td>A creature you're grappling flies up to 20 ft: 2d6 bludgeoning to it and to anything it hits. Hurling cars and dumpsters is Tier 2</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="super-strength-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>The character breaks fragile things by accident. Under stress, handling anything delicate (a phone, a handshake, a door handle) takes Dex (Sleight of Hand) DC 10 or it breaks. Players choose the look: veins that glow, skin that hardens like stone, or nothing visible at all.</p></div></section><section id="flight"><h2><span class="num">05</span>Flight<a class="lk noprint" href="#flight" aria-label="Link to this section">#</a></h2><div class="body"><p>The character can leave the ground. At first it's hops and glides; at full strength they break the sound barrier. Flying in 2003 means being seen, so it's best used at night, indoors or in an emergency.</p>
+<p>Suggested weakness: You break fragile things. Under stress, handling anything delicate takes a DC 10 Dex (Sleight of Hand) check or it breaks.</p>
+<p>Players choose the look: veins that glow, skin that hardens like stone, or nothing visible at all.</p></div></section><section id="flight"><h2><span class="num">05</span>Flight<a class="lk noprint" href="#flight" aria-label="Link to this section">#</a></h2><div class="body"><p>The character can leave the ground. At first it's hops and glides from roof to roof; at full strength they break the sound barrier. Flying in 2003 means being seen, so it's best used at night, indoors or in an emergency.</p>
 <h3 id="flight-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You fall 20 ft or more.</li>
+<li><strong>Trigger (wakes it up):</strong> You fall 20 ft or more.</li>
+<li><strong>Main check:</strong> Dex (Acrobatics)</li>
 <li><strong>Tier 1.</strong> You have a fly speed equal to your walking speed, but you must end each turn on the ground or another surface, or fall. You can't carry more than 50 lb while flying.</li>
 <li><strong>Tier 2.</strong> Your fly speed becomes 60 ft. You can hover, stay up as long as you like and carry one Medium creature. When you fly at least 20 ft straight toward a creature and hit it with a melee attack on the same turn, the hit deals an extra 1d8 damage.</li>
 <li><strong>Tier 3.</strong> Your fly speed becomes 120 ft, you can Dash as a bonus action while flying, and attacks against you have disadvantage on any turn you flew at least 60 ft. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): you make a supersonic dive: fly up to 300 ft in a straight line and slam down, and every creature within 20 ft of where you land makes a Dex save, taking 10d10 thunder on a fail or half on a success. The boom is heard across the district.</li>
@@ -813,29 +778,30 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Catching a falling ally</td>
-<td>Reaction, only while Tier 2 is active; Dex (Acrobatics) DC 13</td>
+<td>Tier 2 or higher (Tier 1 can't carry a person): a reaction and a Dex (Acrobatics) DC 13 check</td>
 </tr>
 <tr>
 <td>Flying in wind, rain or near power lines</td>
-<td>Dex (Acrobatics) DC 13 each minute; fail = drop 20 ft</td>
+<td>Dex (Acrobatics) DC 13 each minute; on a fail you drop 20 ft</td>
 </tr>
 <tr>
 <td>Escaping a rooftop</td>
-<td>Tier 2</td>
+<td>Tier 1 glides to the next roof; Tier 2 can carry one ally away</td>
 </tr>
 <tr>
 <td>Being seen</td>
-<td>Anyone outside looks up on a d6 roll of 1 to 3 in daylight (+1 Heat)</td>
+<td>Flying in daylight is a power used in public (see Being seen, on the Money, heists and downtime page)</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="flight-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Flying throws off the character's balance on the ground, so they have disadvantage on saves against being knocked prone whenever they aren't flying. The player chooses how it looks: a heat shimmer under their feet, dust swirling around them, or nothing visible at all.</p></div></section><section id="telekinesis"><h2><span class="num">06</span>Telekinesis<a class="lk noprint" href="#telekinesis" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves things with their mind. Early on it's light objects at a distance; at full strength it lifts cars and holds people in the air.</p>
+<p>Suggested weakness: Your balance on the ground is poor: you have disadvantage on saves against being knocked prone while you aren't flying.</p>
+<p>The player chooses how it looks: a heat shimmer under their feet, dust swirling around them, or nothing visible at all.</p></div></section><section id="telekinesis"><h2><span class="num">06</span>Telekinesis<a class="lk noprint" href="#telekinesis" aria-label="Link to this section">#</a></h2><div class="body"><p>The character moves things with their mind. Early on it's light objects at a distance; at full strength it lifts cars and holds people in the air.</p>
 <h3 id="telekinesis-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Something is about to hit you or an ally.</li>
+<li><strong>Trigger (wakes it up):</strong> Something is about to hit you or an ally.</li>
+<li><strong>Main check:</strong> Power save DC vs Str</li>
 <li><strong>Tier 1.</strong> As an action, you can move an object of up to 30 lb that you can see within 60 ft, the way the Mage Hand spell does, without needing hands.</li>
 <li><strong>Tier 2.</strong> As an action, you can grab a creature you can see within 60 ft: it makes a Str save, and on a fail you push it 15 ft in any direction or knock it prone. Or you can hurl an object of up to 500 lb with a power attack against a creature within 60 ft, dealing 2d8 bludgeoning on a hit.</li>
 <li><strong>Tier 3.</strong> You can lift up to 2,000 lb, and you gain Flight at Tier 1 by lifting yourself. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you can hold up to three creatures or 2,000 lb of objects in the air at once (Str save to resist). As an action, you can hurl what you hold up to 60 ft, and each creature hit makes a Dex save, taking 10d6 bludgeoning on a fail or half on a success.</li>
@@ -851,33 +817,34 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Picking a lock from across the room</td>
-<td>Thieves' tools check with disadvantage</td>
+<td>Tier 1, with a thieves' tools check at disadvantage</td>
 </tr>
 <tr>
-<td>Grabbing a gun off a table at 60 ft</td>
-<td>Tier 1, no roll if no one holds it</td>
+<td>Grabbing an unheld gun at 60 ft</td>
+<td>Tier 1, no roll</td>
 </tr>
 <tr>
-<td>Pulling a gun from someone's hand</td>
-<td>Tier 2</td>
+<td>Pulling a gun from a hand</td>
+<td>Tier 2 grab: Str save, and on a fail it drops the gun</td>
 </tr>
 <tr>
 <td>Catching a bullet</td>
-<td>Only the Tier 0 surge</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Holding a door shut</td>
-<td>Tier 1 counts as a Str 14 creature pushing</td>
+<td>Tier 2: whoever pushes makes a Str save against your power DC</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="telekinesis-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Using the power strains the body: every Tier 2 use gives the character a nosebleed and costs them 1 HP. It might look like a ripple in the air, a low hum, or objects outlined in faint light.</p></div></section><section id="teleportation"><h2><span class="num">07</span>Teleportation<a class="lk noprint" href="#teleportation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character steps through space: short blinks at first, then across buildings with allies in tow. It's the best escape power in the game, so it's limited by sight and by what the character knows.</p>
+<p>Suggested weakness: Nosebleeds. Each time you use your Tier 2 or Tier 3 effect, you take 1 damage that can't be reduced.</p>
+<p>It might look like a ripple in the air, a low hum, or objects outlined in faint light.</p></div></section><section id="teleportation"><h2><span class="num">07</span>Teleportation<a class="lk noprint" href="#teleportation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character steps through space: short blinks at first, then across buildings with allies in tow. It's the best escape power in the game, so it's limited by sight and by what the character knows.</p>
 <h3 id="teleportation-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You're trapped with no way out and in mortal danger.</li>
+<li><strong>Trigger (wakes it up):</strong> You're trapped with no way out and in mortal danger.</li>
+<li><strong>Main check:</strong> Int (Investigation) to land unseen</li>
 <li><strong>Tier 1.</strong> As a bonus action, you teleport up to 10 ft to a spot you can see.</li>
 <li><strong>Tier 2.</strong> Your bonus-action teleport now reaches 30 ft. Proficiency bonus times per long rest, you can bring one willing creature you're touching along with you.</li>
 <li><strong>Tier 3.</strong> Your teleport reaches 60 ft. As an action, proficiency bonus times per long rest, you can teleport yourself and one other creature to any place you've been within 1 mile. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): teleport yourself and up to 8 willing creatures to anywhere you've been in this era, or for 1 minute teleport 60 ft as a bonus action on every turn and bring one ally each time.</li>
@@ -896,12 +863,12 @@ section>h2:hover .lk{opacity:1}
 <td>Int (Investigation) DC 13 to pick a spot no one is watching</td>
 </tr>
 <tr>
-<td>Into a locked room never seen</td>
-<td>Not possible: even the Tier 3 long jump only reaches places you have visited</td>
+<td>Into a locked room you've never seen</td>
+<td>Not possible: Tiers 1 and 2 need a spot you can see, and the Tier 3 long jump only reaches places you've been</td>
 </tr>
 <tr>
 <td>Behind an enemy to attack</td>
-<td>Tier 1, but the drawback gives that first attack disadvantage</td>
+<td>A bonus-action teleport, then attack. If you took the dizzy weakness, that attack has disadvantage</td>
 </tr>
 <tr>
 <td>Carrying stolen goods</td>
@@ -910,13 +877,14 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="teleportation-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>After any teleport, the character arrives slightly out of sync, so their first attack has disadvantage. A teleport might come with a pop of air, a smell of ozone, or a few seconds of static on nearby radios.</p></div></section><section id="invisibility"><h2><span class="num">08</span>Invisibility<a class="lk noprint" href="#invisibility" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends light around themselves. It starts as a talent for vanishing into shadow and grows into full invisibility that holds even mid-fight.</p>
+<p>Suggested weakness: Jumping leaves you dizzy: your first attack after a teleport has disadvantage.</p>
+<p>A teleport might come with a pop of air, a smell of ozone, or a few seconds of static on nearby radios.</p></div></section><section id="invisibility"><h2><span class="num">08</span>Invisibility<a class="lk noprint" href="#invisibility" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends light around themselves. It starts as a few seconds of vanishing at a time and grows into invisibility that holds even mid-fight.</p>
 <h3 id="invisibility-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You're hiding from someone who means to kill you.</li>
-<li><strong>Tier 1.</strong> As an action, you turn invisible until the start of your next turn. You can keep it going by using your action again each turn. Rolls to find you have disadvantage. If you attack while invisible, the attack has advantage and then you reappear.</li>
+<li><strong>Trigger (wakes it up):</strong> You're hiding from someone who means to kill you.</li>
+<li><strong>Main check:</strong> Dex (Stealth)</li>
+<li><strong>Tier 1.</strong> As an action, you turn invisible until the end of your next turn. You can keep it going by using your action again on that turn. Rolls to find you have disadvantage. If you attack while invisible, the attack has advantage and then you reappear.</li>
 <li><strong>Tier 2.</strong> You can now turn invisible as a bonus action. Proficiency bonus times per long rest, you can touch a willing person or an object and make it invisible too, for up to 1 minute (concentration).</li>
 <li><strong>Tier 3.</strong> Once on each of your turns, you can turn invisible without using an action, and attacking doesn't end it until the end of that turn. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): you and up to 6 allies are invisible for 10 minutes, even while attacking, and cameras and sensors can't detect any of you.</li>
 </ul>
@@ -939,11 +907,11 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Rain, snow, flour, paint</td>
-<td>Outlines you; you lose the benefit until you're clean</td>
+<td>They outline you, and you lose the benefit until you're clean</td>
 </tr>
 <tr>
 <td>Footprints and doors</td>
-<td>Perception DC 13 to notice a door opening by itself</td>
+<td>Wis (Perception) DC 13 to notice a door opening by itself</td>
 </tr>
 <tr>
 <td>Being grabbed</td>
@@ -952,12 +920,13 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="invisibility-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Cameras never record the character, even when they're visible. ID photos come out blank and security tapes show empty space, which can raise more questions than it answers. Look: a shimmer like heat haze for a moment as they fade.</p></div></section><section id="energy-blast"><h2><span class="num">09</span>Energy blast<a class="lk noprint" href="#energy-blast" aria-label="Link to this section">#</a></h2><div class="body"><p>The character throws raw energy. When the power is gained, the player picks its type: fire, cold, lightning or radiant. It's the simplest attack power and the loudest one.</p>
+<p>Suggested weakness: Cameras don't see you either. You can't get a working ID photo, and E-Corp's visors and scanners can't lock on to you, even to help you.</p>
+<p>The air shimmers like heat haze for a moment as the character fades.</p></div></section><section id="energy-blast"><h2><span class="num">09</span>Energy blast<a class="lk noprint" href="#energy-blast" aria-label="Link to this section">#</a></h2><div class="body"><p>The character throws raw energy. The bolt is force unless the player picks another type (fire, cold, lightning, radiant or anything that fits) when the power is gained. It's the simplest attack power and the loudest one.</p>
 <h3 id="energy-blast-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You take damage while already below half your HP.</li>
+<li><strong>Trigger (wakes it up):</strong> You take damage while already below half your HP.</li>
+<li><strong>Main check:</strong> Power attack or save</li>
 <li><strong>Tier 1.</strong> As an action, you fire a bolt at a creature within 120 ft with a power attack. On a hit it deals 1d10 force (or another type you choose when you gain the power). It never needs reloading, and it gains a die at levels 5, 11 and 17, like a cantrip.</li>
 <li><strong>Tier 2.</strong> You add your power ability modifier to the blast's damage. Proficiency bonus times per long rest, you can fire a Scorching Ray or Lightning Bolt instead (cast as a 3rd-level spell).</li>
 <li><strong>Tier 3.</strong> Your blast is always aimed: it ignores half and three-quarters cover and scores a critical hit on a 19 or 20. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): Chain Lightning (10d8 to up to four targets), or a blast that explodes in a 40-ft radius up to 150 ft away (Dex save, 12d6).</li>
@@ -972,7 +941,7 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Burning or shocking through a lock</td>
+<td>Blasting through a lock</td>
 <td>Tier 1 at the lock: AC 15, 10 HP</td>
 </tr>
 <tr>
@@ -985,38 +954,39 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Stun instead of kill</td>
-<td>Lightning only: drop a creature at 0 HP to unconscious instead of dying</td>
+<td>When a blast drops a creature to 0 HP, you can knock it out instead of killing it</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="energy-blast-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>On a natural 1 with any energy blast, every electronic device within 10 ft fries, including the party's phones, and one energy cell within 10 ft loses half its charge. The look is the player's choice: flames along the arms, frost on the breath, crackling fingers.</p></div></section><section id="elemental-control"><h2><span class="num">10</span>Elemental control<a class="lk noprint" href="#elemental-control" aria-label="Link to this section">#</a></h2><div class="body"><p>The character commands one of the four elements: air, earth, fire or water. Each element grows differently, and a character can learn more than one.</p>
+<p>Suggested weakness: Your blasts fry nearby electronics. On a natural 1, every phone and device within 10 ft dies.</p>
+<p>The look is the player's choice: flames along the arms, frost on the breath, crackling fingers or a plain white glare.</p></div></section><section id="elemental-control"><h2><span class="num">10</span>Elemental control<a class="lk noprint" href="#elemental-control" aria-label="Link to this section">#</a></h2><div class="body"><p>The character commands one of the four elements: air, earth, fire or water. Each element grows differently, and a character can learn more than one.</p>
 <h3 id="elemental-control-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Your element surrounds you in danger: fire, deep water, a collapse or a storm.</li>
+<li><strong>Trigger (wakes it up):</strong> Your element surrounds you in danger: fire, deep water, a collapse or a storm.</li>
+<li><strong>Main check:</strong> Power save DC</li>
 <li><strong>Choices:</strong> Choose one element: Air, Earth, Fire or Water. To control a second element, spend another pick on this power and start that element at Tier 1.</li>
 </ul>
-<p><strong>Air</strong></p>
+<h4>Air</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you take the Dodge action, and up to two allies within 30 ft gain its benefit until your next turn.</li>
 <li><strong>Tier 2.</strong> Ranged attacks against you have disadvantage, and you gain Flight at Tier 1 by riding the wind.</li>
 <li><strong>Tier 3.</strong> As an action, you throw a tornado at a creature within 60 ft. It makes a Str save with disadvantage, and on a fail it's hurled 30 ft and knocked prone, taking 4d8 bludgeoning if it hits something solid. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you control a 60-ft-tall whirlwind (as the 7th-level Whirlwind spell).</li>
 </ul>
-<p><strong>Earth</strong></p>
+<h4>Earth</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you make the ground buckle: up to three creatures within 30 ft make a Dex save or fall prone.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, as an action, you pull armor out of the ground: for 1 hour your AC is at least 17 and you gain temporary HP equal to twice your level.</li>
 <li><strong>Tier 3.</strong> You gain Energy blast at Tier 2 (thrown rock), and your earth armor gives temporary HP equal to three times your level. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): you split the ground in a 30-ft radius you can see: each creature makes a Dex save, taking 10d8 bludgeoning and falling prone on a fail, or half on a success, and the area becomes difficult terrain.</li>
 </ul>
-<p><strong>Fire</strong></p>
+<h4>Fire</h4>
 <ul>
 <li><strong>Tier 1.</strong> You can make fire flare or die down within 60 ft; any fire you see goes out within 1d6 rounds if you wish it. You also have Energy blast at Tier 1, as fire.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, as a bonus action, you wrap yourself in flame for 10 minutes: creatures that hit you in melee take 2d8 fire, and you gain Flight at Tier 1 while the flames last.</li>
 <li><strong>Tier 3.</strong> You gain Energy blast at Tier 2 and Flight at Tier 2, and you can wrap yourself in flame whenever you like. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): ten 10-ft cubes of fire erupt where you choose within 150 ft: Dex save, 7d10 fire, half on a success.</li>
 </ul>
-<p><strong>Water</strong></p>
+<h4>Water</h4>
 <ul>
 <li><strong>Tier 1.</strong> You can breathe underwater and swim at your walking speed. As an action, you fire a jet of water at a creature within 60 ft with a power attack (1d10 bludgeoning). You can't do this more than once a turn.</li>
 <li><strong>Tier 2.</strong> You have a swim speed of 60 ft, and underwater you can take the Dash action as a bonus action.</li>
@@ -1028,28 +998,29 @@ section>h2:hover .lk{opacity:1}
 <h3 id="energy-control-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Raw energy hits you or someone next to you: a live wire, a blast, a blinding light.</li>
+<li><strong>Trigger (wakes it up):</strong> Raw energy hits you or someone next to you: a live wire, a blast, a blinding light.</li>
+<li><strong>Main check:</strong> Power save DC or Con saves</li>
 <li><strong>Choices:</strong> Choose one kind of energy: Absorption, Darkness, Electricity or Light. To add a second kind, spend another pick and start it at Tier 1. Time energy exists, but it's DM-only, like Rewind.</li>
 </ul>
-<p><strong>Absorption</strong></p>
+<h4>Absorption</h4>
 <ul>
 <li><strong>Tier 1.</strong> Choose one damage type: fire, cold, lightning, thunder, radiant or force. When that type would hurt you, you can use your reaction to make a Con save (DC 10 or half the damage, whichever is higher). On a success you take no damage and regain HP equal to your proficiency bonus.</li>
 <li><strong>Tier 2.</strong> Choose a second damage type. You can absorb twice per round (no reaction needed for the second). Each success also gives one of these until your next turn: +1d8 on your next hit, or +10 ft speed.</li>
 <li><strong>Tier 3.</strong> Choose a third damage type, and you can absorb three times per round. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you're immune to your chosen types, and as an action you can release what you've stored in a 60-ft cone: Dex save, 10d10 of one chosen type, half on a success.</li>
 </ul>
-<p><strong>Darkness</strong></p>
+<h4>Darkness</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you fill a 10-ft radius you can see within 60 ft with darkness for 1 minute (concentration). Creatures inside have disadvantage on attacks, but you can see through it.</li>
 <li><strong>Tier 2.</strong> You gain Teleportation at Tier 1, but only from one patch of dim light or darkness to another, and it reaches 60 ft.</li>
 <li><strong>Tier 3.</strong> As an action, you can become shadow until you choose to stop: you move through solid objects and have resistance to all damage except radiant and psychic, but you can't touch or attack anything. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): darkness fills a 60-ft radius for 10 minutes. Enemies inside are blinded unless they pass a Con save at the start of each of their turns, and you and allies you choose see normally.</li>
 </ul>
-<p><strong>Electricity</strong></p>
+<h4>Electricity</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you touch a creature and shock it: a power attack that deals 1d8 + your power ability modifier lightning. If it's touching metal or water, one other creature touching the same metal or water takes the same damage.</li>
 <li><strong>Tier 2.</strong> You gain Energy blast at Tier 1, as lightning. Proficiency bonus times per long rest, you can fire a Lightning Bolt instead (3rd level).</li>
 <li><strong>Tier 3.</strong> You can turn your body to lightning: you gain Energy blast at Tier 2, and Teleportation at Tier 1 that travels along power lines up to 1 mile. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): Chain Lightning (10d8 to up to four targets).</li>
 </ul>
-<p><strong>Light</strong></p>
+<h4>Light</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you flash. Every creature within 30 ft that can see you makes a Con save; on a fail, its next attack or sight-based check has disadvantage.</li>
 <li><strong>Tier 2.</strong> You gain Energy blast at Tier 1, as radiant light, and you add your power ability modifier to its damage.</li>
@@ -1057,11 +1028,12 @@ section>h2:hover .lk{opacity:1}
 </ul>
 <h3 id="energy-control-weakness-and-look">Weakness and look</h3>
 <p>Suggested weakness: Your body holds a charge. Phones die in your hand, lights flicker when you pass, and E-Corp scanners read you at twice the range.</p>
-<p>Absorption makes you glow the color of what you took in; darkness bleeds off you like smoke; electricity crackles in your hair; light shows through your skin.</p></div></section><section id="telepathy"><h2><span class="num">12</span>Telepathy<a class="lk noprint" href="#telepathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character hears minds. At first only by touch; later across a room; at full strength, they can take someone over for a minute. It's the best interrogation power, and the most invasive.</p>
+<p>Absorption makes you glow the color of what you took in; darkness bleeds off you like smoke; electricity crackles in your hair; light shows through your skin.</p></div></section><section id="telepathy"><h2><span class="num">12</span>Telepathy<a class="lk noprint" href="#telepathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character hears minds. At first it's one person's surface thoughts from across a room; later it's several minds at once, and at full strength they can take someone over for an hour. It's the best interrogation power, and the most invasive.</p>
 <h3 id="telepathy-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Someone within 30 ft is terrified, or lying about life and death.</li>
+<li><strong>Trigger (wakes it up):</strong> Someone within 30 ft is terrified, or lying about life and death.</li>
+<li><strong>Main check:</strong> Power save DC vs Wis</li>
 <li><strong>Tier 1.</strong> As an action, you read the surface thoughts of one creature within 30 ft (Wis save if it's unwilling). You have advantage on your next check or attack involving it.</li>
 <li><strong>Tier 2.</strong> Until the end of your next turn after a read, the creature you read has disadvantage on attacks against you. Proficiency bonus times per long rest, you can cast Detect Thoughts or Suggestion instead.</li>
 <li><strong>Tier 3.</strong> A single read can now cover up to three creatures. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): dominate one person for 1 hour, or plant a suggestion in up to 12 minds at once that lasts 24 hours.</li>
@@ -1077,29 +1049,30 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Spotting a lie</td>
-<td>Advantage on Insight against Deception while touching them</td>
+<td>Read them first (Tier 1), and your next Insight check against them has advantage</td>
 </tr>
 <tr>
-<td>Silent team talk</td>
-<td>Tier 1, one direction only; the listener can't answer by thought</td>
+<td>Interrogation</td>
+<td>Tier 2: Detect Thoughts goes deeper than a read, and Suggestion can get them talking</td>
 </tr>
 <tr>
 <td>Reading a Stitcher</td>
 <td>They have advantage on the save while their tether works</td>
 </tr>
 <tr>
-<td>Finding a hidden person</td>
-<td>Tier 2 senses thinking minds within 30 ft, even through walls</td>
+<td>Reading a crowd</td>
+<td>Tier 3 reads up to three people at once; your weakness still makes big crowds hard</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="telepathy-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Crowds are deafening to a telepath, so they have disadvantage on Perception checks in groups of 20 or more. Using Tier 2 or Tier 3 on a 2003 civilian leaves them with a headache and the memory of a voice that wasn't their own. When the power is active, the character's eyes unfocus or flicker.</p></div></section><section id="technopathy"><h2><span class="num">13</span>Technopathy<a class="lk noprint" href="#technopathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character speaks to machines and machines listen. 2003 electronics are simple enough to bend completely; 20XX tech not so much.</p>
+<p>Suggested weakness: Crowds are loud. In groups of 20 or more you have disadvantage on Perception and Insight.</p>
+<p>When the power is active, the character's eyes unfocus or flicker.</p></div></section><section id="technopathy"><h2><span class="num">13</span>Technopathy<a class="lk noprint" href="#technopathy" aria-label="Link to this section">#</a></h2><div class="body"><p>The character speaks to machines, and machines listen. 2003 electronics are simple enough to bend completely; 20XX tech, not so much.</p>
 <h3 id="technopathy-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> A machine is about to kill you or an ally: a car, an elevator, a door.</li>
+<li><strong>Trigger (wakes it up):</strong> A machine is about to kill you or an ally: a car, an elevator, a door.</li>
+<li><strong>Main check:</strong> Power ability replaces Int (Technology)</li>
 <li><strong>Tier 1.</strong> You can talk to and control any 2003 device you touch: unlock it, start it, read what's on it or make it do anything it was built to do.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, as an action, you take control of every device within 60 ft for 1 minute. You can also shut down or unlock one device you can see within 60 ft at will.</li>
 <li><strong>Tier 3.</strong> Robots, drones and other machines within 60 ft have disadvantage on attacks against you, and you can control one device you can see within 300 ft at will. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): control every electronic system within 1 mile for 1 hour, or overload one machine into an explosion (20-ft radius, Dex save, 10d6).</li>
@@ -1114,16 +1087,20 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Hacking from a keyboard</td>
-<td>Advantage on each hacking stage; still 3 Trace to get caught</td>
+<td>Hacking a computer you're touching</td>
+<td>Tier 1 does it with no roll</td>
+</tr>
+<tr>
+<td>Hacking from another keyboard</td>
+<td>Advantage on each hacking stage; 3 Trace still gets you caught</td>
 </tr>
 <tr>
 <td>An ATM</td>
-<td>Tier 1 can make one spit out cash; +1 Heat each time</td>
+<td>Tier 1 can make one spit out cash. Banks notice missing money, so each time adds 1 Heat</td>
 </tr>
 <tr>
 <td>20XX tech (Goon gear, drones)</td>
-<td>Disadvantage; Tier 2 can lock a Goon's carapace (Con save or restrained 1 round)</td>
+<td>Tier 1 only reaches 2003 devices. Hacking 20XX tech has disadvantage</td>
 </tr>
 <tr>
 <td>A car with no computer (older than about 1990)</td>
@@ -1132,33 +1109,34 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="technopathy-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Electronics glitch around the character all the time: calls drop, TVs flicker and pay phones fill with static when they pick one up. When the power is active, screens flash green or show the character's face for a single frame.</p></div></section><section id="shapeshifting"><h2><span class="num">14</span>Shapeshifting<a class="lk noprint" href="#shapeshifting" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body is clay. It starts with small changes to the face and grows into becoming another person entirely, voice and fingerprints included. It's the ultimate con artist's power.</p>
+<p>Suggested weakness: Electronics glitch around you. Calls drop, screens flicker, and ATMs eat your card.</p>
+<p>When the power is active, screens flash green or show the character's face for a single frame.</p></div></section><section id="shapeshifting"><h2><span class="num">14</span>Shapeshifting<a class="lk noprint" href="#shapeshifting" aria-label="Link to this section">#</a></h2><div class="body"><p>The character's body is clay. Each form bends it a different way: becoming someone else, stretching like rubber, growing to giant size or shrinking out of sight. At full strength a mimic can copy a person down to the fingerprints, which makes it the ultimate con artist's power.</p>
 <h3 id="shapeshifting-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> An enemy recognizes you and you're cornered.</li>
+<li><strong>Trigger (wakes it up):</strong> An enemy recognizes you and you're cornered.</li>
+<li><strong>Main check:</strong> Cha (Deception)</li>
 <li><strong>Choices:</strong> Choose one form: Mimic, Stretching, Growth or Shrinking. To add a second form, spend another pick and start it at Tier 1.</li>
 </ul>
-<p><strong>Mimic</strong></p>
+<h4>Mimic</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you change your appearance to look like another person, normal clothes included. You have advantage on checks to pass as someone else.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you can turn into an animal about your size for up to 1 hour, keeping your mind (as Polymorph, beast CR no higher than a third of your level).</li>
 <li><strong>Tier 3.</strong> You can copy anyone you've touched down to the fingerprints, voice and retinas, and a copy lasts until you sleep. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 hour, become any creature you've seen with a CR no higher than your level, or any person you've touched.</li>
 </ul>
-<p><strong>Stretching</strong></p>
+<h4>Stretching</h4>
 <ul>
 <li><strong>Tier 1.</strong> You can stretch your limbs and body to twice their length: your melee reach is 10 ft and you can squeeze through a 1-inch gap. Your HP maximum rises by 1 for every level you have.</li>
 <li><strong>Tier 2.</strong> Your reach becomes 15 ft, and you gain Armored at Tier 1 and Healing factor at Tier 1.</li>
 <li><strong>Tier 3.</strong> You can grapple up to three creatures at once within your reach, with advantage on the checks. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute your reach becomes 30 ft, and you can restrain up to four creatures at once; each takes 4d10 bludgeoning at the start of its turn while you hold it (Str save to break free).</li>
 </ul>
-<p><strong>Growth</strong></p>
+<h4>Growth</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you grow to Large size for up to 1 minute. While large you have advantage on Strength checks and saves and +2 HP per level as temporary HP, but ranged attacks against you have advantage.</li>
 <li><strong>Tier 2.</strong> You can grow to Huge instead: reach 10 ft, and your melee hits deal an extra 1d6.</li>
 <li><strong>Tier 3.</strong> You gain Super strength at Tier 1, and your Huge melee hits deal an extra 2d6. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you're Gargantuan: reach 15 ft, melee hits deal an extra 4d6, and you can stomp as Super strength's overdrive.</li>
 </ul>
-<p><strong>Shrinking</strong></p>
+<h4>Shrinking</h4>
 <ul>
 <li><strong>Tier 1.</strong> As an action, you shrink to 6 inches tall. You have advantage on Stealth, and ranged attacks against you have disadvantage.</li>
 <li><strong>Tier 2.</strong> You can shrink or grow back as a bonus action. When you grow back next to a creature, you can make one melee attack against it with advantage that deals an extra 2d6.</li>
@@ -1175,29 +1153,30 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Passing as a generic person (a cop, a janitor)</td>
-<td>Tier 1 and a costume; Cha (Deception) vs Insight only if someone looks closely</td>
+<td>Mimic Tier 1 and a costume; Cha (Deception) vs Insight only if someone looks closely</td>
 </tr>
 <tr>
 <td>Passing as a specific person</td>
-<td>Tier 1 copies the face only; people who know them get Insight with advantage. Tier 3 fixes that</td>
+<td>Mimic Tier 1 copies the look, but your voice and fingerprints stay your own until Tier 3. People who know them well get an Insight check</td>
 </tr>
 <tr>
 <td>Escaping cuffs</td>
-<td>Tier 1 can shrink the hands: Dex (Sleight of Hand) DC 13</td>
+<td>Stretching or Shrinking Tier 1, no roll</td>
 </tr>
 <tr>
 <td>Fooling a Stitcher</td>
-<td>They notice on a Wis (Perception) DC 15; their tech sees through Tier 1</td>
+<td>They notice on a Wis (Perception) DC 15, and their tech sees through anything below Tier 3</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="shapeshifting-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>The character's face drifts while they sleep, so they wake up looking slightly different and have to concentrate to look like themselves. Anyone who knows them can make a DC 10 Insight check to notice something's off. When the power works, their skin ripples like water as it changes.</p></div></section><section id="healing-factor"><h2><span class="num">15</span>Healing factor<a class="lk noprint" href="#healing-factor" aria-label="Link to this section">#</a></h2><div class="body"><p>The character doesn't stay down. Wounds close in seconds; at full strength they get up from injuries that should kill them. It's not flashy, but it keeps the party's tank alive.</p>
+<p>Suggested weakness: Your face drifts while you sleep. You wake up looking slightly wrong, and people who know you notice.</p>
+<p>When the power works, the skin ripples like water as it changes. Players describe the rest: bones clicking, or a change too smooth to watch.</p></div></section><section id="healing-factor"><h2><span class="num">15</span>Healing factor<a class="lk noprint" href="#healing-factor" aria-label="Link to this section">#</a></h2><div class="body"><p>The character doesn't stay down. Wounds close in seconds; at full strength they get up from injuries that should kill them. It's not flashy, but it keeps the party's tank alive.</p>
 <h3 id="healing-factor-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You drop to 0 HP.</li>
+<li><strong>Trigger (wakes it up):</strong> You drop to 0 HP.</li>
+<li><strong>Main check:</strong> Con saves</li>
 <li><strong>Tier 1.</strong> At the start of each of your turns, you regain 1 HP if you have at least 1 HP. Bleeding stops on its own at the end of your turn, and lost fingers and limbs grow back over a month.</li>
 <li><strong>Tier 2.</strong> If you're at half your HP or less, you regain your proficiency bonus in HP at the start of each turn instead of 1. As a bonus action, you can spend any number of Hit Dice and heal that much at once.</li>
 <li><strong>Tier 3.</strong> Regeneration. When you would die, your body burns itself new instead: full HP, a new face and a shifted personality. You have 5 regenerations in a lifetime. You can hold one off for up to 12 hours to reach somewhere safe, or deny it and die. It replaces the usual overdrive; full rules below.</li>
@@ -1330,12 +1309,8 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Poison and disease</td>
-<td>Advantage on Con saves against them</td>
-</tr>
-<tr>
 <td>Hospital visits</td>
-<td>Doctors notice wounds healing too fast (+1 Heat if they see an X-ray)</td>
+<td>Doctors notice wounds healing too fast. An X-ray counts as a power caught on camera (see Being seen, on the Money, heists and downtime page)</td>
 </tr>
 <tr>
 <td>Being the decoy</td>
@@ -1343,17 +1318,18 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Dying anyway</td>
-<td>Tier 1 doesn't work at 0 HP. Before Tier 3, massive damage still kills; after it, death triggers a regeneration while any are left</td>
+<td>Tier 1 doesn't work at 0 HP. Before Tier 3, massive damage still kills; after it, death starts a regeneration while any are left</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="healing-factor-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>This body doesn't respond well to outside help: painkillers, nanite injectors and healing from other characters all work at half strength. When it heals, wounds steam and close on their own, and bullets push themselves back out.</p></div></section><section id="healing-touch"><h2><span class="num">16</span>Healing touch<a class="lk noprint" href="#healing-touch" aria-label="Link to this section">#</a></h2><div class="body"><p>The character heals other people. It's the rarest power the jump hands out, and the one E-Corp would pay most to study.</p>
+<p>Suggested weakness: Outside help barely works: painkillers, nanite injectors and other characters' healing work at half strength on you.</p>
+<p>When it heals, wounds steam and close on their own, and bullets push themselves back out.</p></div></section><section id="healing-touch"><h2><span class="num">16</span>Healing touch<a class="lk noprint" href="#healing-touch" aria-label="Link to this section">#</a></h2><div class="body"><p>The character heals other people. It's the rarest power the jump hands out, and the one E-Corp would pay most to study.</p>
 <h3 id="healing-touch-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Someone dies in front of you, or is about to.</li>
+<li><strong>Trigger (wakes it up):</strong> Someone dies in front of you, or is about to.</li>
+<li><strong>Main check:</strong> Wis (Medicine)</li>
 <li><strong>Tier 1.</strong> As an action, you touch a creature and it regains 1d8 + your power ability modifier HP. Each creature can benefit from this once per short rest. You can stabilize a dying creature within 30 ft as a bonus action.</li>
 <li><strong>Tier 2.</strong> One action now heals two creatures you touch. Proficiency bonus times per long rest, you can also end one disease, poison, or the blinded, deafened or paralyzed condition with a touch.</li>
 <li><strong>Tier 3.</strong> One action now heals 2d8 + your modifier on one creature, or 1d8 + your modifier on up to three. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): up to six creatures you can see within 60 ft each regain 4d8 + your modifier HP and lose one level of exhaustion and any blinded, deafened or poisoned condition.</li>
@@ -1364,19 +1340,21 @@ section>h2:hover .lk{opacity:1}
 <h3 id="immunity-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> Something that should kill you outright doesn't: gas, a fall into ice water, a fire.</li>
+<li><strong>Trigger (wakes it up):</strong> Something that should kill you outright doesn't: gas, a fall into ice water, a fire.</li>
+<li><strong>Main check:</strong> Con saves</li>
 <li><strong>Choices:</strong> Choose from this list: Breathing (you don't need air), Pressure (deep water and high altitude), Vacuum, Poison (immune to poison damage and the poisoned condition), Heat (resistance to fire, and normal heat never bothers you) or Cold (resistance to cold, and normal cold never bothers you).</li>
 <li><strong>Tier 1.</strong> You ignore one thing from the list.</li>
 <li><strong>Tier 2.</strong> You ignore one more thing from the list.</li>
 <li><strong>Tier 3.</strong> Pick two more from the list, or instead gain resistance to one weapon type (bludgeoning, piercing or slashing) or to the damage of one power. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 hour, up to six creatures you touch share your immunities.</li>
 </ul>
 <h3 id="immunity-weakness-and-look">Weakness and look</h3>
-<p>Suggested weakness: Doctors can't read you. Medicine and Medicine checks on you have disadvantage, and E-Corp would love a blood sample.</p>
-<p>Nothing shows, until you walk out of the fire.</p></div></section><section id="phasing"><h2><span class="num">18</span>Phasing<a class="lk noprint" href="#phasing" aria-label="Link to this section">#</a></h2><div class="body"><p>The character slips partly out of the physical world. Thin things first, then whole walls; at full strength they're a ghost that nothing from 2003 can touch.</p>
+<p>Suggested weakness: Doctors can't read you. Wis (Medicine) checks to treat you have disadvantage, healing from medicine works at half strength, and E-Corp would love a blood sample.</p>
+<p>Nothing shows, until you walk out of the fire.</p></div></section><section id="phasing"><h2><span class="num">18</span>Phasing<a class="lk noprint" href="#phasing" aria-label="Link to this section">#</a></h2><div class="body"><p>The character slips partly out of the physical world. A heartbeat of intangibility at first, then walking through walls at will; at full strength they can take a friend through with them and become a ghost that nothing from 2003 can touch.</p>
 <h3 id="phasing-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You're about to be crushed, shot point blank or restrained.</li>
+<li><strong>Trigger (wakes it up):</strong> You're about to be crushed, shot point blank or restrained.</li>
+<li><strong>Main check:</strong> Con save to hold the phase</li>
 <li><strong>Tier 1.</strong> As an action, you turn intangible until the start of your next turn. You move at half speed through objects up to 1 ft thick and have resistance to bludgeoning, piercing and slashing damage, but you can't touch or attack anything. If you end a turn inside something, you're pushed out and take 1d10 force per 5 ft.</li>
 <li><strong>Tier 2.</strong> You can phase at full speed through anything, for as long as you concentrate (up to 10 minutes). While phased you have resistance to all damage except force and psychic.</li>
 <li><strong>Tier 3.</strong> You gain Flight at Tier 1 while phased, and you can phase a willing creature you're touching. If you let go of someone while they're inside an object, they're stuck there (restrained) until they pass a Str save. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute you're intangible and immune to 2003 weapons while still able to attack; once, you can phase your hand through a body (Con save, 10d10 force).</li>
@@ -1391,7 +1369,7 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>Taking damage while phased (Tier 2)</td>
+<td>Taking damage while phased</td>
 <td>Con save, DC 10 or half the damage, or the phase ends</td>
 </tr>
 <tr>
@@ -1400,25 +1378,26 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Phasing an ally</td>
-<td>Only at Tier 3, which carries up to four willing allies through a wall with you</td>
+<td>Tier 3: one willing creature you're touching</td>
 </tr>
 <tr>
 <td>Vaults, safes, server rooms</td>
-<td>Tier 2 gets you in; you still need to open the safe from the inside</td>
+<td>Tier 2 gets you in; you still have to open the safe from the inside</td>
 </tr>
 <tr>
 <td>20XX energy weapons</td>
-<td>They still hit you at Tier 3</td>
+<td>Goon pulse carbines and other 20XX weapons still hurt you, even during the Overdrive</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="phasing-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>When the character is startled, their hands go partly intangible, and they must make a DC 10 Wis save or drop whatever they're holding. While phasing, they turn translucent and blur at the edges.</p></div></section><section id="duplication"><h2><span class="num">19</span>Duplication<a class="lk noprint" href="#duplication" aria-label="Link to this section">#</a></h2><div class="body"><p>The character splits into copies of themselves. One copy at first, five at full strength. The copies are fragile but real enough to fight.</p>
+<p>Suggested weakness: You drop things when startled: a DC 10 Wis save or whatever you're holding falls through your hand.</p>
+<p>While phasing, the character turns translucent and blurs at the edges.</p></div></section><section id="duplication"><h2><span class="num">19</span>Duplication<a class="lk noprint" href="#duplication" aria-label="Link to this section">#</a></h2><div class="body"><p>The character splits into copies of themselves. One helper at first, then a pair that can fight, and during the Overdrive eight at once. The copies are fragile but real enough to fight.</p>
 <h3 id="duplication-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You're alone and outnumbered three to one.</li>
+<li><strong>Trigger (wakes it up):</strong> You're alone and outnumbered three to one.</li>
+<li><strong>Main check:</strong> None</li>
 <li><strong>Tier 1.</strong> As an action, you make one copy of yourself for 1 minute. It has 1 HP and can only take the Help action or move.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you make two copies for 1 minute. Each has 1 HP and can make your weapon attacks.</li>
 <li><strong>Tier 3.</strong> Your copies last up to 1 hour and each has HP equal to your level. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): eight copies for 1 minute, each with 10 HP and your attacks. While any copy stands, attacks against you have disadvantage.</li>
@@ -1438,25 +1417,26 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Being in two places at once</td>
-<td>A copy can stand somewhere for 1 minute; it can't go further than 120 ft from you</td>
+<td>A copy can stand somewhere while it lasts, but it can't go further than 120 ft from you</td>
 </tr>
 <tr>
 <td>Alibis</td>
-<td>Not long enough to work: copies last a minute</td>
+<td>Tier 3 copies last up to an hour, long enough to be seen somewhere, as long as nobody talks to them for long</td>
 </tr>
 <tr>
 <td>Copies' senses</td>
-<td>You don't see what they see unless they come back and merge (action)</td>
+<td>You don't see what they see unless they come back and merge with you (an action)</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="duplication-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>The copies have opinions and argue with the character. Once per scene, the DM can have a copy do something the character didn't intend. The copies look perfect, except that each one wears a slightly different expression.</p></div></section><section id="precognition"><h2><span class="num">20</span>Precognition<a class="lk noprint" href="#precognition" aria-label="Link to this section">#</a></h2><div class="body"><p>The character sees seconds, then minutes, ahead. They are never caught off guard, and at full strength they move through a fight as if they've already seen it.</p>
+<p>Suggested weakness: Your copies argue with you, and in a tense scene one of them might say what you're thinking out loud.</p>
+<p>The copies look perfect, except that each one wears a slightly different expression.</p></div></section><section id="precognition"><h2><span class="num">20</span>Precognition<a class="lk noprint" href="#precognition" aria-label="Link to this section">#</a></h2><div class="body"><p>The character sees seconds, then minutes, ahead. They are never caught off guard, and at full strength they move through a fight as if they've already seen it.</p>
 <h3 id="precognition-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Passive. It's always on.</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> An ally is about to be hit by a surprise attack.</li>
+<li><strong>Trigger (wakes it up):</strong> An ally is about to be hit by a surprise attack.</li>
+<li><strong>Main check:</strong> Wis (Insight)</li>
 <li><strong>Tier 1.</strong> You can't be surprised, and you have advantage on initiative.</li>
 <li><strong>Tier 2.</strong> At dawn, roll two d20s and write them down. You can swap either one for any roll you or a creature you can see makes, before the roll (once each).</li>
 <li><strong>Tier 3.</strong> Proficiency bonus times per long rest, as a reaction, you give disadvantage to an attack against you or an ally within 30 ft. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): you or an ally gain Foresight for 1 hour, and once you can ask the DM what one enemy will do next round.</li>
@@ -1476,7 +1456,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Gambling</td>
-<td>A Tier 2 number can win one bet; big wins are +1 Heat</td>
+<td>A Tier 2 dawn roll can win one bet. A winning streak draws attention like a power used in public (see Being seen, on the Money, heists and downtime page)</td>
 </tr>
 <tr>
 <td>Stock tips and lottery numbers</td>
@@ -1489,12 +1469,13 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="precognition-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>The character wakes up with flashes of the day ahead, which leaves them distracted: they have disadvantage on their first Wis save each day. Their eyes track things before they happen, and they sometimes answer questions before anyone asks them.</p></div></section><section id="force-fields"><h2><span class="num">21</span>Force fields<a class="lk noprint" href="#force-fields" aria-label="Link to this section">#</a></h2><div class="body"><p>The character projects hard barriers of energy. It starts as a quick block for an ally and grows into walls no 2003 weapon can break. It's the purest defensive power.</p>
+<p>Suggested weakness: The future is noisy. You have disadvantage on your first Wis save each day.</p>
+<p>Their eyes track things before they happen, and they sometimes answer questions before anyone asks them.</p></div></section><section id="force-fields"><h2><span class="num">21</span>Force fields<a class="lk noprint" href="#force-fields" aria-label="Link to this section">#</a></h2><div class="body"><p>The character projects hard barriers of energy. It starts as a quick block for an ally and grows into walls no 2003 weapon can break. It's the purest defensive power.</p>
 <h3 id="force-fields-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> An explosion or burst fire hits you and your allies.</li>
+<li><strong>Trigger (wakes it up):</strong> An explosion or burst fire hits you and your allies.</li>
+<li><strong>Main check:</strong> Con save under fire</li>
 <li><strong>Tier 1.</strong> As an action, you raise a field around yourself: +5 AC until the start of your next turn. As a reaction, you can instead give +2 AC to a creature within 30 ft against one attack.</li>
 <li><strong>Tier 2.</strong> You can raise your own field as a bonus action, but doing it fast costs you 1d6 force damage. Proficiency bonus times per long rest, you can put the Shield spell on an ally or raise a 10-ft wall of force for 1 minute.</li>
 <li><strong>Tier 3.</strong> Raising your field as a bonus action no longer hurts you. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): a Forcecage around a group, or a 30-ft dome of force for 10 minutes that nothing can pass through.</li>
@@ -1514,25 +1495,26 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Blocking a door</td>
-<td>Tier 2 wall seals it for 1 minute</td>
+<td>A Tier 2 wall seals it for 1 minute</td>
 </tr>
 <tr>
 <td>Trapping an enemy</td>
-<td>The Tier 3 cage traps everyone inside a 20-ft cube; Tier 2 walls can't enclose anyone</td>
+<td>Only the Overdrive's Forcecage can enclose anyone; Tier 2 walls can't</td>
 </tr>
 <tr>
 <td>Catching a falling person</td>
-<td>Tier 2 wall as a platform, no roll</td>
+<td>A Tier 2 wall as a platform, no roll</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="force-fields-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>The character gives off a faint hum, which gives them disadvantage on Stealth checks. The player chooses how their fields look: hexagon patterns, glassy light or a heat shimmer.</p></div></section><section id="gravity"><h2><span class="num">22</span>Gravity<a class="lk noprint" href="#gravity" aria-label="Link to this section">#</a></h2><div class="body"><p>The character changes how heavy things are. They start by never falling and walking up walls; at full strength they can flip gravity in a whole area and send a squad into the sky.</p>
+<p>Suggested weakness: Your fields hum. You have disadvantage on Stealth while one is up.</p>
+<p>The player chooses how the fields look: hexagon patterns, glassy light or a heat shimmer.</p></div></section><section id="gravity"><h2><span class="num">22</span>Gravity<a class="lk noprint" href="#gravity" aria-label="Link to this section">#</a></h2><div class="body"><p>The character changes how heavy things are. They start by never falling and walking up walls; at full strength they can flip gravity in a whole area and send a squad into the sky.</p>
 <h3 id="gravity-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You fall, or a building collapses around you.</li>
+<li><strong>Trigger (wakes it up):</strong> You fall, or a building collapses around you.</li>
+<li><strong>Main check:</strong> Power save DC vs Str</li>
 <li><strong>Tier 1.</strong> You take no falling damage and can walk slowly up walls. As an action, you hurl one creature within 60 ft up or pin it down: it makes a Str save, and on a fail its speed is 0 and it can take only one of an action or a bonus action on its next turn.</li>
 <li><strong>Tier 2.</strong> You can hurl objects at a creature as a power attack (2d8 bludgeoning), or slam a creature into a wall or ceiling for the same damage. You gain Flight at Tier 1.</li>
 <li><strong>Tier 3.</strong> Creatures make the Tier 1 save with disadvantage, and you gain Force fields at Tier 1. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): reverse gravity in a 50-ft cylinder for 1 minute, or crush everything within 30 ft (Str save, 10d10 force and restrained).</li>
@@ -1548,29 +1530,26 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Jumping</td>
-<td>Triple your jump distance by lightening yourself, no roll</td>
-</tr>
-<tr>
-<td>Slowing a falling ally</td>
-<td>Reaction while Tier 1 is active, within 30 ft: they take half damage</td>
+<td>Triple your jump distance by lightening yourself (Tier 1), no roll</td>
 </tr>
 <tr>
 <td>Pinning a car</td>
-<td>Tier 2 pin works on vehicles: they can't move for the duration</td>
+<td>The Tier 1 pin works on a vehicle; the driver makes the Str save with a +5 bonus</td>
 </tr>
 <tr>
-<td>Bullets</td>
-<td>Tier 2 heavy zone gives ranged attacks through it disadvantage</td>
+<td>Slamming a Goon into the ceiling</td>
+<td>Tier 2: a power attack for 2d8 bludgeoning</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="gravity-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Small objects like coins, paper and crumbs drift toward the character, which gives them disadvantage on Sleight of Hand checks to hide small items. The air around them warps slightly, like looking through a lens.</p></div></section><section id="luck-manipulation"><h2><span class="num">23</span>Luck manipulation<a class="lk noprint" href="#luck-manipulation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends chance. Dice simply land their way more often. It's subtle, hard to prove and very useful, which makes it the con artist's favorite power after shapeshifting.</p>
+<p>Suggested weakness: Small objects drift toward you: coins, pens, ash. People notice.</p>
+<p>The air around the character warps slightly, like looking through a lens.</p></div></section><section id="luck-manipulation"><h2><span class="num">23</span>Luck manipulation<a class="lk noprint" href="#luck-manipulation" aria-label="Link to this section">#</a></h2><div class="body"><p>The character bends chance. Dice simply land their way more often. It's subtle, hard to prove and very useful, which makes it the con artist's favorite power after shapeshifting.</p>
 <h3 id="luck-manipulation-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You roll a natural 1 on a death save.</li>
+<li><strong>Trigger (wakes it up):</strong> You roll a natural 1 on a death save.</li>
+<li><strong>Main check:</strong> None</li>
 <li><strong>Tier 1.</strong> Once per scene, you can reroll a natural 1 you rolled.</li>
 <li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you can cast Bless or Bane. You can now reroll a natural 1 rolled by an ally you can see, once per scene.</li>
 <li><strong>Tier 3.</strong> As a reaction, once per round, you can make a creature you can see reroll a d20 and use the result you choose, proficiency bonus times per long rest. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): for 1 minute, you and five allies treat d20 rolls of 9 or lower as a 10; once, you can turn any roll you see into a natural 20 or a natural 1.</li>
@@ -1586,11 +1565,11 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Casinos and card games</td>
-<td>Tier 1 and 2 work on gambling checks; it's not future knowledge, so no Paradox, but three big wins is +1 Heat</td>
+<td>Tiers 1 and 2 work on gambling checks. It's not future knowledge, so there's no Paradox, but a big winning streak draws attention like a power used in public (see Being seen, on the Money, heists and downtime page)</td>
 </tr>
 <tr>
 <td>Making a machine fail</td>
-<td>Use the Tier 3 declaration on a machine's "roll" to make it a natural 1: a gun jams, a car stalls, an alarm fails</td>
+<td>The Overdrive can turn a machine's "roll" into a natural 1: a gun jams, a car stalls, an alarm fails</td>
 </tr>
 <tr>
 <td>Lottery tickets</td>
@@ -1603,14 +1582,15 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <h3 id="luck-manipulation-weakness-and-look">Weakness and look</h3>
-<p>The first part below is the suggested weakness; a character only takes one weakness, from any of their powers or of their own.</p>
-<p>Bad luck has to go somewhere. Once per session, the DM can make a creature standing next to the character reroll a successful roll, and it might be an enemy or a friend. Nothing visible marks the power, except that small things keep going right for them.</p></div></section><section id="fusion"><h2><span class="num">24</span>Fusion<a class="lk noprint" href="#fusion" aria-label="Link to this section">#</a></h2><div class="body"><p>Two player characters merge into one being for a short time. They can do it through the Fusion power, or through a piece of tech, the Fusion Harness. The fused being is strong, but the party gives up a whole character's turn to make it, and that is what keeps it balanced.</p>
+<p>Suggested weakness: Bad luck lands on whoever stands next to you. Once per session the DM can make a creature beside you reroll a success.</p>
+<p>Nothing visible marks the power, except that small things keep going right for the character.</p></div></section><section id="fusion"><h2><span class="num">24</span>Fusion<a class="lk noprint" href="#fusion" aria-label="Link to this section">#</a></h2><div class="body"><p>Two player characters merge into one being for a short time. They can do it through the Fusion power, or through a piece of tech, the Fusion Harness. The fused being is strong, but the party gives up a whole character's turn to make it, and that is what keeps it balanced.</p>
 <h3 id="fusion-tiers-in-detail">Tiers in detail</h3>
 <ul>
 <li><strong>Type:</strong> Active. Using it takes the action named in each tier (an action, unless it says otherwise).</li>
-<li><strong>Tier 0 (dormant) trigger:</strong> You and an ally within 5 ft both drop below half your HP.</li>
+<li><strong>Trigger (wakes it up):</strong> You and an ally within 5 ft both drop below half your HP.</li>
+<li><strong>Main check:</strong> Con save to hold the fusion</li>
 <li><strong>Tier 1.</strong> You share a mind-link with one willing ally within 1 mile, and you can take the Help action for them as a bonus action from up to 30 ft away.</li>
-<li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you fuse with a willing adjacent ally for 1 minute: one being, with a fly speed of 30 ft (see Fusion below).</li>
+<li><strong>Tier 2.</strong> Proficiency bonus times per long rest, you fuse with a willing adjacent ally for 1 minute: one being, with a fly speed of 30 ft (see The fused being, below).</li>
 <li><strong>Tier 3.</strong> Your fusions can last 10 minutes. Overdrive (once per long rest; +1 Paradox and +1 exhaustion): perfect fusion for 1 minute: fly 60 ft, an extra action each turn, resistance to all damage, and a free Tier 2 use of either power.</li>
 </ul>
 <h3 id="fusion-two-ways-to-fuse">Two ways to fuse</h3>
@@ -1627,8 +1607,8 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td><strong>Fusion power</strong></td>
 <td>A PC with the power, plus any willing ally</td>
-<td>Tiers 0 to 3, like any power</td>
-<td>Tier 2 uses; Tier 3 costs +1 Paradox and +1 exhaustion for both partners</td>
+<td>Tiers 1 to 3, like any power</td>
+<td>Tier 2 uses; the Overdrive costs +1 Paradox and +1 exhaustion for both partners</td>
 </tr>
 <tr>
 <td><strong>Fusion Harness</strong> (tech)</td>
@@ -1638,7 +1618,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<p><strong>The Fusion Harness</strong> is a pair of linked brass-and-carbon wristbands from 20XX. Where the party finds one is up to the DM. A new pair can be built by copying a working pair or its plans (Int + electronics tools DC 18, 60 hours, $2,000 in parts). To fuse, both wearers take an action and the pair makes one Int (Chronics) check, DC 13. On a fail, each takes 1d10 psychic damage and nothing happens.</p>
+<p><strong>The Fusion Harness</strong> is a pair of linked brass-and-carbon wristbands from 20XX. Where the party finds one is up to the DM. A new pair can be built by copying a working pair or its plans (Int + electronics tools DC 18, 60 hours, $2,000 in parts). To fuse, both wearers take an action and one of them makes an Int (Chronics) check, DC 13. On a fail, each takes 1d10 psychic damage and nothing happens.</p>
 <h3 id="fusion-the-fused-being-tier-2">The fused being (Tier 2)</h3>
 <ul>
 <li><strong>Starting a fusion:</strong> both partners use their action while standing next to each other. Both must be conscious and willing, because a fusion never works on someone who doesn't want it. They become one Medium creature in either partner's space.</li>
@@ -1656,26 +1636,21 @@ section>h2:hover .lk{opacity:1}
 <h3 id="fusion-perfect-fusion-tier-3-power-only">Perfect fusion (Tier 3, power only)</h3>
 <p>A perfect fusion works like a Tier 2 fusion, with four extras: a fly speed of 60 ft, one extra action each turn (Attack, Dash, Dodge or Use Object only), resistance to all damage, and one free Tier 2 use of either partner's power during the fusion. When it ends, both partners take 1 level of exhaustion and Paradox rises by 1.</p>
 <h3 id="fusion-looks-and-roleplay">Looks and roleplay</h3>
-<p>The fused being looks like both partners, blended: one face that shifts between them, two voices speaking at once, mixed clothes and gear. It needs a name, and the players should choose it together. Fusing in public is an obvious power use (+1 Heat).</p>
+<p>The fused being looks like both partners, blended: one face that shifts between them, two voices speaking at once, mixed clothes and gear. It needs a name, and the players should choose it together. Fusing in public is an obvious power use (see Being seen, on the Money, heists and downtime page).</p>
 <h3 id="fusion-weakness-and-look">Weakness and look</h3>
 <p>Suggested weakness: Memory bleed. After each fusion, each partner learns one secret of the other.</p></div></section><section id="running-powers-in-play"><h2><span class="num">25</span>Running powers in play<a class="lk noprint" href="#running-powers-in-play" aria-label="Link to this section">#</a></h2><div class="body"><p>When a player uses a power in a way none of these rules cover, rule it by size: match the effect to a spell of the same tier, use the power save DC, and keep the game moving.</p>
 <h3 id="running-powers-in-play-ruling-creative-uses">Ruling creative uses</h3>
 <ol>
 <li><strong>Does it fit the tier?</strong> A Tier 1 trick should be about as strong as a cantrip, a Tier 2 effect about as strong as a 2nd- or 3rd-level spell, and an Overdrive about a 6th- or 7th-level spell.</li>
 <li><strong>Is it a check or a save?</strong> If it affects a creature, that creature makes a save against the power DC. If it affects the world, the player makes a check with their power ability.</li>
-<li><strong>What does failure cost?</strong> On a failure, the power's drawback kicks in, an anomaly flickers, or the effect goes slightly wrong.</li>
+<li><strong>What does failure cost?</strong> On a failure, the character's weakness comes up, an anomaly flickers, or the effect goes slightly wrong.</li>
 </ol>
 <h3 id="running-powers-in-play-powers-and-the-world-of-2003">Powers and the world of 2003</h3>
 <ul>
-<li>Using a power where people can see takes a Cha (Deception) check to play it off. If it fails, someone catches it on a camcorder, adding 1 Heat.</li>
-<li>After three public incidents, Agent Prentiss and Federal Task Force 9 enter the story.</li>
+<li><strong>Being seen:</strong> a power used where 2003 people can see it works like gunfire or 20XX tech. One character makes a Cha (Deception) check to play it off, and on a fail the party gains Heat. The full rule is under Heat on the <em>Money, heists and downtime</em> page. Agent Prentiss opens a federal file at Heat 7.</li>
 <li>Stitchers have advantage on saves against powers as long as their chrono-tether is intact.</li>
 <li>Inside an active bleed zone, powers are unreliable: roll a d6 each time, and on a 1 the power doesn't work.</li>
-</ul>
-<h3 id="running-powers-in-play-growth">Growth</h3>
-<p>New picks arrive at levels 5, 11 and 17. At level 8, each powered PC also picks a <strong>signature trick</strong>: one specific use of a Tier 2 effect that no longer uses up its uses (for example, a teleporter's "blink behind and strike" or a telepath's "read the room").</p>
-<h3 id="running-powers-in-play-power-combos">Power combos</h3>
-<p>When two powered PCs combine powers on the same turn (both spend their actions), the effect is one tier stronger than either alone. A super-strong PC plus a telekinetic can launch a car; a teleporter plus a force-field user can drop a wall around an enemy squad. Each combo costs +1 Paradox.</p></div></section></div>
+</ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>

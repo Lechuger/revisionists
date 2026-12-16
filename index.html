@@ -21,6 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the floating Home and Roll dice buttons, so the last field or table row can scroll clear of them */
+body{padding-bottom:140px}
+@media print{body{padding-bottom:0}}
 input,select,textarea,button{font:inherit;color:inherit}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -255,23 +258,23 @@ section>h2:hover .lk{opacity:1}
 <td>Int (Technology); 20XX natives have advantage on 2003 systems</td>
 </tr>
 <tr>
-<td>Use a 2003 device for the first time (flip phone, fax, dial-up)</td>
-<td>Int (Technology) DC 10</td>
+<td>Use a 2003 device for the first time</td>
+<td>Int (Technology) DC 10, or just let them fumble for laughs</td>
 </tr>
 <tr>
 <td>Recall a real 2003 fact</td>
 <td>Int (History) DC 15; on a fail, what you remember may not be right</td>
 </tr>
 <tr>
-<td>Know 2003 brands, slang, manners</td>
-<td>Int (Culture)</td>
-</tr>
-<tr>
-<td>Blend in, act normal for 2003</td>
+<td>Blend in, act normal</td>
 <td>Cha (Deception) vs Wis (Insight); a bad roll means a future slang slip</td>
 </tr>
 <tr>
-<td>Fake ID, forged paperwork</td>
+<td>Know 2003 brands, slang, etiquette</td>
+<td>Int (Culture)</td>
+</tr>
+<tr>
+<td>Forge paperwork</td>
 <td>Dex + forgery kit DC 13 (DC 18 for passports or bank papers)</td>
 </tr>
 <tr>
@@ -280,23 +283,23 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Bypass an alarm, keypad or camera</td>
-<td>Int + electronics tools (or thieves' tools) DC 15</td>
+<td>Int + electronics tools DC 15</td>
 </tr>
 <tr>
-<td>Con someone</td>
-<td>Cha (Deception) vs Insight; Persuasion if you're telling the truth</td>
+<td>Con a mark</td>
+<td>Cha (Deception) vs Insight; Persuasion if telling the truth</td>
 </tr>
 <tr>
-<td>Intimidate someone</td>
-<td>Cha (Intimidation)</td>
+<td>Intimidate a thug</td>
+<td>Cha (Intimidation) DC 10 + thug's Wis bonus + 2 per ally present</td>
 </tr>
 <tr>
-<td>Spot someone tailing you</td>
-<td>Wis (Perception) vs their Dex (Stealth)</td>
+<td>Spot a tail or a Stitcher</td>
+<td>Wis (Perception) vs Dex (Stealth)</td>
 </tr>
 <tr>
-<td>Research a person (library, early Google, microfiche)</td>
-<td>Int (Investigation), one clue per hour</td>
+<td>Research a person</td>
+<td>Int (Investigation), one clue per hour, DC 13</td>
 </tr>
 <tr>
 <td>Street rumors</td>
@@ -312,10 +315,10 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>First aid on a gunshot</td>
-<td>Wis (Medicine) DC 12 stabilizes; DC 15 stops Bleeding</td>
+<td>Wis (Medicine) DC 12 stabilizes; DC 15 ends Bleeding</td>
 </tr>
 <tr>
-<td>Card counting or gambling</td>
+<td>Gamble or count cards</td>
 <td>Int + gaming set vs DC 15</td>
 </tr>
 <tr>
@@ -323,11 +326,11 @@ section>h2:hover .lk{opacity:1}
 <td>Str (Athletics); wooden door DC 12, steel DC 18</td>
 </tr>
 <tr>
-<td>Notice something strange in time</td>
+<td>Notice an anomaly</td>
 <td>Wis (Perception) DC 13</td>
 </tr>
 <tr>
-<td>Understand a time anomaly</td>
+<td>Understand an anomaly</td>
 <td>Int (Chronics) DC 15</td>
 </tr>
 </tbody>
@@ -353,7 +356,7 @@ section>h2:hover .lk{opacity:1}
 <td>Chronics</td>
 <td>Int</td>
 <td>Arcana</td>
-<td>Time physics, anomalies, time-travel tech</td>
+<td>Time physics, anomalies, the Orb, the Inkwell</td>
 </tr>
 <tr>
 <td>Culture</td>
@@ -422,8 +425,8 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Bleeding</td>
-<td>Lose 1d4 HP at the start of each turn</td>
-<td>Wis (Medicine) DC 15, or any healing</td>
+<td>Lose 1d4 HP at the start of each turn. Caused by a critical hit with a gun or blade, or a called shot to the legs</td>
+<td>Wis (Medicine) DC 15, or any magical or nanite healing</td>
 </tr>
 <tr>
 <td>Suppressed</td>
@@ -432,17 +435,12 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Desynced</td>
-<td>Disadvantage on initiative and Dex saves; no reactions</td>
+<td>Out of step with time: disadvantage on initiative and Dex saves; no reactions</td>
 <td>A short rest, or the anomaly is sealed</td>
 </tr>
 <tr>
-<td>Exposed</td>
-<td>Caught with no cover in a firefight: attackers get +2</td>
-<td>You reach cover</td>
-</tr>
-<tr>
 <td>Concussed</td>
-<td>Disadvantage on Int and Wis checks</td>
+<td>Disadvantage on Int and Wis checks. Caused by failing the save against a flashbang or explosion by 5 or more</td>
 <td>A long rest</td>
 </tr>
 </tbody>
@@ -451,17 +449,25 @@ section>h2:hover .lk{opacity:1}
 <p>Hacking happens in three stages, and each stage is one Int (Technology) check against the system's DC. First you <strong>Access</strong> the system, which gets you in. Then you <strong>Navigate</strong> it to find what you're after. Finally you <strong>Extract or control</strong>: copy the data, open the door or shut off the cameras. Every failed check adds 1 Trace, and at 3 Trace the system locks you out and sets off an alarm. Working at the machine itself, rather than remotely, lowers the DC by 2.</p></div></section><section id="guns-and-combat"><h2><span class="num">04</span>Guns and combat<a class="lk noprint" href="#guns-and-combat" aria-label="Link to this section">#</a></h2><div class="body"><p>Guns work like any ranged weapon in 5e. To shoot, roll a d20 and add your Dex modifier and proficiency bonus, then compare it to the target's AC. If you hit, roll the gun's damage and add your Dex modifier. On a natural 20 you roll the damage dice twice.</p>
 <h3 id="guns-and-combat-gun-rules">Gun rules</h3>
 <ul>
-<li><strong>Proficiency.</strong> Pistols and revolvers count as simple weapons, so most characters can use them well. Rifles, shotguns, SMGs and sniper rifles are martial weapons.</li>
-<li><strong>Range.</strong> Every gun lists two ranges. Shooting past the first (normal) range gives you disadvantage, and you can't shoot past the second (long) range at all.</li>
-<li><strong>Point blank.</strong> Long guns are awkward up close: firing a rifle or shotgun while an enemy is within 5 ft gives you disadvantage. Pistols don't have this problem.</li>
-<li><strong>Reload.</strong> Swapping in a fresh magazine takes a bonus action, so you can still shoot that turn. Loading loose shells or a revolver one round at a time takes your whole action.</li>
-<li><strong>Ammo die.</strong> Instead of counting bullets, each spare magazine is tracked as an ammo die: a d8 for pistols and a d6 for rifles. After each fight, roll it. On a 1 or 2 your supply shrinks one step, from d8 to d6 to d4, and then you're out.</li>
-<li><strong>Jams.</strong> Cheap or improvised guns jam when you roll a natural 1, and you have to spend an action clearing them before they'll fire again.</li>
-<li><strong>Sneak Attack</strong> works with any gun, not just finesse or light weapons, so Rogues can use their full damage while shooting.</li>
-<li><strong>Burst fire.</strong> Spend 10 rounds of ammunition to spray a 10-ft cube within your gun's normal range. Everyone caught in it makes a DC 15 Dex save, and anyone who fails takes the weapon's damage dice.</li>
-<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to pin down a 15-ft cone or a doorway until your next turn. Any enemy in that area makes a Wis save against DC 8 + your proficiency bonus + your Dex modifier, and on a failure they're Suppressed.</li>
-<li><strong>Double tap.</strong> With a semi-automatic pistol, you can fire twice with a single Attack action by taking −2 on both shots. You can do this once per turn.</li>
-<li><strong>Gunfire is loud.</strong> Shooting in the city brings the police within a few rounds, and anyone who saw it will remember your face.</li>
+<li><strong>Proficiency.</strong> Pistols and revolvers count as simple weapons, so most characters can use them. Rifles, shotguns, SMGs and sniper rifles are martial weapons.</li>
+<li><strong>Range.</strong> Each gun lists a normal and a long range in feet. Shooting past normal range gives you disadvantage, and you can't shoot past long range at all.</li>
+<li><strong>Point blank.</strong> Long guns are clumsy up close: firing a rifle or shotgun while an enemy is within 5 ft of you gives you disadvantage. Pistols don't have this problem.</li>
+<li><strong>Reload.</strong> Swapping in a fresh magazine is a bonus action, so you can still shoot that turn. Loading loose shells or a revolver takes your whole action.</li>
+<li><strong>Ammo die.</strong> Rather than counting bullets, each spare magazine is an ammo die: a d8 for pistols, a d6 for rifles. After each fight, roll it. On a 1 or 2 it shrinks a step, from d8 to d6 to d4, and then you're out.</li>
+<li><strong>Jams (optional rule).</strong> Cheap or improvised guns jam on a natural 1, and clearing the jam takes an action.</li>
+<li>
+<p><strong>Sneak Attack</strong> works with any gun, so Rogues keep their full damage while shooting.</p>
+</li>
+<li>
+<p><strong>Burst fire (from the DMG).</strong> Spend 10 rounds to spray a 10-ft cube within normal range. Every creature in it makes a DC 15 Dex save, and those who fail take the weapon's damage dice, without adding any modifier.</p>
+</li>
+<li><strong>Suppressing fire.</strong> Spend 10 rounds and your action to cover a 15-ft cone or a doorway until your next turn. Any enemy that starts its turn there, or moves into it, makes a Wis save against DC 8 + your proficiency bonus + your Dex modifier. On a failure it's Suppressed: it can't move any closer to you and has disadvantage on attacks until its next turn.</li>
+<li>
+<p><strong>Double tap.</strong> With a semi-automatic pistol, you can fire twice with one Attack action by taking −2 on both shots. You can only do this once per turn.</p>
+</li>
+<li>
+<p><strong>Gunfire is loud.</strong> Shooting in the city brings the police within a few rounds, and gunfire in public counts as being seen (see Heat, below).</p>
+</li>
 </ul>
 <h3 id="guns-and-combat-called-shots">Called shots</h3>
 <p>A called shot aims at something specific. You take −5 on the attack roll, but if you hit you deal normal damage plus the effect below:</p>
@@ -475,7 +481,7 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Legs</td>
-<td>Speed halved until the end of the scene</td>
+<td>Speed halved until the end of the scene, and the target is Bleeding</td>
 </tr>
 <tr>
 <td>Weapon hand</td>
@@ -527,6 +533,11 @@ section>h2:hover .lk{opacity:1}
 <td>Half</td>
 <td>None</td>
 </tr>
+<tr>
+<td>Riot shield (braced)</td>
+<td>Three-quarters</td>
+<td>Half</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="guns-and-combat-armor">Armor</h3>
@@ -569,6 +580,20 @@ section>h2:hover .lk{opacity:1}
 <td>Str 13; impossible to blend in</td>
 <td>Police issue</td>
 </tr>
+<tr>
+<td>Riot shield</td>
+<td>Shield</td>
+<td>+2</td>
+<td>Or brace it without moving for three-quarters cover against pistols (half against rifles)</td>
+<td>$150</td>
+</tr>
+<tr>
+<td>Goon carapace (20XX)</td>
+<td>Heavy</td>
+<td>18</td>
+<td>Resistance to piercing from 2003 guns; self-melts if the wearer dies</td>
+<td>Can't buy</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="guns-and-combat-explosives">Explosives</h3>
@@ -598,7 +623,7 @@ section>h2:hover .lk{opacity:1}
 <td>Flashbang</td>
 <td>20-ft radius</td>
 <td>DC 13 Con</td>
-<td>Blinded and deafened until end of next turn</td>
+<td>Blinded and deafened until end of next turn; fail by 5 or more and you're also Concussed</td>
 </tr>
 <tr>
 <td>Smoke grenade</td>
@@ -611,6 +636,12 @@ section>h2:hover .lk{opacity:1}
 <td>5-ft radius</td>
 <td>DC 12 Dex</td>
 <td>2d6 fire; area burns 1 minute</td>
+</tr>
+<tr>
+<td>EMP grenade (20XX)</td>
+<td>30-ft radius</td>
+<td>None</td>
+<td>Electronics off 1 minute; robots take 4d6 lightning</td>
 </tr>
 </tbody>
 </table></div>
@@ -636,7 +667,7 @@ section>h2:hover .lk{opacity:1}
 <td>2d4 piercing</td>
 <td>30/90</td>
 <td>6</td>
-<td>Light, concealable</td>
+<td>Light, concealable (advantage to hide)</td>
 <td>$250</td>
 </tr>
 <tr>
@@ -780,12 +811,12 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>1</td>
 <td>Laser pistol</td>
-<td>3d6 radiant, 40/120, 50 shots per cell. Silent; leaves cauterized wounds</td>
+<td>3d6 radiant, 40/120, 50 shots per cell (DMG). Silent; leaves cauterized wounds</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Laser rifle</td>
-<td>3d8 radiant, 100/300, 30 shots per cell, two-handed</td>
+<td>3d8 radiant, 100/300, 30 shots per cell, two-handed (DMG)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -886,7 +917,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Fake driver's license</td>
-<td>$300 to $500; a bad one gives disadvantage when checked</td>
+<td>$300 to $500</td>
 </tr>
 <tr>
 <td>Fake SSN and birth certificate</td>
@@ -899,10 +930,10 @@ section>h2:hover .lk{opacity:1}
 <li><strong>Picks:</strong> 3 at level 1, and one more at levels 5, 11 and 17. A pick buys a power at Tier 1, raises a power you have by one tier, or buys a Trait (a smaller knack, like Sneaky or Lucky).</li>
 <li><strong>Tiers:</strong> Tier 1 is at will. Tier 2 (from level 5) adds a stronger effect. Tier 3 (from level 11) adds a permanent upgrade plus an <strong>Overdrive</strong>, about a 6th- or 7th-level spell, once per long rest for +1 Paradox and +1 exhaustion.</li>
 <li><strong>Passive or Active:</strong> Passive powers are always on. Active ones take the action their tier names.</li>
-<li><strong>Dormant first:</strong> a new power starts at Tier 0 and only surges when its trigger happens (DC 13 Con save, then 1 exhaustion). It awakens after three surges or a story moment.</li>
-<li><strong>Who gets powers:</strong> only Chrono-touched characters can spend picks on powers, and no more than one player in three should start that way. Everyone else spends their picks on Traits.</li>
+<li><strong>Awakening:</strong> a new power sleeps until its trigger first happens; then it fires once for free and works from then on.</li>
+<li><strong>Who gets powers:</strong> characters with powers are called Chrono-touched, whatever the power's origin. No more than one player in three should start that way. Everyone else spends their picks on Traits.</li>
 <li><strong>Numbers:</strong> power save DC = 8 + proficiency bonus + power ability modifier; power attack = d20 + proficiency bonus + power ability modifier. The power ability is Con, Int, Wis or Cha, chosen when the power is gained.</li>
-<li><strong>Using powers in public:</strong> if people can see you, you need a Cha (Deception) check to play it off as something ordinary. If you fail, someone gets it on camera.</li>
+<li><strong>Using powers in public:</strong> if people can see you, you need a Cha (Deception) check to play it off as something ordinary. If you fail, the party gains Heat (see Heat, below).</li>
 </ul>
 <h3 id="superpowers-power-list">Power list</h3>
 <div class="tw"><table>
@@ -911,7 +942,7 @@ section>h2:hover .lk{opacity:1}
 <th>Power</th>
 <th>Type</th>
 <th>Choices</th>
-<th>Tier 0 trigger</th>
+<th>Trigger</th>
 <th>Main check</th>
 </tr>
 </thead>
@@ -1081,7 +1112,7 @@ section>h2:hover .lk{opacity:1}
 <thead>
 <tr>
 <th>Class</th>
-<th>In this setting</th>
+<th>Setting role</th>
 <th>Guns</th>
 </tr>
 </thead>
@@ -1108,7 +1139,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Druid</td>
-<td>Biohacker</td>
+<td>Biohacker, or bonded to the Conservatory's strange plants</td>
 <td>Pistols</td>
 </tr>
 <tr>
@@ -1138,17 +1169,17 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Sorcerer</td>
-<td>Chrono-touched (one extra pick for powers)</td>
+<td>Chrono-touched</td>
 <td>Pistols</td>
 </tr>
 <tr>
 <td>Warlock</td>
-<td>Bound to a patron: an AI, a future self, or something stranger</td>
+<td>Bound to a patron: the Curator, an AI, a future self, or E-Corp itself</td>
 <td>Pistols</td>
 </tr>
 <tr>
 <td>Wizard</td>
-<td>Technomancer; your spellbook is a laptop of firmware</td>
+<td>Technomancer; spellbook is a laptop of firmware</td>
 <td>Pistols</td>
 </tr>
 </tbody>
@@ -1169,6 +1200,10 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Shield</td>
 <td>Hard-light barrier from a bracer</td>
+</tr>
+<tr>
+<td>Mage Armor</td>
+<td>Smart-fabric jacket</td>
 </tr>
 <tr>
 <td>Misty Step</td>
@@ -1192,7 +1227,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Detect Magic</td>
-<td>Chrono-scanner</td>
+<td>Chrono-scanner: detects anomalies and future tech</td>
 </tr>
 <tr>
 <td>Comprehend Languages</td>
@@ -1203,8 +1238,16 @@ section>h2:hover .lk{opacity:1}
 <td>Encrypted earpiece, burner text</td>
 </tr>
 <tr>
+<td>Identify</td>
+<td>Diagnostics scan</td>
+</tr>
+<tr>
 <td>Counterspell</td>
 <td>Jammer</td>
+</tr>
+<tr>
+<td>Dispel Magic</td>
+<td>System reset spike</td>
 </tr>
 <tr>
 <td>Haste</td>
@@ -1213,6 +1256,10 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Hold Person</td>
 <td>Neural disruptor</td>
+</tr>
+<tr>
+<td>Sleep</td>
+<td>Sedative dart cloud</td>
 </tr>
 <tr>
 <td>Find Familiar</td>
@@ -1230,6 +1277,22 @@ section>h2:hover .lk{opacity:1}
 <td>Fly</td>
 <td>Jetpack (loud: no stealth)</td>
 </tr>
+<tr>
+<td>Silence</td>
+<td>Sound-damping field</td>
+</tr>
+<tr>
+<td>Darkness</td>
+<td>Light-eating smoke</td>
+</tr>
+<tr>
+<td>Spirit Guardians</td>
+<td>Swarm of micro-drones</td>
+</tr>
+<tr>
+<td>Revivify</td>
+<td>Cardiac nanite surge, within 1 minute of death</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="classes-and-backgrounds-backgrounds-from-20xx">Backgrounds from 20XX</h3>
@@ -1245,41 +1308,42 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Subscription Debtor</td>
 <td>Deception, Survival</td>
-<td>Find free shelter in any city within a day</td>
+<td><strong>Living on Nothing:</strong> you find free shelter in any city within a day</td>
 </tr>
 <tr>
 <td>Tier-9 Laborer</td>
 <td>Athletics, Technology</td>
-<td>DC 13 or lower repairs need no tools</td>
+<td><strong>Junk Genius:</strong> DC 13 or lower repairs need no tools</td>
 </tr>
 <tr>
 <td>Goon Washout</td>
 <td>Intimidation, Perception</td>
-<td>Once per fight, advantage on one save or attack against Goons</td>
+<td><strong>Know the Drill:</strong> once per fight, advantage on one save or attack against Goons</td>
 </tr>
 <tr>
 <td>Data Scavenger</td>
 <td>Investigation, Technology</td>
-<td>Find buried or deleted information in half the time</td>
+<td><strong>Deep Dig:</strong> find buried or deleted information in half the time</td>
 </tr>
 <tr>
 <td>Underground Medic</td>
 <td>Medicine, Insight</td>
-<td>You stabilize the dying automatically</td>
+<td><strong>No Questions:</strong> you stabilize the dying automatically</td>
 </tr>
 <tr>
 <td>Corporate Defector</td>
 <td>Persuasion, Culture</td>
-<td>Advantage on Insight against executives and officials</td>
+<td><strong>Boardroom Read:</strong> advantage on Insight against executives and officials</td>
 </tr>
 <tr>
 <td>History Smuggler</td>
 <td>History, Sleight of Hand</td>
-<td>Once per session, reroll a failed History check</td>
+<td><strong>Real History:</strong> once per session, reroll a failed History check</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Building a balanced crew:</strong> most heists go best with someone to do the talking (a Bard or Mastermind Rogue), someone to break into systems (a Rogue, Wizard or Artificer), someone who can shoot (a Fighter or Ranger), and someone to patch everyone up (a Cleric or an Underground Medic).</p></div></section><section id="paradox-and-the-inkwell"><h2><span class="num">08</span>Paradox and the Inkwell<a class="lk noprint" href="#paradox-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The whole party shares a single Paradox score from 0 to 10, and it's tracked openly on the table so everyone can see it. It goes up whenever you bend history and comes back down when you repair the damage.</p>
+<p>Paradox only rises when history itself changes. Being seen by 2003 people (a power on a camcorder, gunfire, a glowing gadget) raises Heat instead, as explained on the <em>Money, heists and downtime</em> page.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1289,7 +1353,7 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>A 2003 civilian sees 20XX tech in use</td>
+<td>A 2003 person studies 20XX tech up close (buys it, copies an invention, takes a lab sample)</td>
 <td>+1</td>
 </tr>
 <tr>
@@ -1297,11 +1361,11 @@ section>h2:hover .lk{opacity:1}
 <td>+1 per big win</td>
 </tr>
 <tr>
-<td>Use a Tier 3 power</td>
+<td>Use an Overdrive (Tier 3), Rewind, or a regeneration</td>
 <td>+1</td>
 </tr>
 <tr>
-<td>Get photographed, filmed or written about</td>
+<td>Jump with the Inkwell</td>
 <td>+1</td>
 </tr>
 <tr>
@@ -1309,8 +1373,16 @@ section>h2:hover .lk{opacity:1}
 <td>+2 to +3</td>
 </tr>
 <tr>
+<td>Change the mind of someone who will matter</td>
+<td>+2</td>
+</tr>
+<tr>
 <td>Seal an anomaly</td>
 <td>−2</td>
+</tr>
+<tr>
+<td>Restore an event to its recorded outcome</td>
+<td>−1 to −3</td>
 </tr>
 <tr>
 <td>Lie low for a month of game time</td>
@@ -1318,40 +1390,14 @@ section>h2:hover .lk{opacity:1}
 </tr>
 </tbody>
 </table></div>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Paradox</th>
-<th>What happens</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0 to 2</td>
-<td>Stable</td>
-</tr>
-<tr>
-<td>3 to 4</td>
-<td>Glitches: small strange things</td>
-</tr>
-<tr>
-<td>5 to 6</td>
-<td>Anomalies: something from the wrong time shows up</td>
-</tr>
-<tr>
-<td>7 to 8</td>
-<td>Ripples: your own past can change</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Fracture warning: disadvantage on death saves</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Fracture: part of the city slips into another era</td>
-</tr>
-</tbody>
-</table></div>
+<ol>
+<li><strong>0 to 2, Stable.</strong> Nothing strange happens.</li>
+<li><strong>3 to 4, Glitches.</strong> Small oddities creep in. Roll once on the d20 anomaly table at the start of each session.</li>
+<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers stop watching and start acting against the party.</li>
+<li><strong>7 to 8, Ripple.</strong> The DM changes one fact about a character's past. That player can make a DC 15 Wis save to remember how it used to be.</li>
+<li><strong>9, Fracture warning.</strong> The sky flickers, and every character has disadvantage on death saves.</li>
+<li><strong>10, Fracture.</strong> A whole district slips into another era for one session. Once it's resolved, Paradox resets to 5.</li>
+</ol>
 <p><strong>Sealing an anomaly:</strong> this is a skill challenge. You need three successful DC 15 Int (Chronics) checks before you rack up three failures. Other characters can help using Technology, Wisdom or Medicine checks.</p>
 <h3 id="paradox-and-the-inkwell-the-inkwell">The Inkwell</h3>
 <p>The Inkwell is a refrigerator-sized device that writes a course through time. Install it in any enclosed vehicle and that vehicle becomes your time machine and your mobile base. Before it works, it needs five components, and tracking them down is up to you.</p>
@@ -1369,7 +1415,7 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Ink reservoir</td>
-<td>Holds chronal residue from 3 sealed anomalies</td>
+<td>Holds chronal residue; needs 3 vials from sealed anomalies</td>
 </tr>
 <tr>
 <td>Power core</td>
@@ -1386,6 +1432,7 @@ section>h2:hover .lk{opacity:1}
 </tbody>
 </table></div>
 <p>Once the Inkwell is built, every jump costs $5,000 and raises Paradox by 1.</p></div></section><section id="money-and-downtime"><h2><span class="num">09</span>Money and downtime<a class="lk noprint" href="#money-and-downtime" aria-label="Link to this section">#</a></h2><div class="body"><p>You arrive in 2003 with no money that works there, since your 20XX credits are just plastic. Your first goal is to raise $150,000 for the Mission Fund by October 1, 2003.</p>
+<p><strong>All money is the Mission Fund.</strong> Everything the party earns goes in, and everything it buys comes out. Small personal spending, like meals, bus fare or a cheap phone, is free and never tracked.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1402,13 +1449,18 @@ section>h2:hover .lk{opacity:1}
 </tr>
 <tr>
 <td>Safehouse</td>
-<td>$3,000 setup + $1,200 per month</td>
-<td>Safe long rests; a workshop</td>
+<td>$3,000 setup, then $300 a week of upkeep</td>
+<td>Long rests without random encounters; a workshop</td>
+</tr>
+<tr>
+<td>Inkwell components</td>
+<td>$8,000 each in installation parts, paid when it's installed ($40,000 for all five)</td>
+<td>Act 2 progress</td>
 </tr>
 <tr>
 <td>A car</td>
 <td>$2,500+</td>
-<td>Fast travel; a possible Inkwell vehicle</td>
+<td>Fast travel; the possible Inkwell vehicle</td>
 </tr>
 <tr>
 <td>Bribes and informants</td>
@@ -1418,11 +1470,39 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>A legal front business</td>
 <td>$20,000</td>
-<td>Launders your income</td>
+<td>Launders income; ends the tax-trouble subplot</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the end of each week of game time, the party pays upkeep from the Fund for where it lives:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Where you live</th>
+<th>Per week</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Street</td>
+<td>$0</td>
+<td>Disadvantage on Cha checks with respectable people; a random encounter each week</td>
+</tr>
+<tr>
+<td>Motel rooms</td>
+<td>$300</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Safehouse</td>
+<td>$300, after $3,000 setup</td>
+<td>Long rests without random encounters; a workshop for gadgets and repairs</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="money-and-downtime-downtime-jobs-one-per-week-each">Downtime jobs (one per week each)</h3>
+<p>In each week of downtime, every character picks one activity and rolls for it. Whatever you earn goes into the Mission Fund.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1443,7 +1523,7 @@ section>h2:hover .lk{opacity:1}
 <td>Freelance IT</td>
 <td>Int (Technology) DC 13</td>
 <td>$800; $1,500 on 20+</td>
-<td>People notice how good you are</td>
+<td>20XX skills look like genius: recruiters notice</td>
 </tr>
 <tr>
 <td>Street gambling, pool hustling</td>
@@ -1455,7 +1535,7 @@ section>h2:hover .lk{opacity:1}
 <td>Card counting</td>
 <td>Int + gaming set DC 15, three times</td>
 <td>$1,000 per success</td>
-<td>Three wins in a row: banned and photographed</td>
+<td>Three wins in a row: banned and photographed (+1 Heat)</td>
 </tr>
 <tr>
 <td>Sports betting on "future knowledge"</td>
@@ -1467,31 +1547,37 @@ section>h2:hover .lk{opacity:1}
 <td>Cons and grifts</td>
 <td>Cha (Deception) vs mark's Insight</td>
 <td>$1,000 to $10,000</td>
-<td>Revenge, police</td>
+<td>Revenge, police (+1 Heat)</td>
 </tr>
 <tr>
 <td>Bounty hunting</td>
 <td>Wis (Survival) or Int (Investigation) DC 15</td>
 <td>$2,000 per skip</td>
-<td>A fight</td>
+<td>A combat encounter</td>
 </tr>
 <tr>
 <td>Sell a 20XX invention idea</td>
 <td>Int (Technology) DC 18</td>
 <td>$25,000, once</td>
-<td>+2 Paradox</td>
+<td>+2 Paradox; may speed E-Corp's rise</td>
 </tr>
 <tr>
 <td>Sell real 20XX tech</td>
 <td>No roll</td>
 <td>$50,000+</td>
-<td>+3 Paradox; someone will come looking</td>
+<td>+3 Paradox; Stitchers hunt the buyer</td>
 </tr>
 <tr>
 <td>Research</td>
 <td>Int (Investigation)</td>
-<td>One clue</td>
+<td>One clue about a secret</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Build a gadget</td>
+<td>See the gear catalog</td>
+<td>n/a</td>
+<td>Parts cost</td>
 </tr>
 <tr>
 <td>Lie low</td>
@@ -1499,10 +1585,86 @@ section>h2:hover .lk{opacity:1}
 <td>$0</td>
 <td>−1 Heat</td>
 </tr>
+<tr>
+<td>Train</td>
+<td>No roll; 10 weeks</td>
+<td>Gain a tool proficiency or language</td>
+<td>None</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="money-and-downtime-heat">Heat</h3>
-<p>Heat measures how much attention the party is drawing in 2003, on a scale from 0 to 10. It goes up with public gunfire, powers used where people can see, crimes that get reported, big black-market purchases and any mention in the newspaper. As Heat climbs you'll face police files, federal agents, warrants and eventually raids. To bring it back down, lie low for a while, switch identities or plant a false trail.</p></div></section></div>
+<p>Heat measures how much attention the party is drawing in 2003, on a scale from 0 to 10. Paradox is time noticing you; Heat is people noticing you.</p>
+<p>When a power, gunfire or 20XX tech is used where 2003 people can see it, one character makes a Cha (Deception) check to play it off (DC 13, or the best Insight among the witnesses). On a fail, the party gains <strong>1 Heat</strong>, or 2 Heat if it's caught on camera or makes the news. That's the only cost of being seen. Paradox is different: it only rises when history itself changes (see <em>Time travel and Paradox</em>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Heat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Being seen (a failed play-it-off check, above)</td>
+<td>+1, or +2 if it's caught on camera or makes the news</td>
+</tr>
+<tr>
+<td>A con or theft with a victim who reports it</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Black-market purchase over $1,000</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>A body left behind</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Arrested, then released</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Named in the newspaper</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Heat</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 2</td>
+<td>Nobody cares</td>
+</tr>
+<tr>
+<td>3 to 4</td>
+<td>Lt. Colombo has a file and a sketch</td>
+</tr>
+<tr>
+<td>5 to 6</td>
+<td>Patrol cars slow down near the party's base; Vinnie wants a cut to keep quiet</td>
+</tr>
+<tr>
+<td>7 to 8</td>
+<td>Agent Prentiss opens a federal file; a surveillance van appears</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Warrants. The party must move the safehouse</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A raid: SWAT, or worse, Stitchers posing as SWAT</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are four ways to lower Heat. Lying low for a week lowers it by 1. Changing identities costs $2,000 per person and lowers it by 2. Planting a false trail takes a DC 15 Cha (Deception) check and lowers it by 2. Winning Lt. Colombo over to their side lowers it by 3, but only works once.</p></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
 </div>
