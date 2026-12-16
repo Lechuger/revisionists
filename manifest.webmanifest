@@ -1,7 +1,7 @@
 {
  "name": "The Revisionists: Player",
  "short_name": "Revisionists",
- "description": "Player guide, rules pages and character sheet for The Revisionists campaign.",
+ "description": "Player guide, rules pages, character sheet and lore wiki for The Revisionists campaign.",
  "id": "/revisionists-player/",
  "start_url": "./",
  "scope": "./",

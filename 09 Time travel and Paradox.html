@@ -185,7 +185,7 @@ section>h2:hover .lk{opacity:1}
 <div class="app">
 <aside>
   <div class="brand"><h1>Time travel and Paradox</h1><span class="badge">Players</span></div>
-  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html" selected>Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option></select></div>
+  <div class="pagepick noprint"><label for="pagesel">Go to another page</label><select id="pagesel" class="pages" onchange="if(this.value)location.href=this.value"><option value="index.html">Player guide</option><option value="01%20The%20world%20of%2020XX.html">The world of 20XX</option><option value="02%20Halden%20Bay%202003.html">Halden Bay, 2003</option><option value="08%20Making%20a%20character.html">Making a character</option><option value="04%20Core%20rules%20and%20rolls.html">Core rules</option><option value="05%20Combat%20and%20firearms.html">Combat and firearms</option><option value="06%20Gear%20and%20tech.html">Gear and tech</option><option value="07%20Superpowers.html">Superpowers</option><option value="09%20Time%20travel%20and%20Paradox.html" selected>Time travel and Paradox</option><option value="10%20Money%20heists%20and%20downtime.html">Money and downtime</option><option value="Character%20Sheet.html">Character sheet</option><option value="Wiki.html">Lore wiki</option></select></div>
   <div class="sbox"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search this guide"><kbd id="kh">/</kbd></div>
   <div class="snav" id="snav" hidden><span id="qc"></span><button class="btn" id="qp" aria-label="Previous match">↑</button><button class="btn" id="qn" aria-label="Next match">↓</button><button class="btn" id="qx">Clear</button></div>
   <nav id="nav"><div class="grp"><a href="#paradox"><span>Paradox</span><span class="n"></span></a><div class="subs"><a href="#paradox-what-changes-paradox">What changes Paradox</a><a href="#paradox-what-paradox-does">What Paradox does</a><a href="#paradox-the-ripple-ledger">The Ripple Ledger</a></div></div><div class="grp"><a href="#anomalies-and-sealing-them"><span>Anomalies and sealing them</span><span class="n"></span></a><div class="subs"><a href="#anomalies-and-sealing-them-types">Types</a><a href="#anomalies-and-sealing-them-sealing-an-anomaly">Sealing an anomaly</a></div></div><div class="grp"><a href="#the-orb-and-the-inkwell"><span>The Orb and the Inkwell</span><span class="n"></span></a><div class="subs"><a href="#the-orb-and-the-inkwell-the-temporal-transit-orb">The Temporal Transit Orb</a><a href="#the-orb-and-the-inkwell-the-inkwell">The Inkwell</a><a href="#the-orb-and-the-inkwell-jumping">Jumping</a><a href="#the-orb-and-the-inkwell-fitting-out-the-inkwell-vehicle">Fitting out the Inkwell vehicle</a></div></div><div class="grp"><a href="#rules-for-changing-history"><span>Rules for changing history</span><span class="n"></span></a><div class="subs"><a href="#rules-for-changing-history-how-big-is-the-change">How big is the change?</a><a href="#rules-for-changing-history-momentum">Momentum</a><a href="#rules-for-changing-history-meeting-yourself-and-your-ancestors">Meeting yourself and your ancestors</a><a href="#rules-for-changing-history-paradox-proof-rules">Paradox-proof rules</a></div></div></nav>
@@ -205,15 +205,23 @@ section>h2:hover .lk{opacity:1}
 </thead>
 <tbody>
 <tr>
-<td>A 2003 person studies 20XX tech up close (buys it, copies an invention, takes a lab sample)</td>
+<td>A 2003 person studies 20XX tech up close (examines it, copies a gadget, takes a lab sample)</td>
 <td>+1</td>
 </tr>
 <tr>
-<td>Profit from future knowledge (a bet, a stock, an invention)</td>
+<td>Profit from future knowledge (a bet, a stock, an invention); a big win is a single payout of $10,000 or more</td>
 <td>+1 per big win</td>
 </tr>
 <tr>
-<td>Use an Overdrive (Tier 3), Rewind, or a regeneration</td>
+<td>Sell a 20XX invention idea (a Medium change)</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Sell real 20XX tech to a 2003 buyer (a Large change)</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Use an Overdrive (Tier 3) or a regeneration</td>
 <td>+1</td>
 </tr>
 <tr>
@@ -245,14 +253,14 @@ section>h2:hover .lk{opacity:1}
 <h3 id="paradox-what-paradox-does">What Paradox does</h3>
 <ol>
 <li><strong>0 to 2, Stable.</strong> Nothing strange happens.</li>
-<li><strong>3 to 4, Glitches.</strong> Small oddities creep in. Roll once on the d20 anomaly table at the start of each session.</li>
-<li><strong>5 to 6, Anomaly.</strong> Run one full anomaly encounter each session. At this level, the Stitchers stop watching and start acting against the party.</li>
-<li><strong>7 to 8, Ripple.</strong> The DM changes one fact about a character's past. That player can make a DC 15 Wis save to remember how it used to be.</li>
+<li><strong>3 to 4, Glitches.</strong> Small oddities creep into the world at the start of each session.</li>
+<li><strong>5 to 6, Anomaly.</strong> A full anomaly breaks open every session, and the forces guarding history stop watching you and start acting against you.</li>
+<li><strong>7 to 8, Ripple.</strong> One fact about a character's past changes. That player can make a DC 15 Wis save to remember how it used to be.</li>
 <li><strong>9, Fracture warning.</strong> The sky flickers, and every character has disadvantage on death saves.</li>
 <li><strong>10, Fracture.</strong> A whole district slips into another era for one session. Once it's resolved, Paradox resets to 5.</li>
 </ol>
 <h3 id="paradox-the-ripple-ledger">The Ripple Ledger</h3>
-<p>Write each major change to history on an index card. At the end of each act, roll a d6 for every card. On a 6, that change echoes forward and the party sees its result as a future echo: a vision when they touch the Orb, a changed headline, a new logo, or a person who now does or doesn't exist.</p></div></section><section id="anomalies-and-sealing-them"><h2><span class="num">02</span>Anomalies and sealing them<a class="lk noprint" href="#anomalies-and-sealing-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are wounds in time, torn open by the Orb's crash landing and by the Stitchers' meddling. They're the campaign's monsters, puzzles and weather all rolled into one.</p>
+<p>Every major change to history goes on an index card in the Ripple Ledger. At the end of each story arc, the DM rolls a d6 for every card. On a 6, that change echoes forward and the party sees its result as a future echo: a vision when they touch the Orb, a changed headline, a new logo, or a person who now does or doesn't exist.</p></div></section><section id="anomalies-and-sealing-them"><h2><span class="num">02</span>Anomalies and sealing them<a class="lk noprint" href="#anomalies-and-sealing-them" aria-label="Link to this section">#</a></h2><div class="body"><p>Anomalies are wounds in time, torn open by the Orb's crash landing and by meddling from out of time. They're the campaign's monsters, puzzles and weather all rolled into one.</p>
 <h3 id="anomalies-and-sealing-them-types">Types</h3>
 <div class="tw"><table>
 <thead>
@@ -271,12 +279,12 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Chronal chimera</td>
 <td>A creature stitched from several eras</td>
-<td>A monster fight; see the bestiary</td>
+<td>A monster fight against a creature from several eras at once</td>
 </tr>
 <tr>
 <td>Out-of-place person</td>
 <td>Someone from another year, lost</td>
-<td>Social scene; some are harmless, some are Stitchers</td>
+<td>A social scene; some are harmless, and some are not what they seem</td>
 </tr>
 <tr>
 <td>Bleed zone</td>
@@ -291,7 +299,7 @@ section>h2:hover .lk{opacity:1}
 <tr>
 <td>Fracture</td>
 <td>A whole district in several eras at once</td>
-<td>Act 3 boss-level event</td>
+<td>The most dangerous anomaly there is: a crisis that swallows a whole district</td>
 </tr>
 </tbody>
 </table></div>
@@ -300,9 +308,9 @@ section>h2:hover .lk{opacity:1}
 <ul>
 <li><strong>On a success,</strong> Paradox drops by 2 and the party collects one vial of chronal residue. The Inkwell's ink needs three.</li>
 <li><strong>On a failure,</strong> the anomaly spreads: it doubles in size and spawns a chimera or an Echo.</li>
-</ul></div></section><section id="the-orb-and-the-inkwell"><h2><span class="num">03</span>The Orb and the Inkwell<a class="lk noprint" href="#the-orb-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The Orb is the party's one-shot miracle, and the Inkwell is their way home. In Act 1 they find the Inkwell, in Act 2 they rebuild it, and in Act 3 they use it.</p>
+</ul></div></section><section id="the-orb-and-the-inkwell"><h2><span class="num">03</span>The Orb and the Inkwell<a class="lk noprint" href="#the-orb-and-the-inkwell" aria-label="Link to this section">#</a></h2><div class="body"><p>The Orb is your one-shot miracle, and the Inkwell is your way home. First you find the Inkwell, then you rebuild it, and finally you use it.</p>
 <h3 id="the-orb-and-the-inkwell-the-temporal-transit-orb">The Temporal Transit Orb</h3>
-<p>The Orb came through the jump cracked and dark. Whether it can still do anything is something the party will have to find out for themselves.</p>
+<p>The Orb came through the jump cracked and mostly dark. It still works as a focus for sealing anomalies, it hurts Echoes, and now and then it shows a flicker of the future to whoever touches it, but what else it can still do is something you'll have to find out.</p>
 <h3 id="the-orb-and-the-inkwell-the-inkwell">The Inkwell</h3>
 <p>The Inkwell is a refrigerator-sized device of brass, carbon and glass that writes a course through time. Install it in any enclosed vehicle and that vehicle becomes a time machine. The party chooses which vehicle, and it becomes their mobile base.</p>
 <div class="tw"><table>
@@ -311,6 +319,7 @@ section>h2:hover .lk{opacity:1}
 <th>Component</th>
 <th>What it does</th>
 <th>Check to install</th>
+<th>Parts</th>
 </tr>
 </thead>
 <tbody>
@@ -318,35 +327,40 @@ section>h2:hover .lk{opacity:1}
 <td>Nib</td>
 <td>Writes the course through time</td>
 <td>Int (Chronics) DC 13</td>
+<td>$8,000</td>
 </tr>
 <tr>
 <td>Ink reservoir</td>
 <td>Holds chronal residue; needs 3 vials from sealed anomalies</td>
 <td>Wis (Medicine or Survival) DC 15 to handle safely</td>
+<td>$8,000</td>
 </tr>
 <tr>
 <td>Power core</td>
 <td>Powers the jump; needs an enormous energy source</td>
 <td>Int (Technology) DC 18</td>
+<td>$8,000</td>
 </tr>
 <tr>
 <td>Navigation lattice</td>
 <td>Plots the route; needs serious computing power</td>
 <td>Int (Technology) DC 15, three successes</td>
+<td>$8,000</td>
 </tr>
 <tr>
 <td>Anchor</td>
 <td>Tells the Inkwell where "home" is</td>
 <td>No check; finding one is the challenge</td>
+<td>$8,000</td>
 </tr>
 </tbody>
 </table></div>
-<p>Where each component is hidden is for the party to discover.</p>
+<p>Installation parts cost $8,000 per component, $40,000 for all five, paid when each is installed. Where each component is hidden is for the party to discover.</p>
 <h3 id="the-orb-and-the-inkwell-jumping">Jumping</h3>
 <ul>
 <li>Every jump costs $5,000 in fuel and parts, and raises Paradox by 1.</li>
-<li>The navigator makes a DC 15 Int (Chronics) check at departure. On a failure, the jump lands 1d10 years off target; roll again, with even meaning later and odd meaning earlier.</li>
-<li>On a natural 1, they arrive in the right year but the wrong place, 1d100 miles away.</li>
+<li>The navigator makes a DC 15 Int (Chronics) check at departure. On a failed check, the jump lands 1d10 years off target; then roll any die: even means later, odd means earlier.</li>
+<li>On a natural 1, the year is right but the place is wrong: you arrive 1d100 miles away instead. A natural 1 replaces the year drift; it doesn't add to it.</li>
 <li>Everyone aboard makes a DC 12 Con save, or arrives with 1 level of exhaustion.</li>
 </ul>
 <h3 id="the-orb-and-the-inkwell-fitting-out-the-inkwell-vehicle">Fitting out the Inkwell vehicle</h3>
@@ -391,7 +405,7 @@ section>h2:hover .lk{opacity:1}
 <td>Int (Technology) DC 13</td>
 </tr>
 </tbody>
-</table></div></div></section><section id="rules-for-changing-history"><h2><span class="num">04</span>Rules for changing history<a class="lk noprint" href="#rules-for-changing-history" aria-label="Link to this section">#</a></h2><div class="body"><p>History bends, but it also pushes back. These rules keep the party's changes meaningful without letting one lucky decision end the whole campaign.</p>
+</table></div></div></section><section id="rules-for-changing-history"><h2><span class="num">04</span>Rules for changing history<a class="lk noprint" href="#rules-for-changing-history" aria-label="Link to this section">#</a></h2><div class="body"><p>History bends, but it also pushes back, so one lucky move rarely fixes everything.</p>
 <h3 id="rules-for-changing-history-how-big-is-the-change">How big is the change?</h3>
 <div class="tw"><table>
 <thead>
@@ -404,7 +418,7 @@ section>h2:hover .lk{opacity:1}
 <tbody>
 <tr>
 <td>Small</td>
-<td>Win a bet, save a stranger</td>
+<td>Win a bet under $10,000, save a stranger</td>
 <td>Note it in the Ripple Ledger. No immediate effect</td>
 </tr>
 <tr>
@@ -430,7 +444,7 @@ section>h2:hover .lk{opacity:1}
 <ul>
 <li>No one can travel to a time they're already in, within 24 hours of themselves.</li>
 <li>Neither the Orb nor the Inkwell can reach any point in 20XX after the night of the raid, because the Continuity Office locked everything beyond it.</li>
-<li>If the party ever stops their own trip back in time, they don't vanish. Instead they become <strong>unanchored</strong>, living on in a timeline that never created them. This works well as a haunting note in the Rewrite ending.</li>
+<li>If the party ever stops their own trip back in time, they don't vanish. Instead they become <strong>unanchored</strong>, living on in a timeline that never created them.</li>
 </ul></div></section></div>
   <div class="empty" id="none" hidden>No matches. Try fewer or different words.</div>
 </main>
